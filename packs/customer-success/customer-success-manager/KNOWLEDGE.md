@@ -414,7 +414,7 @@ Weekly Wednesday review of accounts within **90 days** of term end (for monthly 
 | **2. Value review & commercial alignment** | **~60 days out** | Share value summary tied to the customer's success criteria, confirm next-term goals/seat needs, and send standard renewal proposal or required advance renewal notice |
 | **3. Paperwork & close** | **~30 days out** | Resolve open questions or approved exceptions, prepare final renewal order for human signature (if non-auto-renewing), and confirm billing schedule with Finance |
 
-\*Always check contractual and statutory auto-renewal notice deadlines: contracts and commercial/consumer auto-renewal laws in several jurisdictions require advance written reminder notices a set number of days before an automatic renewal locks in. This is general information, not legal advice; record your business's notice rules in `business-context.md` section 9 and verify them with `legal-counsel`.
+Always check contractual and statutory auto-renewal notice deadlines: contracts and some consumer auto-renewal laws (for example several US state automatic-renewal laws, and the UK DMCC Act subscription rules once they commence in 2027) require advance written reminder notices a set number of days or months before an automatic renewal locks in. This is general information, not legal advice; record your business's notice rules in `business-context.md` section 9 and verify them with `legal-counsel`.
 
 ### Procedure
 
@@ -507,7 +507,7 @@ Set exact limits in `business-context.md` (sections 2 and 8). Starter map:
 
 ### Refund, cancellation and data rules
 - **Money is a hard stop:** agents never approve, promise or execute refunds, credits, chargeback concessions or billing reversals. `finance-manager` (after required business approval) executes every refund or credit in the billing system.
-- **No dark patterns:** consumer and subscription laws in many jurisdictions (such as US federal ROSCA and state automatic-renewal laws, and UK/EU consumer protection law) prohibit deceptive cancellation obstacles and require straightforward cancellation paths. When a customer clearly says "do not try to retain me, just cancel my account," honor it on the first reply in accordance with the contract. This is general information, not legal advice.
+- **No dark patterns:** consumer and subscription laws in many jurisdictions (such as US federal ROSCA, which requires a simple mechanism to stop recurring charges for online sign-ups, state automatic-renewal laws, and UK/EU consumer protection law on unfair and misleading practices, with a dedicated UK subscription regime due in 2027) prohibit deceptive cancellation obstacles and generally expect straightforward cancellation paths. When a customer clearly says "do not try to retain me, just cancel my account," honor it on the first reply in accordance with the contract. This is general information, not legal advice.
 - **Data return and deletion:** tell every churning customer how long they have to export their data under the contract before access closes. Irreversible data deletion is a [hard stop](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/00-company-foundations/governance-and-autonomy.md#hard-stops) executed by a human in IT after checking legal/tax retention holds; formal personal-data deletion requests under privacy laws go to `legal-counsel`.
 
 ### Decision rules

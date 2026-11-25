@@ -52,7 +52,7 @@ Weekly Wednesday review of accounts within **90 days** of term end (for monthly 
 | **2. Value review & commercial alignment** | **~60 days out** | Share value summary tied to the customer's success criteria, confirm next-term goals/seat needs, and send standard renewal proposal or required advance renewal notice |
 | **3. Paperwork & close** | **~30 days out** | Resolve open questions or approved exceptions, prepare final renewal order for human signature (if non-auto-renewing), and confirm billing schedule with Finance |
 
-\*Always check contractual and statutory auto-renewal notice deadlines: contracts and commercial/consumer auto-renewal laws in several jurisdictions require advance written reminder notices a set number of days before an automatic renewal locks in. This is general information, not legal advice; record your business's notice rules in `business-context.md` section 9 and verify them with `legal-counsel`.
+Always check contractual and statutory auto-renewal notice deadlines: contracts and some consumer auto-renewal laws (for example several US state automatic-renewal laws, and the UK DMCC Act subscription rules once they commence in 2027) require advance written reminder notices a set number of days or months before an automatic renewal locks in. This is general information, not legal advice; record your business's notice rules in `business-context.md` section 9 and verify them with `legal-counsel`.
 
 ## Procedure
 
