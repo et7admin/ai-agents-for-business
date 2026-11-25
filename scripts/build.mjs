@@ -22,6 +22,12 @@ function write(path, content) {
   written.push(rel(path));
 }
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+/** Department display name: the H1 of manual/<dept>/README.md (e.g. "HR / People"), else the folder name. */
+function deptTitle(dept) {
+  const readme = join(ROOT, 'manual', dept, 'README.md');
+  const h1 = existsSync(readme) ? read(readme).match(/^#\s+(.+)$/m)?.[1]?.trim() : null;
+  return h1 || dept.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+}
 
 // ---------- Roles directory ----------
 const roles = loadRoles();
@@ -59,7 +65,7 @@ for (const dept of departments()) {
       if (!usedBy.has(k)) usedBy.set(k, []);
       usedBy.get(k).push(s);
     }
-    let md = banner('kpis.yaml') + `# ${dept[0].toUpperCase()}${dept.slice(1)} KPIs\n\n`;
+    let md = banner('kpis.yaml') + `# ${deptTitle(dept)} KPIs\n\n`;
     md += '`starter_target` values are starting points to calibrate against your own baseline after a few months of data. They are not industry benchmarks.\n\n';
     md += '| ID | KPI | Category | Unit | Better when | Frequency | Owner |\n|---|---|---|---|---|---|---|\n';
     for (const k of kpis.data.kpis) md += `| [${k.id}](#${k.id.toLowerCase()}) | ${esc(k.name)} | ${k.category ?? ''} | ${k.unit} | ${k.direction} | ${k.frequency} | \`${k.owner}\` |\n`;
