@@ -76,7 +76,7 @@ Adjust lead times in `business-context.md` (annual income tax and audits need lo
 
 ## Decision rules
 - **Never guess a deadline or tax rule:** if a deadline, nexus/registration threshold or deductibility question isn't confirmed in writing by the `external-accountant`, route the question to them rather than assuming.
-- **Extension ≠ extension to pay:** in many jurisdictions, extending a filing date does **not** extend the deadline to pay estimated tax owed. Confirm payment requirements with the `external-accountant` well before the original due date. This is general information, not legal advice.
+- **Extension is not an extension to pay:** in many jurisdictions, extending a filing date does **not** extend the deadline to pay the tax owed (interest and late-payment penalties can still apply). Confirm payment requirements with the `external-accountant` well before the original due date. This is general information, not legal advice.
 - **Official government notices:** open and log any tax authority letter the day it arrives, verify it is genuine (scammers send fake tax-lien and corporate-registry invoices — confirm with `external-accountant` or the official government portal), and respond through the `external-accountant`.
 
 ## Quality checks
