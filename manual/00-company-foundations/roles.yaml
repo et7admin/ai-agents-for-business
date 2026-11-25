@@ -123,3 +123,170 @@ roles:
     summary: Owns systems, security, access, devices and IT vendors.
     also_known_as: [IT Manager, IT Director, CIO, outsourced MSP]
     small_business_holder: An outsourced managed service provider (MSP)
+
+  # ---- Department roles (phase 3) ----
+  # Marketing
+  - id: demand-generation-manager
+    title: Demand Generation Manager
+    department: marketing
+    reports_to: head-of-marketing
+    summary: Plans and runs campaigns that create qualified leads; owns channel budgets and lead targets.
+    also_known_as: [Growth Marketer, Campaign Manager, Performance Marketer]
+    small_business_holder: The owner or a part-time or agency marketer
+  - id: content-marketer
+    title: Content Marketer
+    department: marketing
+    reports_to: head-of-marketing
+    summary: Plans, writes and publishes content (web, blog, email, social, case studies) and keeps it on brand.
+    also_known_as: [Content Writer, Copywriter, Social Media Manager]
+    small_business_holder: The owner, a freelancer or an agency
+  - id: marketing-operations
+    title: Marketing Operations
+    department: marketing
+    reports_to: head-of-marketing
+    summary: Owns marketing tools, lists, consent records, tracking, attribution and reporting.
+    also_known_as: [Marketing Ops, Marketing Automation Specialist, MarTech Admin]
+    small_business_holder: Whoever runs the email and website tools
+  - id: creative-designer
+    title: Creative Designer
+    department: marketing
+    reports_to: head-of-marketing
+    summary: Produces visual assets and keeps the visual brand consistent.
+    also_known_as: [Graphic Designer, Brand Designer]
+    small_business_holder: A freelancer or design agency
+
+  # Customer success and support
+  - id: support-lead
+    title: Support Lead
+    department: customer-success
+    reports_to: head-of-customer-success
+    summary: Runs the support queue, staffing, escalations, SLAs and the knowledge base.
+    also_known_as: [Support Manager, Service Desk Manager, Help Desk Lead]
+    small_business_holder: The owner or the most senior support person
+  - id: support-agent
+    title: Support Agent
+    department: customer-success
+    reports_to: support-lead
+    summary: Answers customer questions and resolves tickets across channels.
+    also_known_as: [Customer Service Representative, Help Desk Technician, Customer Care Agent]
+    small_business_holder: Everyone who answers the phone or the support inbox
+  - id: onboarding-specialist
+    title: Onboarding Specialist
+    department: customer-success
+    reports_to: head-of-customer-success
+    summary: Gets new customers live and to their first result after the sale.
+    also_known_as: [Implementation Specialist, Onboarding Manager]
+    small_business_holder: The customer-success-manager or the person who delivers the work
+
+  # HR / People
+  - id: hr-generalist
+    title: HR Generalist
+    department: hr
+    reports_to: head-of-people
+    summary: Handles HR administration, employee records, onboarding, offboarding, policies and employee questions.
+    also_known_as: [HR Coordinator, HR Administrator, People Partner]
+    small_business_holder: The owner or office manager, often with an outsourced HR or PEO provider
+  - id: recruiter
+    title: Recruiter
+    department: hr
+    reports_to: head-of-people
+    summary: Runs hiring pipelines from job posting to accepted offer.
+    also_known_as: [Talent Acquisition Specialist, Recruiting Coordinator]
+    small_business_holder: The hiring manager, sometimes with an outside recruiter
+  - id: line-manager
+    title: Line Manager
+    department: hr
+    reports_to: owner-ceo
+    summary: Any person who manages employees. Hires, onboards, sets goals, reviews performance and handles day-to-day people matters for their team.
+    also_known_as: [Hiring Manager, Team Lead, Supervisor, Department Head]
+    small_business_holder: The owner and any team leads
+  - id: employee
+    title: Employee
+    department: hr
+    reports_to: line-manager
+    summary: Any member of staff; the requester or subject in self-service and people procedures.
+    also_known_as: [Staff Member, Team Member]
+    small_business_holder: Everyone
+  - id: payroll-administrator
+    title: Payroll Administrator
+    department: hr
+    reports_to: head-of-people
+    summary: Prepares and checks payroll inputs (hours, changes, deductions) for approval and processing.
+    also_known_as: [Payroll Specialist, Payroll Coordinator]
+    small_business_holder: The bookkeeper or a payroll provider
+
+  # IT
+  - id: it-support-technician
+    title: IT Support Technician
+    department: it
+    reports_to: head-of-it
+    summary: Resolves IT requests and incidents, sets up devices and accounts, and keeps the IT asset list current.
+    also_known_as: [Help Desk Technician, Desktop Support, Service Desk Analyst]
+    small_business_holder: An outsourced managed service provider (MSP) or the most technical employee
+  - id: systems-administrator
+    title: Systems Administrator
+    department: it
+    reports_to: head-of-it
+    summary: Runs servers, cloud services, identity, backups, patching and SaaS administration.
+    also_known_as: [SysAdmin, Cloud Administrator, Microsoft 365 or Google Workspace Admin]
+    small_business_holder: An outsourced MSP
+  - id: security-lead
+    title: Security Lead
+    department: it
+    reports_to: head-of-it
+    summary: Owns security policy, risk, access reviews, security awareness and incident response.
+    also_known_as: [Information Security Officer, CISO, vCISO]
+    small_business_holder: The head of IT or an MSP's virtual CISO service
+
+  # Finance
+  - id: bookkeeper
+    title: Bookkeeper
+    department: finance
+    reports_to: finance-manager
+    summary: Records transactions, reconciles accounts and prepares month-end figures.
+    also_known_as: [Accounting Clerk, Staff Accountant]
+    small_business_holder: A part-time or outsourced bookkeeper
+  - id: accounts-payable-specialist
+    title: Accounts Payable Specialist
+    department: finance
+    reports_to: finance-manager
+    summary: Processes supplier bills and expense claims and prepares payment runs for approval.
+    also_known_as: [AP Clerk, Payables Specialist]
+    small_business_holder: The bookkeeper
+  - id: accounts-receivable-specialist
+    title: Accounts Receivable Specialist
+    department: finance
+    reports_to: finance-manager
+    summary: Issues invoices, applies payments and follows up on overdue accounts.
+    also_known_as: [AR Clerk, Billing Specialist, Credit Controller, Collections Specialist]
+    small_business_holder: The bookkeeper or office manager
+  - id: external-accountant
+    title: External Accountant
+    department: finance
+    reports_to: owner-ceo
+    summary: Outside accountant or tax adviser who prepares tax filings and year-end accounts and gives professional advice.
+    also_known_as: [CPA, Chartered Accountant, Tax Adviser, Auditor]
+    small_business_holder: An accounting firm engaged by the business
+
+  # Operations
+  - id: operations-coordinator
+    title: Operations Coordinator
+    department: operations
+    reports_to: head-of-operations
+    summary: Keeps day-to-day operations running, including scheduling, facilities, supplies and internal requests.
+    also_known_as: [Office Manager, Operations Administrator, Dispatcher]
+    small_business_holder: The office manager
+  - id: project-manager
+    title: Project Manager
+    department: operations
+    reports_to: head-of-operations
+    summary: Plans and delivers customer or internal projects on scope, time and budget.
+    also_known_as: [Delivery Manager, Project Coordinator, Engagement Manager]
+    small_business_holder: The person leading the work, often the owner
+  - id: procurement-specialist
+    title: Procurement Specialist
+    department: operations
+    reports_to: head-of-operations
+    summary: Sources suppliers, runs purchase requests and orders, and manages supplier performance and renewals.
+    also_known_as: [Purchasing Manager, Buyer, Vendor Manager]
+    small_business_holder: The office manager or owner

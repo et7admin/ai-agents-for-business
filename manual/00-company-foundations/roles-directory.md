@@ -26,6 +26,10 @@ Every role ID used in RACI charts, SOPs and agents. One person can hold several 
 | Role ID | Title | Summary | Reports to | Also known as | In a small business |
 |---|---|---|---|---|---|
 | <a id="head-of-marketing"></a>`head-of-marketing` | Head of Marketing | Owns demand generation, brand, positioning and lead flow to sales. | `owner-ceo` | Marketing Director, CMO, Marketing Manager | The owner or a part-time marketer |
+| <a id="demand-generation-manager"></a>`demand-generation-manager` | Demand Generation Manager | Plans and runs campaigns that create qualified leads; owns channel budgets and lead targets. | `head-of-marketing` | Growth Marketer, Campaign Manager, Performance Marketer | The owner or a part-time or agency marketer |
+| <a id="content-marketer"></a>`content-marketer` | Content Marketer | Plans, writes and publishes content (web, blog, email, social, case studies) and keeps it on brand. | `head-of-marketing` | Content Writer, Copywriter, Social Media Manager | The owner, a freelancer or an agency |
+| <a id="marketing-operations"></a>`marketing-operations` | Marketing Operations | Owns marketing tools, lists, consent records, tracking, attribution and reporting. | `head-of-marketing` | Marketing Ops, Marketing Automation Specialist, MarTech Admin | Whoever runs the email and website tools |
+| <a id="creative-designer"></a>`creative-designer` | Creative Designer | Produces visual assets and keeps the visual brand consistent. | `head-of-marketing` | Graphic Designer, Brand Designer | A freelancer or design agency |
 
 ## Customer success
 
@@ -33,12 +37,19 @@ Every role ID used in RACI charts, SOPs and agents. One person can hold several 
 |---|---|---|---|---|---|
 | <a id="head-of-customer-success"></a>`head-of-customer-success` | Head of Customer Success | Owns onboarding, retention, renewals and customer satisfaction. | `owner-ceo` | Customer Success Director, Head of Client Services, Head of Support | The owner or operations lead |
 | <a id="customer-success-manager"></a>`customer-success-manager` | Customer Success Manager | Onboards new customers and owns their adoption, health and renewal. | `head-of-customer-success` | CSM, Account Manager, Client Manager, Project Manager | The person who delivers the work |
+| <a id="support-lead"></a>`support-lead` | Support Lead | Runs the support queue, staffing, escalations, SLAs and the knowledge base. | `head-of-customer-success` | Support Manager, Service Desk Manager, Help Desk Lead | The owner or the most senior support person |
+| <a id="support-agent"></a>`support-agent` | Support Agent | Answers customer questions and resolves tickets across channels. | `support-lead` | Customer Service Representative, Help Desk Technician, Customer Care Agent | Everyone who answers the phone or the support inbox |
+| <a id="onboarding-specialist"></a>`onboarding-specialist` | Onboarding Specialist | Gets new customers live and to their first result after the sale. | `head-of-customer-success` | Implementation Specialist, Onboarding Manager | The customer-success-manager or the person who delivers the work |
 
 ## Finance
 
 | Role ID | Title | Summary | Reports to | Also known as | In a small business |
 |---|---|---|---|---|---|
 | <a id="finance-manager"></a>`finance-manager` | Finance Manager | Owns billing, collections, credit checks, financial approvals and reporting. | `owner-ceo` | Controller, Bookkeeper, Office Manager, Accounts Manager | The bookkeeper or outsourced accountant |
+| <a id="bookkeeper"></a>`bookkeeper` | Bookkeeper | Records transactions, reconciles accounts and prepares month-end figures. | `finance-manager` | Accounting Clerk, Staff Accountant | A part-time or outsourced bookkeeper |
+| <a id="accounts-payable-specialist"></a>`accounts-payable-specialist` | Accounts Payable Specialist | Processes supplier bills and expense claims and prepares payment runs for approval. | `finance-manager` | AP Clerk, Payables Specialist | The bookkeeper |
+| <a id="accounts-receivable-specialist"></a>`accounts-receivable-specialist` | Accounts Receivable Specialist | Issues invoices, applies payments and follows up on overdue accounts. | `finance-manager` | AR Clerk, Billing Specialist, Credit Controller, Collections Specialist | The bookkeeper or office manager |
+| <a id="external-accountant"></a>`external-accountant` | External Accountant | Outside accountant or tax adviser who prepares tax filings and year-end accounts and gives professional advice. | `owner-ceo` | CPA, Chartered Accountant, Tax Adviser, Auditor | An accounting firm engaged by the business |
 
 ## Legal
 
@@ -51,16 +62,27 @@ Every role ID used in RACI charts, SOPs and agents. One person can hold several 
 | Role ID | Title | Summary | Reports to | Also known as | In a small business |
 |---|---|---|---|---|---|
 | <a id="head-of-operations"></a>`head-of-operations` | Head of Operations | Owns delivery capacity, fulfilment, vendors and internal processes. | `owner-ceo` | COO, Operations Manager, Service Delivery Manager | The owner or a senior delivery lead |
+| <a id="operations-coordinator"></a>`operations-coordinator` | Operations Coordinator | Keeps day-to-day operations running, including scheduling, facilities, supplies and internal requests. | `head-of-operations` | Office Manager, Operations Administrator, Dispatcher | The office manager |
+| <a id="project-manager"></a>`project-manager` | Project Manager | Plans and delivers customer or internal projects on scope, time and budget. | `head-of-operations` | Delivery Manager, Project Coordinator, Engagement Manager | The person leading the work, often the owner |
+| <a id="procurement-specialist"></a>`procurement-specialist` | Procurement Specialist | Sources suppliers, runs purchase requests and orders, and manages supplier performance and renewals. | `head-of-operations` | Purchasing Manager, Buyer, Vendor Manager | The office manager or owner |
 
 ## Hr
 
 | Role ID | Title | Summary | Reports to | Also known as | In a small business |
 |---|---|---|---|---|---|
 | <a id="head-of-people"></a>`head-of-people` | Head of People | Owns hiring, onboarding, policies, performance and employee relations. | `owner-ceo` | HR Manager, People Operations, HR Director | The owner with an outsourced HR provider |
+| <a id="hr-generalist"></a>`hr-generalist` | HR Generalist | Handles HR administration, employee records, onboarding, offboarding, policies and employee questions. | `head-of-people` | HR Coordinator, HR Administrator, People Partner | The owner or office manager, often with an outsourced HR or PEO provider |
+| <a id="recruiter"></a>`recruiter` | Recruiter | Runs hiring pipelines from job posting to accepted offer. | `head-of-people` | Talent Acquisition Specialist, Recruiting Coordinator | The hiring manager, sometimes with an outside recruiter |
+| <a id="line-manager"></a>`line-manager` | Line Manager | Any person who manages employees. Hires, onboards, sets goals, reviews performance and handles day-to-day people matters for their team. | `owner-ceo` | Hiring Manager, Team Lead, Supervisor, Department Head | The owner and any team leads |
+| <a id="employee"></a>`employee` | Employee | Any member of staff; the requester or subject in self-service and people procedures. | `line-manager` | Staff Member, Team Member | Everyone |
+| <a id="payroll-administrator"></a>`payroll-administrator` | Payroll Administrator | Prepares and checks payroll inputs (hours, changes, deductions) for approval and processing. | `head-of-people` | Payroll Specialist, Payroll Coordinator | The bookkeeper or a payroll provider |
 
 ## It
 
 | Role ID | Title | Summary | Reports to | Also known as | In a small business |
 |---|---|---|---|---|---|
 | <a id="head-of-it"></a>`head-of-it` | Head of IT | Owns systems, security, access, devices and IT vendors. | `owner-ceo` | IT Manager, IT Director, CIO, outsourced MSP | An outsourced managed service provider (MSP) |
+| <a id="it-support-technician"></a>`it-support-technician` | IT Support Technician | Resolves IT requests and incidents, sets up devices and accounts, and keeps the IT asset list current. | `head-of-it` | Help Desk Technician, Desktop Support, Service Desk Analyst | An outsourced managed service provider (MSP) or the most technical employee |
+| <a id="systems-administrator"></a>`systems-administrator` | Systems Administrator | Runs servers, cloud services, identity, backups, patching and SaaS administration. | `head-of-it` | SysAdmin, Cloud Administrator, Microsoft 365 or Google Workspace Admin | An outsourced MSP |
+| <a id="security-lead"></a>`security-lead` | Security Lead | Owns security policy, risk, access reviews, security awareness and incident response. | `head-of-it` | Information Security Officer, CISO, vCISO | The head of IT or an MSP's virtual CISO service |
 
