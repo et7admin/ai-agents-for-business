@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "hubspot": { "type": "streamable-http", "url": "https://mcp.hubspot.com/anthropic" },
+    "salesforce": { "type": "streamable-http", "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless-360" },
+    "klaviyo": { "type": "streamable-http", "url": "https://mcp.klaviyo.com/mcp" },
+    "intuit-mailchimp": { "type": "streamable-http", "url": "https://ai-inc.mailchimp.com/claude/mcp/v2" },
+    "ahrefs": { "type": "streamable-http", "url": "https://api.ahrefs.com/mcp/mcp" },
+    "similarweb": { "type": "streamable-http", "url": "https://mcp.similarweb.com" },
+    "amplitude": { "type": "streamable-http", "url": "https://mcp.amplitude.com/mcp" },
+    "amplitude-eu": { "type": "streamable-http", "url": "https://mcp.eu.amplitude.com/mcp" },
+    "supermetrics": { "type": "streamable-http", "url": "https://mcp.supermetrics.com/mcp" },
+    "sanity": { "type": "streamable-http", "url": "https://mcp.sanity.io" },
+    "wix": { "type": "streamable-http", "url": "https://mcp.wix.com/mcp" },
+    "tiktok": { "type": "streamable-http", "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer" },
+    "canva": { "type": "streamable-http", "url": "https://mcp.canva.com/mcp" },
+    "figma": { "type": "streamable-http", "url": "https://mcp.figma.com/mcp" },
+    "clay": { "type": "streamable-http", "url": "https://api.clay.com/v3/mcp" },
+    "apollo": { "type": "streamable-http", "url": "https://mcp.apollo.io/mcp" },
+    "gmail": { "type": "streamable-http", "url": "https://gmailmcp.googleapis.com/mcp/v1" },
+    "google-calendar": { "type": "streamable-http", "url": "https://calendarmcp.googleapis.com/mcp/v1" },
+    "google-drive": { "type": "streamable-http", "url": "https://drivemcp.googleapis.com/mcp/v1" },
+    "microsoft-365": { "type": "streamable-http", "url": "https://microsoft365.mcp.claude.com/mcp" },
+    "notion": { "type": "streamable-http", "url": "https://mcp.notion.com/mcp" },
+    "asana": { "type": "streamable-http", "url": "https://mcp.asana.com/v2/mcp" },
+    "monday": { "type": "streamable-http", "url": "https://mcp.monday.com/mcp" },
+    "slack": { "type": "streamable-http", "url": "https://mcp.slack.com/mcp" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "business-marketing",
+  "version": "0.1.0",
+  "description": "Marketing department agents built on a written operations manual: quarterly planning and budget, campaign briefs and launch checks, content production and brand/claim review, email and list hygiene, MQL scoring and sales handoff, website and SEO audits, social publishing and community response, and performance reporting. Every skill follows a numbered SOP with human approval steps.",
+  "author": {
+    "name": "AI Agents for Business contributors",
+    "url": "https://github.com/et7admin/ai-agents-for-business"
+  },
+  "homepage": "https://github.com/et7admin/ai-agents-for-business/tree/main/departments/marketing",
+  "repository": "https://github.com/et7admin/ai-agents-for-business",
+  "license": "MIT",
+  "keywords": ["marketing", "demand-generation", "content-marketing", "seo", "email-marketing", "lead-scoring", "sop", "small-business"]
+}

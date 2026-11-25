@@ -6,6 +6,12 @@
   },
   "plugins": [
     {
+      "name": "business-marketing",
+      "source": "./departments/marketing",
+      "description": "Marketing department agents built on a written operations manual: quarterly planning and budget, campaign briefs and launch checks, content production and brand/claim review, email and list hygiene, MQL scoring and sales handoff, website and SEO audits, social publishing and community response, and performance reporting. Every skill follows a numbered SOP with human approval steps.",
+      "version": "0.1.0"
+    },
+    {
       "name": "business-sales",
       "source": "./departments/sales",
       "description": "Sales department agents built on a written operations manual: lead qualification, prospecting and outreach, discovery, proposals, pipeline review and forecast, closed-deal handoff, CRM hygiene and win/loss review. Every skill follows a numbered SOP with human approval steps.",

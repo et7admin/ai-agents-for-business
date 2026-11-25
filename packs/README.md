@@ -10,6 +10,9 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
+| marketing | content-marketer | [INSTRUCTIONS.md](marketing/content-marketer/INSTRUCTIONS.md) | [KNOWLEDGE.md](marketing/content-marketer/KNOWLEDGE.md) |
+| marketing | demand-generation-manager | [INSTRUCTIONS.md](marketing/demand-generation-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](marketing/demand-generation-manager/KNOWLEDGE.md) |
+| marketing | marketing-operations | [INSTRUCTIONS.md](marketing/marketing-operations/INSTRUCTIONS.md) | [KNOWLEDGE.md](marketing/marketing-operations/KNOWLEDGE.md) |
 | sales | account-executive | [INSTRUCTIONS.md](sales/account-executive/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/account-executive/KNOWLEDGE.md) |
 | sales | sales-development-rep | [INSTRUCTIONS.md](sales/sales-development-rep/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-development-rep/KNOWLEDGE.md) |
 | sales | sales-manager | [INSTRUCTIONS.md](sales/sales-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-manager/KNOWLEDGE.md) |
