@@ -10,6 +10,16 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
+| finance | accounts-payable-specialist | [INSTRUCTIONS.md](finance/accounts-payable-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/accounts-payable-specialist/KNOWLEDGE.md) |
+| finance | accounts-receivable-specialist | [INSTRUCTIONS.md](finance/accounts-receivable-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/accounts-receivable-specialist/KNOWLEDGE.md) |
+| finance | bookkeeper | [INSTRUCTIONS.md](finance/bookkeeper/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/bookkeeper/KNOWLEDGE.md) |
+| finance | finance-manager | [INSTRUCTIONS.md](finance/finance-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/finance-manager/KNOWLEDGE.md) |
+| hr | hr-generalist | [INSTRUCTIONS.md](hr/hr-generalist/INSTRUCTIONS.md) | [KNOWLEDGE.md](hr/hr-generalist/KNOWLEDGE.md) |
+| hr | line-manager | [INSTRUCTIONS.md](hr/line-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](hr/line-manager/KNOWLEDGE.md) |
+| hr | recruiter | [INSTRUCTIONS.md](hr/recruiter/INSTRUCTIONS.md) | [KNOWLEDGE.md](hr/recruiter/KNOWLEDGE.md) |
+| it | it-support-technician | [INSTRUCTIONS.md](it/it-support-technician/INSTRUCTIONS.md) | [KNOWLEDGE.md](it/it-support-technician/KNOWLEDGE.md) |
+| it | security-lead | [INSTRUCTIONS.md](it/security-lead/INSTRUCTIONS.md) | [KNOWLEDGE.md](it/security-lead/KNOWLEDGE.md) |
+| it | systems-administrator | [INSTRUCTIONS.md](it/systems-administrator/INSTRUCTIONS.md) | [KNOWLEDGE.md](it/systems-administrator/KNOWLEDGE.md) |
 | operations | operations-coordinator | [INSTRUCTIONS.md](operations/operations-coordinator/INSTRUCTIONS.md) | [KNOWLEDGE.md](operations/operations-coordinator/KNOWLEDGE.md) |
 | operations | procurement-specialist | [INSTRUCTIONS.md](operations/procurement-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](operations/procurement-specialist/KNOWLEDGE.md) |
 | operations | project-manager | [INSTRUCTIONS.md](operations/project-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](operations/project-manager/KNOWLEDGE.md) |
