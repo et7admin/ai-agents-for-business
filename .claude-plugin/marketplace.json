@@ -6,6 +6,12 @@
   },
   "plugins": [
     {
+      "name": "business-finance",
+      "source": "./departments/finance",
+      "description": "Finance & accounting department agents built on a written operations manual: customer invoicing, overdue collections, supplier bill matching and payment-run prep, expense audits, bank reconciliation, month-end close, budget variance, 13-week cash flow forecasting and compliance tracking. Every skill follows a numbered SOP with strict fraud guardrails and human payment controls.",
+      "version": "0.1.0"
+    },
+    {
       "name": "business-sales",
       "source": "./departments/sales",
       "description": "Sales department agents built on a written operations manual: lead qualification, prospecting and outreach, discovery, proposals, pipeline review and forecast, closed-deal handoff, CRM hygiene and win/loss review. Every skill follows a numbered SOP with human approval steps.",

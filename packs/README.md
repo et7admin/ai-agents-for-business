@@ -10,6 +10,10 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
+| finance | accounts-payable-specialist | [INSTRUCTIONS.md](finance/accounts-payable-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/accounts-payable-specialist/KNOWLEDGE.md) |
+| finance | accounts-receivable-specialist | [INSTRUCTIONS.md](finance/accounts-receivable-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/accounts-receivable-specialist/KNOWLEDGE.md) |
+| finance | bookkeeper | [INSTRUCTIONS.md](finance/bookkeeper/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/bookkeeper/KNOWLEDGE.md) |
+| finance | finance-manager | [INSTRUCTIONS.md](finance/finance-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/finance-manager/KNOWLEDGE.md) |
 | sales | account-executive | [INSTRUCTIONS.md](sales/account-executive/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/account-executive/KNOWLEDGE.md) |
 | sales | sales-development-rep | [INSTRUCTIONS.md](sales/sales-development-rep/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-development-rep/KNOWLEDGE.md) |
 | sales | sales-manager | [INSTRUCTIONS.md](sales/sales-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-manager/KNOWLEDGE.md) |
