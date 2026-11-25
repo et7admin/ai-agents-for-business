@@ -6,6 +6,12 @@
   },
   "plugins": [
     {
+      "name": "business-hr",
+      "source": "./departments/hr",
+      "description": "HR and People department agents built on a written operations manual: headcount requests and job descriptions, structured candidate screening, interview kits and offers, new hire onboarding, handbook policy questions, performance reviews, leave management, offboarding and payroll change preparation. Every skill follows a numbered SOP with strict human guardrails on people and money decisions.",
+      "version": "0.1.0"
+    },
+    {
       "name": "business-sales",
       "source": "./departments/sales",
       "description": "Sales department agents built on a written operations manual: lead qualification, prospecting and outreach, discovery, proposals, pipeline review and forecast, closed-deal handoff, CRM hygiene and win/loss review. Every skill follows a numbered SOP with human approval steps.",

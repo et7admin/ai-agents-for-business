@@ -10,6 +10,9 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
+| hr | hr-generalist | [INSTRUCTIONS.md](hr/hr-generalist/INSTRUCTIONS.md) | [KNOWLEDGE.md](hr/hr-generalist/KNOWLEDGE.md) |
+| hr | line-manager | [INSTRUCTIONS.md](hr/line-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](hr/line-manager/KNOWLEDGE.md) |
+| hr | recruiter | [INSTRUCTIONS.md](hr/recruiter/INSTRUCTIONS.md) | [KNOWLEDGE.md](hr/recruiter/KNOWLEDGE.md) |
 | sales | account-executive | [INSTRUCTIONS.md](sales/account-executive/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/account-executive/KNOWLEDGE.md) |
 | sales | sales-development-rep | [INSTRUCTIONS.md](sales/sales-development-rep/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-development-rep/KNOWLEDGE.md) |
 | sales | sales-manager | [INSTRUCTIONS.md](sales/sales-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-manager/KNOWLEDGE.md) |
