@@ -68,7 +68,7 @@ A request to create, update or unpublish a website page, or the monthly website 
 - [ ] **Redirects:** never change an existing live URL slug or delete a page without mapping a 301 redirect to the closest relevant page and updating internal links.
 
 ## Accessibility and privacy basics
-Public-facing websites are commonly checked against W3C Web Content Accessibility Guidelines (WCAG 2.1 / 2.2 Level AA) basics, which digital accessibility laws such as the European Accessibility Act and US ADA guidance reference, and cookie/tracking laws (such as UK/EU PECR and ePrivacy rules) generally require prior consent before firing non-essential analytics or advertising tags for visitors in those jurisdictions. This is general information, not legal advice: verify your obligations with counsel and IT.
+Public-facing websites are commonly checked against W3C Web Content Accessibility Guidelines (WCAG 2.1 / 2.2 Level AA) basics, which accessibility rules such as the European Accessibility Act (through the EN 301 549 standard, which is built on WCAG 2.1 AA) and the US ADA (the DOJ rule for state and local government websites requires WCAG 2.1 AA, while DOJ guidance for businesses names WCAG as a helpful technical standard) draw on, and cookie and tracking laws (such as UK/EU PECR and ePrivacy rules) generally require prior consent before firing non-essential analytics or advertising tags for visitors in those jurisdictions, subject to limited exceptions. This is general information, not legal advice: verify your obligations with counsel and IT.
 
 Check on every page update:
 - [ ] Informative images have concise, descriptive `alt` text; purely decorative graphics use empty `alt=""`.
