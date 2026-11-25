@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=../../schemas/kpi.schema.json
+# kpis.md is generated from this file by `npm run build`.
+department: marketing
+kpis:
+  - id: MKT-KPI-001
+    name: Marketing qualified leads (MQLs)
+    category: leading
+    definition: Contacts that met the agreed fit and engagement threshold (or submitted a direct buying inquiry) and passed exclusions in the period.
+    formula: count of contacts reaching MQL status in the period, excluding existing customers, duplicates and disqualified records
+    unit: count
+    direction: higher
+    frequency: weekly
+    owner: demand-generation-manager
+    data_source: Marketing automation platform and CRM lead records (MKT-SOP-005)
+    starter_target: Calculate backward from the sales pipeline target using your own MQL-to-Stage-1 conversion rate; calibrate after one quarter of clean data
+    pitfalls: Lowering the score threshold inflates MQL count while flooding sales with unready contacts. Always read alongside MKT-KPI-002.
+
+  - id: MKT-KPI-002
+    name: MQL-to-SQL acceptance rate
+    category: quality
+    definition: Share of marketing qualified leads handed to sales that sales accepts as Grade A or B and converts to a Stage 1 Qualified opportunity under SAL-SOP-001.
+    formula: MQLs converted to Stage 1 Qualified opportunities ÷ total MQLs handed to sales in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: head-of-marketing
+    data_source: CRM lead disposition and opportunity creation records
+    starter_target: Track inbound demo/contact requests separately from content-scored MQLs and calibrate against your first 50 handoffs
+    pitfalls: Drops either when marketing loosens fit rules or when sales responds slowly. Check SAL-KPI-001 speed to lead before changing the scoring model.
+
+  - id: MKT-KPI-003
+    name: Marketing-sourced pipeline
+    category: lagging
+    definition: Total value of new opportunities reaching Stage 2 Discovery or later whose primary lead source is a marketing channel.
+    formula: sum(opportunity amount) for opportunities reaching Stage 2+ in the period with a marketing lead-creation source
+    unit: currency
+    direction: higher
+    frequency: monthly
+    owner: head-of-marketing
+    data_source: CRM opportunities with primary source and stage history
+    starter_target: Set to the share of new sales pipeline agreed with head-of-sales and owner-ceo in MKT-SOP-001
+    pitfalls: Counting Stage 1 opportunities before discovery inflates pipeline with unverified deal sizes. Count Stage 2+ only, matching SAL-KPI-007.
+
+  - id: MKT-KPI-004
+    name: Marketing-influenced pipeline
+    category: lagging
+    definition: Total value of Stage 2+ opportunities where at least one buyer contact had a meaningful marketing interaction before the opportunity closed.
+    formula: sum(opportunity amount) for Stage 2+ opportunities in the period with at least one logged marketing campaign response prior to close
+    unit: currency
+    direction: higher
+    frequency: monthly
+    owner: marketing-operations
+    data_source: CRM campaign member responses and opportunity contact roles
+    pitfalls: Never add sourced and influenced pipeline together, and never count passive email opens or post-signature touches as influence.
+
+  - id: MKT-KPI-005
+    name: Cost per qualified opportunity
+    category: efficiency
+    definition: Marketing program and media spend required to generate one marketing-sourced Stage 1 Qualified opportunity, overall and by channel.
+    formula: total marketing program and ad spend in the period ÷ marketing-sourced Stage 1 Qualified opportunities created in the period
+    unit: currency
+    direction: lower
+    frequency: monthly
+    owner: demand-generation-manager
+    data_source: Finance spend ledger or ad platform invoices and CRM opportunities
+    starter_target: Calibrate from your average deal size (SAL-KPI-005) and win rate (SAL-KPI-004) so acquisition cost stays inside the payback goal set with finance
+    pitfalls: Spend today often creates opportunities next month. Report rolling 90-day figures alongside monthly numbers and state whether agency fees are included.
+
+  - id: MKT-KPI-006
+    name: MQL routing and handoff time
+    category: efficiency
+    definition: Time from a contact meeting the MQL trigger to the lead being de-duplicated, enriched and assigned to a seller in the CRM.
+    formula: median(CRM owner assignment timestamp − MQL trigger timestamp) in minutes for MQLs in the period
+    unit: minutes
+    direction: lower
+    frequency: weekly
+    owner: marketing-operations
+    data_source: Marketing automation and CRM routing logs (MKT-SOP-005)
+    starter_target: Aim for under 15 minutes on automated web-form routing and under 60 minutes in business hours when human review is needed, then calibrate
+    pitfalls: Slow routing eats the seller's speed-to-lead window (SAL-KPI-001). Monitor sync errors daily rather than discovering broken forms at month-end.
+
+  - id: MKT-KPI-007
+    name: Marketing budget variance
+    category: quality
+    definition: Percentage difference between actual marketing spend and the approved budget for the period.
+    formula: (actual marketing spend − approved marketing budget) ÷ approved marketing budget × 100
+    unit: percent
+    direction: target
+    frequency: monthly
+    owner: head-of-marketing
+    data_source: Approved quarterly budget (MKT-SOP-001) and finance spend ledger
+    starter_target: Within ±5% of the approved period plan as a starting point, and never above 0% of the quarterly ceiling without owner-ceo approval
+    pitfalls: Ad platforms bill in arrears and annual tool renewals distort single months. Track committed spend alongside paid invoices.
+
+  - id: MKT-KPI-008
+    name: Campaign checklist-clean launch rate
+    category: quality
+    definition: Share of campaigns launched with every pre-launch check (UTMs, links, consent, brand and claim sign-off) verified before going live.
+    formula: campaigns launched with a complete MKT-SOP-002 pre-launch checklist ÷ total campaigns launched in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: demand-generation-manager
+    data_source: Campaign launch checklists (MKT-SOP-002)
+    starter_target: Starting point of 100% pre-launch checklist completion before any campaign goes live
+    pitfalls: Rushing a campaign live without UTMs or consent checks destroys attribution and creates compliance risk that cannot be fixed retroactively.
+
+  - id: MKT-KPI-009
+    name: Email unsubscribe and complaint rate
+    category: quality
+    definition: Share of delivered marketing emails that resulted in an opt-out or spam complaint, tracked per send and across the list.
+    formula: (unsubscribes + spam complaints) ÷ delivered emails × 100, reported both combined and separately
+    unit: percent
+    direction: lower
+    frequency: weekly
+    owner: marketing-operations
+    data_source: Email marketing platform delivery reports (MKT-SOP-004)
+    starter_target: Establish your 90-day median per send type and pause any segment or sequence that spikes noticeably above baseline or nears your ESP's complaint limit
+    pitfalls: Making unsubscribe links hard to find reduces unsubscribes by driving up spam complaints, which harms domain reputation far worse.
+
+  - id: MKT-KPI-010
+    name: Email hard bounce rate
+    category: quality
+    definition: Share of sent marketing emails permanently rejected because the address or domain is invalid.
+    formula: hard bounces ÷ emails sent × 100
+    unit: percent
+    direction: lower
+    frequency: weekly
+    owner: marketing-operations
+    data_source: Email marketing platform bounce logs (MKT-SOP-004)
+    starter_target: Keep near zero on warm lists by auto-suppressing hard bounces; pause any new or re-engaged segment that rises noticeably above baseline
+    pitfalls: Sending to unverified event lists or contacts untouched for a year causes bounce spikes that get your domain blocked for sales email too.
+
+  - id: MKT-KPI-011
+    name: Website conversion rate
+    category: leading
+    definition: Share of website sessions on key commercial and landing pages that complete a primary conversion action.
+    formula: completed primary conversions ÷ sessions on the measured page group × 100, segmented by page group and traffic source
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: content-marketer
+    data_source: Web analytics and CRM form submission logs (MKT-SOP-006)
+    starter_target: Record a 90-day baseline separately for high-intent pages (pricing, contact, demo) and educational pages (guides, blog), then improve against it
+    pitfalls: Site-wide conversion rate drops whenever educational blog traffic grows, masking healthy gains on high-intent pages. Always segment page groups.
+
+  - id: MKT-KPI-012
+    name: Organic search non-branded clicks
+    category: leading
+    definition: Clicks from unpaid search engine results on queries that do not include the business's brand name.
+    formula: total organic search clicks − organic clicks on queries matching brand name variants in the period
+    unit: count
+    direction: higher
+    frequency: monthly
+    owner: content-marketer
+    data_source: Search engine webmaster console (MKT-SOP-006)
+    starter_target: Track steady month-over-month and year-over-year growth from your baseline on topics tied to ICP problems
+    pitfalls: Chasing high-volume keywords unrelated to what you sell grows traffic with zero pipeline impact. Pair with conversions by landing page.
+
+  - id: MKT-KPI-013
+    name: Content claim and brand review pass rate
+    category: quality
+    definition: Share of published marketing assets that completed fact, brand and (where triggered) legal review with zero post-publish corrections or takedowns.
+    formula: published assets passing MKT-SOP-003 review with zero post-publish claim or compliance fixes ÷ total assets published in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: content-marketer
+    data_source: Content review checklists and post-publish correction log (MKT-SOP-003)
+    starter_target: Starting point of 100% pre-publish review completion and zero unsubstantiated claims published
+    pitfalls: Treating review as a last-minute formality encourages rushed approvals; verify claims before layout and scheduling.
+
+  - id: MKT-KPI-014
+    name: Social escalation response time
+    category: quality
+    definition: Time during business hours from an inbound social complaint, press inquiry or risk flag appearing to its approved acknowledgment or internal escalation.
+    formula: median(escalation or approved reply timestamp − inbound post/message timestamp) in business hours
+    unit: hours
+    direction: lower
+    frequency: weekly
+    owner: content-marketer
+    data_source: Social inbox log and internal escalation messages (MKT-SOP-007)
+    starter_target: Within 4 business hours for customer complaints and same business day for press or legal escalations, as a starting point to calibrate
+    pitfalls: Rewarding speed alone tempts staff to argue publicly or answer press without authority. Measure fast routing to the right owner, not hasty replies.
