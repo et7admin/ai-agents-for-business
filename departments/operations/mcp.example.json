@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "asana": { "type": "streamable-http", "url": "https://mcp.asana.com/v2/mcp" },
+    "atlassian": { "type": "streamable-http", "url": "https://mcp.atlassian.com/v1/mcp" },
+    "clickup": { "type": "streamable-http", "url": "https://mcp.clickup.com/mcp" },
+    "linear": { "type": "streamable-http", "url": "https://mcp.linear.app/mcp" },
+    "monday": { "type": "streamable-http", "url": "https://mcp.monday.com/mcp" },
+    "trello": { "type": "streamable-http", "url": "https://mcp.trello.com/v1" },
+    "zoho-projects": { "type": "streamable-http", "url": "https://claude-zohoprojects.zohomcp.com/mcp/message" },
+    "zoho-desk": { "type": "streamable-http", "url": "https://claude-zohodesk.zohomcp.com/mcp/message" },
+    "ramp": { "type": "streamable-http", "url": "https://mcp.ramp.com/mcp" },
+    "intuit-quickbooks": { "type": "streamable-http", "url": "https://ai-inc.quickbooks.intuit.com/v1/mcp" },
+    "xero": { "type": "streamable-http", "url": "https://mcp.xero.com/mcp" },
+    "zoho-books": { "type": "streamable-http", "url": "https://claude-zohobooks.zohomcp.com/mcp/message" },
+    "shopify": { "type": "streamable-http", "url": "https://setup.shopify.com/mcp" },
+    "square": { "type": "streamable-http", "url": "https://mcp.squareup.com/mcp" },
+    "notion": { "type": "streamable-http", "url": "https://mcp.notion.com/mcp" },
+    "google-drive": { "type": "streamable-http", "url": "https://drivemcp.googleapis.com/mcp/v1" },
+    "gmail": { "type": "streamable-http", "url": "https://gmailmcp.googleapis.com/mcp/v1" },
+    "google-calendar": { "type": "streamable-http", "url": "https://calendarmcp.googleapis.com/mcp/v1" },
+    "microsoft-365": { "type": "streamable-http", "url": "https://microsoft365.mcp.claude.com/mcp" },
+    "box": { "type": "streamable-http", "url": "https://mcp.box.com" },
+    "docusign": { "type": "streamable-http", "url": "https://mcp.docusign.com/mcp" },
+    "hubspot": { "type": "streamable-http", "url": "https://mcp.hubspot.com/anthropic" },
+    "salesforce": { "type": "streamable-http", "url": "https://api.salesforce.com/platform/mcp/v1/platform/headless-360" },
+    "slack": { "type": "streamable-http", "url": "https://mcp.slack.com/mcp" },
+    "zapier": { "type": "streamable-http", "url": "https://mcp.zapier.com/api/v1/connect" }
+  }
+}

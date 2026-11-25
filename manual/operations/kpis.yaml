@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=../../schemas/kpi.schema.json
+# kpis.md is generated from this file by `npm run build`.
+department: operations
+kpis:
+  - id: OPS-KPI-001
+    name: On-time project delivery
+    category: lagging
+    definition: Share of completed projects that achieved written customer or sponsor acceptance on or before the agreed baseline date (including approved change requests).
+    formula: projects accepted on or before agreed completion date ÷ projects completed in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: head-of-operations
+    data_source: Project tracker baseline dates, approved change logs and signed acceptance records
+    starter_target: Starting point of 85–90%; calibrate against your own project complexity and baseline
+    pitfalls: Quietly moving baseline dates without a formal approved change request makes late projects look on time. Enforce OPS-SOP-004.
+
+  - id: OPS-KPI-002
+    name: Time to kickoff
+    category: leading
+    definition: Business days from closed-won handoff (or internal project approval) to holding the kickoff meeting.
+    formula: median(kickoff held date − handoff confirmed date) in business days for projects started in the period
+    unit: days
+    direction: lower
+    frequency: monthly
+    owner: project-manager
+    data_source: Handoff completion timestamps (SAL-SOP-006) and project tracker kickoff dates
+    starter_target: Starting point of 5 business days or fewer for standard services projects; calibrate to your delivery model
+    pitfalls: Separate customer-caused scheduling delays (for example customer holidays) from internal capacity delays so you fix the right bottleneck.
+
+  - id: OPS-KPI-003
+    name: Project effort or cost variance
+    category: efficiency
+    definition: How closely completed projects finished against their approved baseline hours or direct cost.
+    formula: median((actual hours or direct cost − approved baseline) ÷ approved baseline × 100) across completed projects
+    unit: percent
+    direction: target
+    frequency: monthly
+    owner: project-manager
+    data_source: Time-tracking or job-costing records and project baselines (including approved change requests)
+    starter_target: Starting point within ±10% of approved baseline; calibrate after 10–20 completed projects
+    pitfalls: Under-recording overtime or unbilled rework hides overruns. Encourage honest time logging rather than punishing variances.
+
+  - id: OPS-KPI-004
+    name: Unapproved scope change rate
+    category: quality
+    definition: Share of scope or deliverable changes carried out without a prior approved change request.
+    formula: scope changes delivered without prior written approval ÷ total scope changes identified in the period × 100
+    unit: percent
+    direction: lower
+    frequency: monthly
+    owner: project-manager
+    data_source: Project closure reviews, change-request logs and quality audits (OPS-SOP-004)
+    starter_target: Starting point of 0% for changes affecting price, acceptance criteria or customer end dates
+    pitfalls: Making change control too slow tempts teams to bypass it. Keep small zero-cost trade-offs lightweight while still written down.
+
+  - id: OPS-KPI-005
+    name: Weekly status reporting timeliness
+    category: leading
+    definition: Share of active projects with a current RAG rating and updated RAID log published before the weekly operations review.
+    formula: active projects updated on time this week ÷ active projects × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: project-manager
+    data_source: Project tracker weekly status log
+    starter_target: Starting point of 95% or more
+    pitfalls: Copy-pasted "Green" updates with stale dates pass a naive check. Challenge projects that stay Green right until they miss a milestone.
+
+  - id: OPS-KPI-006
+    name: Delivery capacity utilization
+    category: efficiency
+    definition: Share of available delivery hours spent on scheduled customer or approved project delivery work.
+    formula: scheduled or logged delivery hours ÷ available delivery hours (excluding leave, public holidays and company training) × 100
+    unit: percent
+    direction: target
+    frequency: weekly
+    owner: head-of-operations
+    data_source: Capacity schedule and time-tracking records (OPS-SOP-005)
+    starter_target: Starting point of 75–85% for services delivery staff; calibrate to role mix and travel time
+    pitfalls: Pushing utilization toward 100% eliminates buffer for sickness, urgent issues and quality checks, causing cascading late deliveries.
+
+  - id: OPS-KPI-007
+    name: Purchase order compliance
+    category: quality
+    definition: Share of addressable non-payroll supplier spend backed by an approved purchase order issued before the supplier invoice date.
+    formula: supplier spend with a pre-approved PO ÷ total addressable non-payroll supplier spend × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: procurement-specialist
+    data_source: Procurement log and accounts payable bill records (excluding pre-defined exemptions such as utilities or rent)
+    starter_target: Starting point of 90% or more on non-exempt spend
+    pitfalls: Raising retrospective "after-the-invoice" POs defeats spend control. Check PO approved date against invoice date.
+
+  - id: OPS-KPI-008
+    name: Purchase request cycle time
+    category: efficiency
+    definition: Business hours from a complete purchase request arriving to the approved purchase order being ready to issue.
+    formula: median(PO ready timestamp − complete request submitted timestamp) in business hours
+    unit: hours
+    direction: lower
+    frequency: monthly
+    owner: procurement-specialist
+    data_source: Purchase request tracker timestamps (OPS-SOP-001)
+    starter_target: Starting point under 16 business hours for standard requests using existing approved suppliers; calibrate by spend tier
+    pitfalls: Pause or report separately the time spent waiting on competitive supplier quotes or legal review on new contracts.
+
+  - id: OPS-KPI-009
+    name: Supplier on-time and in-full rate
+    category: quality
+    definition: Share of supplier orders or subcontractor milestones delivered on the agreed date, in full quantity and passing incoming quality check.
+    formula: supplier deliveries or milestones on time, in full and passing check ÷ total supplier deliveries or milestones in the period × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: procurement-specialist
+    data_source: Receipt confirmations (OPS-SOP-001) and supplier scorecards (OPS-SOP-002)
+    starter_target: Starting point of 90–95% for critical and standard suppliers; calibrate by category
+    pitfalls: Unrealistic lead times requested on urgent orders make reliable suppliers look late. Measure against the supplier-confirmed PO date.
+
+  - id: OPS-KPI-010
+    name: Stock-out rate
+    category: lagging
+    definition: For businesses that hold stock, the share of active stocked items that reached zero available stock during the period.
+    formula: active stocked SKUs hitting zero available stock in the period ÷ total active stocked SKUs × 100
+    unit: percent
+    direction: lower
+    frequency: monthly
+    owner: operations-coordinator
+    data_source: Inventory system or stock ledger (OPS-SOP-006)
+    starter_target: Starting point under 2% for critical (Class A) items; skip if the business holds no stock
+    pitfalls: Over-ordering hides stock-outs while tying up cash and creating dead stock. Review alongside obsolete stock and write-offs.
+
+  - id: OPS-KPI-011
+    name: Inventory count accuracy
+    category: quality
+    definition: For businesses that hold stock, the share of cycle-counted items whose physical count matches the system record within the set tolerance.
+    formula: cycle-counted SKUs within tolerance ÷ total SKUs cycle-counted in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: operations-coordinator
+    data_source: Cycle count sheets and inventory ledger (OPS-SOP-006)
+    starter_target: Starting point of 97% or more for Class A items; skip if the business holds no stock
+    pitfalls: Showing the system quantity on count sheets biases counters. Use blind counts so discrepancies surface honestly.
+
+  - id: OPS-KPI-012
+    name: First-time quality pass rate
+    category: quality
+    definition: Share of project deliverables, service jobs or incoming goods that pass their quality checkpoint on the first review without rework.
+    formula: items passing quality check on first review ÷ total items checked in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: head-of-operations
+    data_source: Quality checklists and non-conformance log (OPS-SOP-007)
+    starter_target: Starting point of 90% or more; calibrate once checkpoints are consistently logged
+    pitfalls: Rubber-stamping checklists produces a 100% pass rate alongside rising customer complaints. Cross-check against customer-reported defects.
+
+  - id: OPS-KPI-013
+    name: Corrective action on-time closure
+    category: leading
+    definition: Share of corrective and preventive actions (CAPAs) completed and verified on or before their agreed due date.
+    formula: CAPAs verified and closed on or before due date ÷ CAPAs due in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: head-of-operations
+    data_source: Non-conformance and CAPA register (OPS-SOP-007, OPS-SOP-008)
+    starter_target: Starting point of 90% or more, and 100% for critical safety or quality CAPAs
+    pitfalls: Closing a CAPA when the task is done rather than when effectiveness is verified lets the same defect return.
+
+  - id: OPS-KPI-014
+    name: Internal request and maintenance SLA attainment
+    category: efficiency
+    definition: Share of facilities, workplace and maintenance requests resolved within the target time for their priority level.
+    formula: requests resolved within priority target ÷ requests closed in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: operations-coordinator
+    data_source: Internal request log or ticketing tool (OPS-SOP-008)
+    starter_target: Starting point of 90% or more across P1–P3 requests
+    pitfalls: Marking tickets resolved when a contractor is merely booked inflates the score. Close only when the requester or site check confirms completion.
+
+  - id: OPS-KPI-015
+    name: SOP review currency
+    category: quality
+    definition: Share of active SOPs across the company manual reviewed within their stated review cycle.
+    formula: active SOPs with last_reviewed within review_cycle ÷ total active SOPs × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: head-of-operations
+    data_source: SOP frontmatter dates and SOP change log (OPS-SOP-009)
+    starter_target: Starting point of 95% or more at each quarterly review
+    pitfalls: Bumping last_reviewed without checking whether the team actually follows the steps turns the manual into shelfware.
