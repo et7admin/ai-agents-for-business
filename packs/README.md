@@ -10,6 +10,9 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
+| customer-success | customer-success-manager | [INSTRUCTIONS.md](customer-success/customer-success-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](customer-success/customer-success-manager/KNOWLEDGE.md) |
+| customer-success | support-agent | [INSTRUCTIONS.md](customer-success/support-agent/INSTRUCTIONS.md) | [KNOWLEDGE.md](customer-success/support-agent/KNOWLEDGE.md) |
+| customer-success | support-lead | [INSTRUCTIONS.md](customer-success/support-lead/INSTRUCTIONS.md) | [KNOWLEDGE.md](customer-success/support-lead/KNOWLEDGE.md) |
 | finance | accounts-payable-specialist | [INSTRUCTIONS.md](finance/accounts-payable-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/accounts-payable-specialist/KNOWLEDGE.md) |
 | finance | accounts-receivable-specialist | [INSTRUCTIONS.md](finance/accounts-receivable-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/accounts-receivable-specialist/KNOWLEDGE.md) |
 | finance | bookkeeper | [INSTRUCTIONS.md](finance/bookkeeper/INSTRUCTIONS.md) | [KNOWLEDGE.md](finance/bookkeeper/KNOWLEDGE.md) |
@@ -20,6 +23,9 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 | it | it-support-technician | [INSTRUCTIONS.md](it/it-support-technician/INSTRUCTIONS.md) | [KNOWLEDGE.md](it/it-support-technician/KNOWLEDGE.md) |
 | it | security-lead | [INSTRUCTIONS.md](it/security-lead/INSTRUCTIONS.md) | [KNOWLEDGE.md](it/security-lead/KNOWLEDGE.md) |
 | it | systems-administrator | [INSTRUCTIONS.md](it/systems-administrator/INSTRUCTIONS.md) | [KNOWLEDGE.md](it/systems-administrator/KNOWLEDGE.md) |
+| marketing | content-marketer | [INSTRUCTIONS.md](marketing/content-marketer/INSTRUCTIONS.md) | [KNOWLEDGE.md](marketing/content-marketer/KNOWLEDGE.md) |
+| marketing | demand-generation-manager | [INSTRUCTIONS.md](marketing/demand-generation-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](marketing/demand-generation-manager/KNOWLEDGE.md) |
+| marketing | marketing-operations | [INSTRUCTIONS.md](marketing/marketing-operations/INSTRUCTIONS.md) | [KNOWLEDGE.md](marketing/marketing-operations/KNOWLEDGE.md) |
 | operations | operations-coordinator | [INSTRUCTIONS.md](operations/operations-coordinator/INSTRUCTIONS.md) | [KNOWLEDGE.md](operations/operations-coordinator/KNOWLEDGE.md) |
 | operations | procurement-specialist | [INSTRUCTIONS.md](operations/procurement-specialist/INSTRUCTIONS.md) | [KNOWLEDGE.md](operations/procurement-specialist/KNOWLEDGE.md) |
 | operations | project-manager | [INSTRUCTIONS.md](operations/project-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](operations/project-manager/KNOWLEDGE.md) |
