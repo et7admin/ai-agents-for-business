@@ -23,7 +23,7 @@ outputs:
   - Kickoff held and written kickoff summary sent (Stage 3 Active)
 kpis: [OPS-KPI-002, OPS-KPI-001, OPS-KPI-006]
 skills: [kick-off-project]
-related_sops: [SAL-SOP-006, OPS-SOP-004, OPS-SOP-005, OPS-SOP-007]
+related_sops: [SAL-SOP-006, OPS-SOP-004, OPS-SOP-005, OPS-SOP-007, CS-SOP-005, FIN-SOP-001]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

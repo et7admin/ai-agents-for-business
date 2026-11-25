@@ -23,7 +23,7 @@ outputs:
   - Documented 30, 60 and 90-day (and probation) check-ins
 kpis: [HR-KPI-006, HR-KPI-007, HR-KPI-008, HR-KPI-010]
 skills: [plan-employee-onboarding]
-related_sops: [HR-SOP-003, HR-SOP-005, HR-SOP-006, HR-SOP-009]
+related_sops: [HR-SOP-003, HR-SOP-005, HR-SOP-006, HR-SOP-009, IT-SOP-002, IT-SOP-003, IT-SOP-007]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

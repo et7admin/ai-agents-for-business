@@ -24,7 +24,7 @@ outputs:
   - Confirmed renewal details sent to Finance
 kpis: [CS-KPI-012, CS-KPI-013]
 skills: [prep-renewal]
-related_sops: [CS-SOP-006, CS-SOP-008, SAL-SOP-004, SAL-SOP-006]
+related_sops: [CS-SOP-006, CS-SOP-008, SAL-SOP-004, SAL-SOP-006, FIN-SOP-001]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

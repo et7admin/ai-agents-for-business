@@ -24,7 +24,7 @@ outputs:
   - Semiannual refresh or retirement decisions on existing content
 kpis: [MKT-KPI-011, MKT-KPI-012, MKT-KPI-013]
 skills: [write-marketing-content, review-brand-and-claims]
-related_sops: [MKT-SOP-002, MKT-SOP-004, MKT-SOP-006, MKT-SOP-007, SAL-SOP-008]
+related_sops: [MKT-SOP-002, MKT-SOP-004, MKT-SOP-006, MKT-SOP-007, SAL-SOP-008, CS-SOP-006]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

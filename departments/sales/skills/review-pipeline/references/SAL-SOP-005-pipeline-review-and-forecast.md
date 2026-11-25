@@ -24,7 +24,7 @@ outputs:
   - One-paragraph summary for leadership
 kpis: [SAL-KPI-007, SAL-KPI-008, SAL-KPI-009, SAL-KPI-010]
 skills: [review-pipeline]
-related_sops: [SAL-SOP-007, SAL-SOP-004, SAL-SOP-008]
+related_sops: [SAL-SOP-007, SAL-SOP-004, SAL-SOP-008, FIN-SOP-008, MKT-SOP-008]
 max_autonomy: A3
 review_cycle: quarterly
 last_reviewed: 2026-11-24

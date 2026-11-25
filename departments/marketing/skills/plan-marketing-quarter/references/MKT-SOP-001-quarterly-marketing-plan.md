@@ -26,7 +26,7 @@ outputs:
   - Quarterly measurement plan with KPI targets and stop/scale thresholds
 kpis: [MKT-KPI-001, MKT-KPI-002, MKT-KPI-003, MKT-KPI-005, MKT-KPI-007]
 skills: [plan-marketing-quarter]
-related_sops: [MKT-SOP-002, MKT-SOP-005, MKT-SOP-008, SAL-SOP-005, SAL-SOP-008]
+related_sops: [MKT-SOP-002, MKT-SOP-005, MKT-SOP-008, SAL-SOP-005, SAL-SOP-008, FIN-SOP-007]
 max_autonomy: A1
 review_cycle: quarterly
 last_reviewed: 2026-11-25

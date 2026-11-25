@@ -24,7 +24,7 @@ outputs:
   - Receipt confirmation matched to the PO and handed to accounts payable
 kpis: [OPS-KPI-007, OPS-KPI-008, OPS-KPI-009]
 skills: [prepare-purchase-request]
-related_sops: [OPS-SOP-002, OPS-SOP-006, OPS-SOP-007]
+related_sops: [OPS-SOP-002, OPS-SOP-006, OPS-SOP-007, FIN-SOP-003, IT-SOP-003]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

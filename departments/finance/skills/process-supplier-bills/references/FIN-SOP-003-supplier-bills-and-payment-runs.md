@@ -23,7 +23,7 @@ outputs:
   - Funds released in the bank by an authorized human and remittance advice sent
 kpis: [FIN-KPI-006, FIN-KPI-007]
 skills: [process-supplier-bills]
-related_sops: [FIN-SOP-004, FIN-SOP-005, FIN-SOP-008]
+related_sops: [FIN-SOP-004, FIN-SOP-005, FIN-SOP-008, OPS-SOP-001, OPS-SOP-002]
 max_autonomy: A1
 review_cycle: quarterly
 last_reviewed: 2026-11-25

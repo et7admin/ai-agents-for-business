@@ -23,7 +23,7 @@ outputs:
   - Human submission to the payroll provider and post-run audit archive
 kpis: [HR-KPI-014]
 skills: [prepare-payroll-changes]
-related_sops: [HR-SOP-004, HR-SOP-006, HR-SOP-007, HR-SOP-008]
+related_sops: [HR-SOP-004, HR-SOP-006, HR-SOP-007, HR-SOP-008, FIN-SOP-006, FIN-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
 last_reviewed: 2026-11-25

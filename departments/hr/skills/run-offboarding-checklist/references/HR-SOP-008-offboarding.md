@@ -24,7 +24,7 @@ outputs:
   - Optional exit interview notes and retained former-employee records
 kpis: [HR-KPI-012, HR-KPI-013, HR-KPI-014]
 skills: [run-offboarding-checklist]
-related_sops: [HR-SOP-001, HR-SOP-007, HR-SOP-009]
+related_sops: [HR-SOP-001, HR-SOP-007, HR-SOP-009, IT-SOP-002, IT-SOP-003]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

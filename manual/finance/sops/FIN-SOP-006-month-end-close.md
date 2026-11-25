@@ -23,7 +23,7 @@ outputs:
   - Locked accounting period and monthly management pack for leadership
 kpis: [FIN-KPI-010, FIN-KPI-009]
 skills: [run-month-end-close]
-related_sops: [FIN-SOP-001, FIN-SOP-003, FIN-SOP-004, FIN-SOP-005, FIN-SOP-007]
+related_sops: [FIN-SOP-001, FIN-SOP-003, FIN-SOP-004, FIN-SOP-005, FIN-SOP-007, HR-SOP-009]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

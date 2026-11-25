@@ -24,7 +24,7 @@ outputs:
   - Customer welcomed and introduced to their delivery contact
 kpis: [SAL-KPI-014, SAL-KPI-005]
 skills: [handoff-closed-deal]
-related_sops: [SAL-SOP-004, SAL-SOP-008]
+related_sops: [SAL-SOP-004, SAL-SOP-008, CS-SOP-005, OPS-SOP-003, FIN-SOP-001]
 max_autonomy: A3
 review_cycle: quarterly
 last_reviewed: 2026-11-24

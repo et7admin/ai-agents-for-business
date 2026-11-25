@@ -4,7 +4,7 @@
 
 Each department has written procedures: roles, responsibilities, SOPs, workflows, KPIs, tools and connectors. Each department also ships as a portable agent plugin whose skills carry out those procedures step by step, and the human approval steps are built in. You can use the manual without any AI, or you can use the agents knowing exactly which written procedure they follow.
 
-> **Status:** early build. The **Sales** department is complete and is the reference for every other department. See the [roadmap](ROADMAP.md).
+> **Status:** v0.1. Seven core departments are in: **60 SOPs, 101 KPIs, 66 skills and 23 role agents**. The specific legal statements flagged while drafting (52) were fact-checked against primary sources, and 16 were corrected. This is still general guidance: check SOPs that touch law with a professional in your jurisdiction. See the [roadmap](ROADMAP.md).
 
 ---
 
@@ -27,17 +27,19 @@ Every skill names the SOP it carries out, and every SOP step is tagged with the 
 
 ## Departments
 
-| Department | Manual | Agent plugin | Status |
-|---|---|---|---|
-| Company foundations | [manual](manual/00-company-foundations/) | — | ✅ v0.1 |
-| Sales | [manual](manual/sales/) | [plugin](departments/sales/) | ✅ v0.1 (reference) |
-| Marketing | — | — | Planned |
-| Customer Support & Success | — | — | Planned |
-| HR / People | — | — | Planned |
-| IT | — | — | Planned |
-| Finance & Accounting | — | — | Planned |
-| Operations | — | — | Planned |
-| Legal & Compliance, Procurement, Product, Executive | — | — | Later |
+| Department | Manual | Agent plugin | SOPs | Skills | Agents | Status |
+|---|---|---|---|---|---|---|
+| Company foundations | [manual](manual/00-company-foundations/) | — | — | — | — | ✅ v0.1 |
+| Sales | [manual](manual/sales/) | [`business-sales`](departments/sales/) | 8 | 10 | 4 | ✅ v0.1 (reference) |
+| Marketing | [manual](manual/marketing/) | [`business-marketing`](departments/marketing/) | 8 | 9 | 3 | ✅ v0.1 |
+| Customer Support & Success | [manual](manual/customer-success/) | [`business-customer-success`](departments/customer-success/) | 8 | 8 | 3 | ✅ v0.1 |
+| HR / People | [manual](manual/hr/) | [`business-hr`](departments/hr/) | 9 | 10 | 3 | ✅ v0.1 |
+| IT | [manual](manual/it/) | [`business-it`](departments/it/) | 9 | 10 | 3 | ✅ v0.1 |
+| Finance & Accounting | [manual](manual/finance/) | [`business-finance`](departments/finance/) | 9 | 9 | 4 | ✅ v0.1 |
+| Operations | [manual](manual/operations/) | [`business-operations`](departments/operations/) | 9 | 10 | 3 | ✅ v0.1 |
+| Legal & Compliance, Procurement, Product, Executive | — | — | — | — | — | Later |
+
+Departments link to each other where the work hands over. For example, Sales' closed-deal handoff feeds Customer Success onboarding, Operations project kickoff and Finance invoicing, and HR offboarding triggers IT access removal. Each SOP lists these in its `related_sops`.
 
 ## Three ways to use it
 
@@ -50,6 +52,8 @@ Claude Code:
 ```bash
 claude plugin marketplace add et7admin/ai-agents-for-business
 claude plugin install business-sales@ai-agents-for-business
+# and any of: business-marketing, business-customer-success, business-hr,
+#             business-it, business-finance, business-operations
 ```
 
 Other tools: copy `departments/<department>/skills/` into the skills folder your tool reads (for example `.agents/skills/` or `.claude/skills/`). See [getting started](docs/getting-started.md).

@@ -23,7 +23,7 @@ outputs:
   - Updated rolling reforecast (quarterly or when triggered)
 kpis: [FIN-KPI-011]
 skills: [analyze-budget-variance]
-related_sops: [FIN-SOP-006, FIN-SOP-008]
+related_sops: [FIN-SOP-006, FIN-SOP-008, MKT-SOP-001, HR-SOP-001]
 max_autonomy: A1
 review_cycle: quarterly
 last_reviewed: 2026-11-25

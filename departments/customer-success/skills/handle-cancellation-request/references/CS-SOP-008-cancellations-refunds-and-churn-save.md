@@ -23,7 +23,7 @@ outputs:
   - Exit survey response, standardized churn reason, final billing handoff and data export/deletion handoff
 kpis: [CS-KPI-012, CS-KPI-014]
 skills: [handle-cancellation-request]
-related_sops: [CS-SOP-001, CS-SOP-006, CS-SOP-007, SAL-SOP-008]
+related_sops: [CS-SOP-001, CS-SOP-006, CS-SOP-007, SAL-SOP-008, FIN-SOP-001, FIN-SOP-002]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

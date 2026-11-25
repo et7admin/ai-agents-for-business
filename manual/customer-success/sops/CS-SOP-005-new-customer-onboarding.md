@@ -23,7 +23,7 @@ outputs:
   - Written customer onboarding sign-off and transition to Active health rhythm (CS-SOP-006)
 kpis: [CS-KPI-009, CS-KPI-010, CS-KPI-012]
 skills: [plan-customer-onboarding]
-related_sops: [SAL-SOP-006, CS-SOP-004, CS-SOP-006]
+related_sops: [SAL-SOP-006, CS-SOP-004, CS-SOP-006, OPS-SOP-003, FIN-SOP-001]
 max_autonomy: A3
 review_cycle: quarterly
 last_reviewed: 2026-11-25

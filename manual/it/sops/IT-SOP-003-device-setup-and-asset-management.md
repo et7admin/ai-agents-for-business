@@ -23,7 +23,7 @@ outputs:
   - Verified return, clean rebuild for reassignment, or documented cryptographic wipe / destruction record
 kpis: [IT-KPI-007, IT-KPI-008]
 skills: [plan-device-setup]
-related_sops: [IT-SOP-001, IT-SOP-002, IT-SOP-004, IT-SOP-006]
+related_sops: [IT-SOP-001, IT-SOP-002, IT-SOP-004, IT-SOP-006, OPS-SOP-001, HR-SOP-008]
 max_autonomy: A2
 review_cycle: semiannual
 last_reviewed: 2026-11-25

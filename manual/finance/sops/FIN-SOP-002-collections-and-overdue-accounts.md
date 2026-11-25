@@ -22,7 +22,7 @@ outputs:
   - Escalations for 45+ day overdue accounts, payment-plan requests and write-off proposals
 kpis: [FIN-KPI-003, FIN-KPI-004, FIN-KPI-005]
 skills: [chase-overdue-invoices]
-related_sops: [FIN-SOP-001, FIN-SOP-005, FIN-SOP-008]
+related_sops: [FIN-SOP-001, FIN-SOP-005, FIN-SOP-008, CS-SOP-003, CS-SOP-008]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

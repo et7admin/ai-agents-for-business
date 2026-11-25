@@ -23,7 +23,7 @@ outputs:
   - Cash status alert (Green / Amber / Red) and recommended human actions
 kpis: [FIN-KPI-012, FIN-KPI-013, FIN-KPI-003]
 skills: [forecast-cash-flow]
-related_sops: [FIN-SOP-002, FIN-SOP-003, FIN-SOP-005, FIN-SOP-009, SAL-SOP-005]
+related_sops: [FIN-SOP-002, FIN-SOP-003, FIN-SOP-005, FIN-SOP-009, SAL-SOP-005, HR-SOP-009]
 max_autonomy: A1
 review_cycle: quarterly
 last_reviewed: 2026-11-25

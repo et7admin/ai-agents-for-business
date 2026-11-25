@@ -23,7 +23,7 @@ outputs:
   - Weekly sequence performance notes
 kpis: [SAL-KPI-011, SAL-KPI-003, SAL-KPI-002]
 skills: [research-prospect, draft-outreach]
-related_sops: [SAL-SOP-001, SAL-SOP-007]
+related_sops: [SAL-SOP-001, SAL-SOP-007, MKT-SOP-004]
 max_autonomy: A3
 review_cycle: quarterly
 last_reviewed: 2026-11-24

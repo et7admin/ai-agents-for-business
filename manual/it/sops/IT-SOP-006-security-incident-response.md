@@ -23,7 +23,7 @@ outputs:
   - Blameless post-incident review with dated corrective actions within 5 business days
 kpis: [IT-KPI-012, IT-KPI-013]
 skills: [run-security-incident]
-related_sops: [IT-SOP-001, IT-SOP-003, IT-SOP-004, IT-SOP-005, IT-SOP-007]
+related_sops: [IT-SOP-001, IT-SOP-003, IT-SOP-004, IT-SOP-005, IT-SOP-007, CS-SOP-003]
 max_autonomy: A1
 review_cycle: semiannual
 last_reviewed: 2026-11-25

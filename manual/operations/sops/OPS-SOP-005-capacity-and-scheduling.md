@@ -24,7 +24,7 @@ outputs:
   - Feasibility and earliest-start guidance shared with Sales and Customer Success
 kpis: [OPS-KPI-006, OPS-KPI-001, OPS-KPI-002]
 skills: [plan-capacity]
-related_sops: [OPS-SOP-003, OPS-SOP-004, OPS-SOP-001, OPS-SOP-002]
+related_sops: [OPS-SOP-003, OPS-SOP-004, OPS-SOP-001, OPS-SOP-002, HR-SOP-001]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

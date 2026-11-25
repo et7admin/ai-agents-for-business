@@ -24,7 +24,7 @@ outputs:
   - Renewal keep/renegotiate/cancel decisions and remediated shadow-IT apps
 kpis: [IT-KPI-006, IT-KPI-014]
 skills: [review-saas-vendor]
-related_sops: [IT-SOP-001, IT-SOP-002, IT-SOP-009]
+related_sops: [IT-SOP-001, IT-SOP-002, IT-SOP-009, OPS-SOP-001, OPS-SOP-002]
 max_autonomy: A1
 review_cycle: semiannual
 last_reviewed: 2026-11-25

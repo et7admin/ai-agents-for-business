@@ -23,7 +23,7 @@ outputs:
   - Paused scheduled queue during any active incident or crisis
 kpis: [MKT-KPI-014, MKT-KPI-013]
 skills: [draft-social-posts]
-related_sops: [MKT-SOP-002, MKT-SOP-003, MKT-SOP-005, MKT-SOP-008]
+related_sops: [MKT-SOP-002, MKT-SOP-003, MKT-SOP-005, MKT-SOP-008, CS-SOP-001, IT-SOP-006]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

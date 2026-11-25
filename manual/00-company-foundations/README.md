@@ -19,4 +19,10 @@ The rules every department and agent shares. Read this before adopting any depar
 
 ## Departments
 - [Sales](../sales/)
-- Marketing, Customer Support & Success, HR, IT, Finance, Operations: see the [roadmap](../../ROADMAP.md)
+- [Marketing](../marketing/)
+- [Customer Support & Success](../customer-success/)
+- [HR / People](../hr/)
+- [IT](../it/)
+- [Finance & Accounting](../finance/)
+- [Operations](../operations/)
+- Legal & Compliance, Procurement, Product and Executive: see the [roadmap](../../ROADMAP.md)

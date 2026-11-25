@@ -23,7 +23,7 @@ outputs:
   - Corrective actions logged (OPS-SOP-007) and human regulatory-reporting review completed where applicable
 kpis: [OPS-KPI-014, OPS-KPI-013]
 skills: [handle-facilities-request]
-related_sops: [OPS-SOP-001, OPS-SOP-002, OPS-SOP-007]
+related_sops: [OPS-SOP-001, OPS-SOP-002, OPS-SOP-007, IT-SOP-001]
 max_autonomy: A3
 review_cycle: quarterly
 last_reviewed: 2026-11-25

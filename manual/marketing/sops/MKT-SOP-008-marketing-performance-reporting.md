@@ -24,7 +24,7 @@ outputs:
   - Approved budget-shift log (or escalation to owner-ceo if outside delegated limits)
 kpis: [MKT-KPI-001, MKT-KPI-002, MKT-KPI-003, MKT-KPI-004, MKT-KPI-005, MKT-KPI-007, MKT-KPI-011]
 skills: [report-marketing-performance]
-related_sops: [MKT-SOP-001, MKT-SOP-002, MKT-SOP-005, SAL-SOP-005, SAL-SOP-008]
+related_sops: [MKT-SOP-001, MKT-SOP-002, MKT-SOP-005, SAL-SOP-005, SAL-SOP-008, FIN-SOP-007]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

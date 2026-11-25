@@ -23,7 +23,7 @@ outputs:
   - Approved credit note (when triggered) with reason code and audit trail
 kpis: [FIN-KPI-001, FIN-KPI-002]
 skills: [prepare-invoices]
-related_sops: [SAL-SOP-006, FIN-SOP-002, FIN-SOP-005, FIN-SOP-006]
+related_sops: [SAL-SOP-006, FIN-SOP-002, FIN-SOP-005, FIN-SOP-006, CS-SOP-007, CS-SOP-008]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

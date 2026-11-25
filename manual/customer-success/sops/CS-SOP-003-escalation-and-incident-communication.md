@@ -23,7 +23,7 @@ outputs:
   - Blameless post-incident review with dated preventative actions
 kpis: [CS-KPI-001, CS-KPI-002, CS-KPI-003]
 skills: [escalate-issue]
-related_sops: [CS-SOP-001, CS-SOP-002, CS-SOP-004, CS-SOP-006]
+related_sops: [CS-SOP-001, CS-SOP-002, CS-SOP-004, CS-SOP-006, IT-SOP-006]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

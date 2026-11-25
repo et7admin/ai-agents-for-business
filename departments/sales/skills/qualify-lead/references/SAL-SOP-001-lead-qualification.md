@@ -23,7 +23,7 @@ outputs:
   - For C/D leads, a recorded reason and a return to marketing nurture
 kpis: [SAL-KPI-001, SAL-KPI-002, SAL-KPI-003]
 skills: [qualify-lead]
-related_sops: [SAL-SOP-002, SAL-SOP-003, SAL-SOP-007]
+related_sops: [SAL-SOP-002, SAL-SOP-003, SAL-SOP-007, MKT-SOP-005]
 max_autonomy: A3
 review_cycle: quarterly
 last_reviewed: 2026-11-24

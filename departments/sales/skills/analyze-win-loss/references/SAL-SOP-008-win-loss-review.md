@@ -22,7 +22,7 @@ outputs:
   - Agreed actions for sales, marketing, product and delivery
 kpis: [SAL-KPI-015, SAL-KPI-004, SAL-KPI-013]
 skills: [analyze-win-loss]
-related_sops: [SAL-SOP-005, SAL-SOP-007, SAL-SOP-003]
+related_sops: [SAL-SOP-005, SAL-SOP-007, SAL-SOP-003, MKT-SOP-003, OPS-SOP-009]
 max_autonomy: A1
 review_cycle: semiannual
 last_reviewed: 2026-11-24

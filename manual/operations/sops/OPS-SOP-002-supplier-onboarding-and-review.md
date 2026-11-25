@@ -24,7 +24,7 @@ outputs:
   - Periodic supplier scorecard and renewal, remediation or exit plan
 kpis: [OPS-KPI-009, OPS-KPI-007]
 skills: [review-supplier]
-related_sops: [OPS-SOP-001, OPS-SOP-007]
+related_sops: [OPS-SOP-001, OPS-SOP-007, FIN-SOP-003, IT-SOP-008]
 max_autonomy: A1
 review_cycle: semiannual
 last_reviewed: 2026-11-25

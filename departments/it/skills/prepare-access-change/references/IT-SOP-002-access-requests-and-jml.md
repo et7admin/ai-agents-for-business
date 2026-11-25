@@ -23,7 +23,7 @@ outputs:
   - Updated user/access audit trail for IT-SOP-009
 kpis: [IT-KPI-005, IT-KPI-006, IT-KPI-007]
 skills: [prepare-access-change]
-related_sops: [IT-SOP-001, IT-SOP-003, IT-SOP-008, IT-SOP-009]
+related_sops: [IT-SOP-001, IT-SOP-003, IT-SOP-008, IT-SOP-009, HR-SOP-004, HR-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
 last_reviewed: 2026-11-25

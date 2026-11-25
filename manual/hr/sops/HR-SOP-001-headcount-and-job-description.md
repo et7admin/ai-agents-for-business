@@ -23,7 +23,7 @@ outputs:
   - Stage 1 Open requisition created in the applicant tracking system
 kpis: [HR-KPI-001, HR-KPI-003, HR-KPI-005]
 skills: [write-job-description]
-related_sops: [HR-SOP-002, HR-SOP-003]
+related_sops: [HR-SOP-002, HR-SOP-003, FIN-SOP-007, OPS-SOP-005]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-25

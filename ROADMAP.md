@@ -1,6 +1,6 @@
 # Roadmap
 
-## Phase 1: Foundation and reference department ✅ in progress
+## Phase 1: Foundation and reference department ✅ done
 - [x] Repo structure, license, contribution rules
 - [x] Schemas and templates for SOPs, KPIs, skills, agents and business context
 - [x] Company foundations: governance and autonomy levels, roles directory, numbering
@@ -19,17 +19,22 @@ A small, stateless MCP server in `servers/skills-mcp/` that serves every departm
 
 Status of the extension (checked 2026-11-24): public beta in Claude and Claude Code. On by default for Pro, Max and Ultra; Team needs an admin to enable it; Enterprise is coming soon. SDK and other-client support is still in progress, so the plugin, skill folders and chat packs remain the main ways to install.
 
-## Phase 3: Core departments
-Built from the Sales reference, one department per pull request, each reviewed against the [authoring guide](docs/authoring-guide.md).
+## Phase 3: Core departments ✅ v0.1 done (2026-11-25)
+Built from the Sales reference against the [authoring guide](docs/authoring-guide.md). Each department was drafted in its own branch. A reviewer then checked its scope, safety rules and validation, and fact-checked every specific legal statement the drafts flagged against primary sources (52 checked, 16 corrected, none wrong).
 
-| Department | Planned SOP prefix | Example SOPs |
-|---|---|---|
-| Marketing | `MKT` | Campaign planning, content production, SEO, email programs, lead handoff to sales, brand review |
-| Customer Support & Success | `CS` | Ticket triage, escalation, onboarding, health scoring, renewals, churn save |
-| HR / People | `HR` | Requisition, hiring, onboarding, performance reviews, offboarding, policy questions |
-| IT | `IT` | Access requests, device setup, patching, incident response, backup checks, vendor/SaaS review |
-| Finance & Accounting | `FIN` | Invoicing and collections, AP, expense review, month-end close, budgeting, cash forecast |
-| Operations | `OPS` | Vendor management, inventory, quality checks, project intake, process improvement |
+| Department | Prefix | SOPs | Highlights |
+|---|---|---|---|
+| [Marketing](manual/marketing/) | `MKT` | 8 | Quarterly plan, campaigns, content and claims review, email consent, lead handoff to sales, web/SEO, social, reporting |
+| [Customer Support & Success](manual/customer-success/) | `CS` | 8 | Ticket triage, resolution quality, escalation, knowledge base, onboarding, health scoring, renewals, cancellations and refunds |
+| [HR / People](manual/hr/) | `HR` | 9 | Headcount, fair screening, interviews and offers, onboarding, policy questions, performance, leave, offboarding, payroll changes |
+| [IT](manual/it/) | `IT` | 9 | Service desk, joiner/mover/leaver access, devices, patching, backups, security incidents, phishing, SaaS review, access reviews (in-house or MSP) |
+| [Finance & Accounting](manual/finance/) | `FIN` | 9 | Invoicing, collections, bills and payment runs (bank-change fraud controls), expenses, reconciliation, close, budget, 13-week cash, tax calendar |
+| [Operations](manual/operations/) | `OPS` | 9 | Purchasing, suppliers, project intake and change control, capacity, inventory, quality, facilities and safety, SOP change requests |
+
+Next for these departments:
+- [ ] Department sections in `templates/business-context.md` (finance approval thresholds, HR jurisdictions, IT provider and identity-verification method, marketing lead stages)
+- [ ] Cross-department rows in the [operating rhythm](manual/00-company-foundations/operating-rhythm.md) (month-end close, health reviews, access reviews)
+- [ ] Field testing with real small businesses and an issue template for practitioner feedback
 
 ## Phase 4: Remaining departments
 Legal & Compliance (`LEG`), Procurement (`PRC`), Product (`PRD`), Executive / Strategy (`EXE`).

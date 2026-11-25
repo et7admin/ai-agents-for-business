@@ -23,7 +23,7 @@ outputs:
   - Negotiation log of every ask and concession
 kpis: [SAL-KPI-013, SAL-KPI-005, SAL-KPI-004, SAL-KPI-006]
 skills: [build-proposal]
-related_sops: [SAL-SOP-003, SAL-SOP-005, SAL-SOP-006]
+related_sops: [SAL-SOP-003, SAL-SOP-005, SAL-SOP-006, OPS-SOP-004, OPS-SOP-005, IT-SOP-008]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-11-24

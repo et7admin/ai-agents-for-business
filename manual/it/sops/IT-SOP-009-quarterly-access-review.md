@@ -24,7 +24,7 @@ outputs:
   - Dated, audit-ready quarterly access review evidence pack (IT-KPI-014, IT-KPI-006)
 kpis: [IT-KPI-006, IT-KPI-014]
 skills: [run-access-review]
-related_sops: [IT-SOP-002, IT-SOP-008]
+related_sops: [IT-SOP-002, IT-SOP-008, HR-SOP-008]
 max_autonomy: A2
 review_cycle: annual
 last_reviewed: 2026-11-25
