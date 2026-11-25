@@ -1,0 +1,24 @@
+{
+  "name": "business-finance",
+  "version": "0.1.0",
+  "description": "Finance & accounting department agents built on a written operations manual: customer invoicing, overdue collections, supplier bill matching and payment-run prep, expense audits, bank reconciliation, month-end close, budget variance, 13-week cash flow forecasting and compliance tracking. Every skill follows a numbered SOP with strict fraud guardrails and human payment controls.",
+  "author": {
+    "name": "AI Agents for Business contributors",
+    "url": "https://github.com/et7admin/ai-agents-for-business"
+  },
+  "homepage": "https://github.com/et7admin/ai-agents-for-business/tree/main/departments/finance",
+  "repository": "https://github.com/et7admin/ai-agents-for-business",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "accounting",
+    "bookkeeping",
+    "invoicing",
+    "accounts-payable",
+    "accounts-receivable",
+    "cash-flow",
+    "month-end-close",
+    "sop",
+    "small-business"
+  ]
+}

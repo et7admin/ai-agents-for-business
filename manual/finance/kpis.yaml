@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=../../schemas/kpi.schema.json
+# kpis.md is generated from this file by `npm run build`.
+department: finance
+kpis:
+  - id: FIN-KPI-001
+    name: Time to invoice
+    category: efficiency
+    definition: Business days from receiving a complete closed-won handoff or delivery milestone confirmation to sending the invoice.
+    formula: median(invoice sent date − billing trigger date) in business days for invoices issued in the period
+    unit: days
+    direction: lower
+    frequency: weekly
+    owner: accounts-receivable-specialist
+    data_source: Sales handoff timestamps (SAL-SOP-006) and accounting system invoice sent log
+    starter_target: Within 1–2 business days as a starting point to calibrate against your billing complexity
+    pitfalls: Incomplete handoffs delay billing. Track time waiting on missing PO numbers or contract details separately rather than rushing out an inaccurate invoice.
+
+  - id: FIN-KPI-002
+    name: Invoice accuracy rate
+    category: quality
+    definition: Share of customer invoices issued without needing a credit note, Void/reissue, or correction caused by a billing mistake.
+    formula: (invoices sent in the period − invoices credited or reissued due to billing error) ÷ invoices sent in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: accounts-receivable-specialist
+    data_source: Accounting system invoices and credit notes register (reason-coded)
+    starter_target: 98% or higher as a starting point to calibrate against your baseline
+    pitfalls: Commercial goodwill credits agreed later by customer success are not billing errors; tag credit note reasons so error rate stays clean.
+
+  - id: FIN-KPI-003
+    name: Days sales outstanding
+    category: lagging
+    definition: Average number of days it takes to collect credit revenue after invoicing (DSO).
+    formula: (ending accounts receivable balance ÷ total credit sales in the period) × calendar days in the period
+    unit: days
+    direction: lower
+    frequency: monthly
+    owner: finance-manager
+    data_source: Accounting system aged receivables report and credit revenue ledger
+    starter_target: Within 5–10 days above your standard payment terms (for example, 35–40 days on Net 30) as a starting point to calibrate
+    pitfalls: Exclude cash-at-checkout sales from the denominator, and watch for heavy end-of-month billing spikes that temporarily push DSO up even when customers pay on time.
+
+  - id: FIN-KPI-004
+    name: Overdue receivables share
+    category: leading
+    definition: Share of total open accounts receivable value that is past its due date.
+    formula: open accounts receivable past due date ÷ total open accounts receivable × 100
+    unit: percent
+    direction: lower
+    frequency: weekly
+    owner: accounts-receivable-specialist
+    data_source: Weekly aged receivables report after cash application
+    starter_target: Under 15% total overdue (and under 3% past 60 days overdue) as a starting point to calibrate
+    pitfalls: Unapplied bank receipts make paid customers look overdue and trigger embarrassing reminders. Reconcile cash before running aging.
+
+  - id: FIN-KPI-005
+    name: Bad debt write-off rate
+    category: lagging
+    definition: Share of invoiced credit revenue written off as uncollectible during the period.
+    formula: receivables written off in the period ÷ credit revenue invoiced in the period × 100
+    unit: percent
+    direction: lower
+    frequency: quarterly
+    owner: finance-manager
+    data_source: Approved write-off entries and credit revenue totals in the accounting system
+    starter_target: Under 1% of credit revenue as a starting point to calibrate for your customer base
+    pitfalls: Leaving uncollectible invoices sitting in 90+ day aging hides bad debt and overstates assets. Review 90+ day balances every month.
+
+  - id: FIN-KPI-006
+    name: On-time supplier payment rate
+    category: quality
+    definition: Share of undisputed supplier bills paid on or before their agreed due date.
+    formula: undisputed bills paid on or before due date ÷ undisputed bills due in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: accounts-payable-specialist
+    data_source: Accounts payable bills ledger and payment run logs
+    starter_target: 95% or higher as a starting point to calibrate alongside cash policy
+    pitfalls: Paying bills weeks early boosts this metric while draining cash. Pay in the scheduled payment run closest to the due date unless taking an approved early-payment discount.
+
+  - id: FIN-KPI-007
+    name: Supplier bill exception rate
+    category: quality
+    definition: Share of received supplier bills placed on hold due to missing PO, quantity/price mismatch, duplicate invoice number, or unverified bank details.
+    formula: supplier bills flagged with an exception at capture or matching ÷ total supplier bills received × 100
+    unit: percent
+    direction: lower
+    frequency: monthly
+    owner: accounts-payable-specialist
+    data_source: Accounts payable exception log
+    starter_target: Establish a baseline in month one and aim for a steady reduction as purchasing discipline improves
+    pitfalls: Never improve this rate by relaxing three-way match or fraud checks. Fix missing POs and supplier onboarding upstream instead.
+
+  - id: FIN-KPI-008
+    name: Expense policy compliance rate
+    category: quality
+    definition: Share of submitted expense items and company card transactions that arrive on time with an itemized receipt, business purpose, and spend within policy limits on first review.
+    formula: expense and card items passing all FIN-SOP-004 checks on first review ÷ total expense and card items in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: accounts-payable-specialist
+    data_source: Expense tool or card statement audit log
+    starter_target: 90% or higher as a starting point to calibrate
+    pitfalls: Unsubmitted company card charges at month-end must count as non-compliant items, not be omitted from the count.
+
+  - id: FIN-KPI-009
+    name: Unreconciled items over 7 days
+    category: leading
+    definition: Count of bank, company card, or payment-processor statement lines older than 7 calendar days that remain unmatched or parked in suspense.
+    formula: count of unmatched statement lines plus uncleared suspense entries dated more than 7 calendar days before the check date
+    unit: count
+    direction: lower
+    frequency: weekly
+    owner: bookkeeper
+    data_source: Accounting system bank-reconciliation screen and suspense account register
+    starter_target: 0 items at month-end close; fewer than 5 during the month as a starting point
+    pitfalls: Clearing bank feeds by posting unknown items to a "suspense" or "ask my accountant" account hides the backlog unless suspense entries are counted too.
+
+  - id: FIN-KPI-010
+    name: Days to close
+    category: efficiency
+    definition: Working days from the end of the calendar month to finance-manager sign-off and locking of the accounting period.
+    formula: working days between period-end date and close sign-off date
+    unit: days
+    direction: lower
+    frequency: monthly
+    owner: finance-manager
+    data_source: Month-end close checklist sign-off log (FIN-SOP-006)
+    starter_target: Within 5 working days as a starting point; calibrate for inventory, multi-currency or multi-entity complexity
+    pitfalls: Rushing close by skipping accruals creates prior-period adjustments next month. Track post-close corrections alongside close speed.
+
+  - id: FIN-KPI-011
+    name: Operating expense variance to budget
+    category: lagging
+    definition: Percentage difference between actual monthly operating expenses and the approved budget (or latest approved reforecast).
+    formula: (actual operating expenses − budgeted operating expenses) ÷ budgeted operating expenses × 100
+    unit: percent
+    direction: target
+    frequency: monthly
+    owner: finance-manager
+    data_source: Closed monthly P&L and approved budget or reforecast model
+    starter_target: Within ±5% on total operating expenses as a starting point to calibrate
+    pitfalls: Offsetting a major overspend in one department against delayed hiring in another masks problems; review material line-item variances individually under FIN-SOP-007.
+
+  - id: FIN-KPI-012
+    name: Near-term cash forecast accuracy
+    category: quality
+    definition: How close the ending cash balance projected 4 weeks earlier was to the actual reconciled ending cash balance.
+    formula: (1 − |actual ending cash − ending cash forecast 4 weeks earlier| ÷ actual ending cash) × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: finance-manager
+    data_source: Archived weekly 13-week cash forecast snapshots (FIN-SOP-008) and reconciled bank balances
+    starter_target: 90% or higher (within ±10%) as a starting point to calibrate
+    pitfalls: If a business holds a very small cash balance relative to weekly inflows and outflows, also check forecast accuracy separately on total receipts and total disbursements.
+
+  - id: FIN-KPI-013
+    name: Days cash on hand
+    category: leading
+    definition: Number of calendar days the business can cover its projected operating cash outflows from unrestricted cash currently in the bank.
+    formula: unrestricted bank cash balance ÷ (projected 13-week operating cash outflows ÷ 91)
+    unit: days
+    direction: higher
+    frequency: weekly
+    owner: finance-manager
+    data_source: Reconciled unrestricted bank balances and the 13-week cash forecast (FIN-SOP-008)
+    starter_target: Set your minimum reserve floor in business-context.md (60–90 days of operating outflows is a common starting point to calibrate for your billing cycle)
+    pitfalls: Exclude restricted deposits, tax trust funds, and undrawn credit lines from unrestricted cash; report available credit facilities on a separate line.
+
+  - id: FIN-KPI-014
+    name: On-time compliance filing rate
+    category: quality
+    definition: Share of tax, payroll-tax, indirect-tax, and statutory filings on the compliance calendar submitted on or before their official deadline (including valid extensions).
+    formula: filings submitted on or before official deadline ÷ total filings due in the period × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: finance-manager
+    data_source: Tax and compliance calendar (FIN-SOP-009) and filing confirmation receipts
+    starter_target: 100% on time
+    pitfalls: Only counts obligations that made it onto the calendar. Review registrations with the external accountant whenever entering a new state, country, tax regime or payroll jurisdiction.
