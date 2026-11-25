@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=../../schemas/kpi.schema.json
+# kpis.md is generated from this file by `npm run build`.
+department: hr
+kpis:
+  - id: HR-KPI-001
+    name: Time to fill
+    category: efficiency
+    definition: Calendar days from an approved job requisition to a signed offer.
+    formula: median(offer signed date − requisition approved date) in days for roles filled in the period
+    unit: days
+    direction: lower
+    frequency: monthly
+    owner: recruiter
+    data_source: ATS requisition approval date and signed offer timestamp
+    starter_target: Starting point of 30–45 days for standard roles; calibrate by role seniority against your own baseline
+    pitfalls: Rushing hires to beat a calendar target causes early mis-hire turnover. Pair with HR-KPI-007.
+
+  - id: HR-KPI-002
+    name: Candidate response time
+    category: leading
+    definition: Business days from a candidate applying to their first human-reviewed status update or screen invitation.
+    formula: median(first substantive update date − application date) in business days for applications received in the period
+    unit: days
+    direction: lower
+    frequency: weekly
+    owner: recruiter
+    data_source: ATS application timestamps and candidate message logs
+    starter_target: Starting point of 3 business days or fewer; calibrate to application volume
+    pitfalls: Automated "we got your application" receipts do not count as a status update.
+
+  - id: HR-KPI-003
+    name: Qualified-screen pass rate
+    category: quality
+    definition: Share of screened applicants who meet must-have criteria and advance to structured interviews.
+    formula: candidates moved from Stage 3 Screen to Stage 4 Interview ÷ candidates screened in Stage 3 × 100
+    unit: percent
+    direction: target
+    frequency: monthly
+    owner: recruiter
+    data_source: ATS stage transition history
+    starter_target: Starting point of 20–40% of screened candidates; calibrate per role family
+    pitfalls: Near-zero rates usually mean the job posting or sourcing target is unclear; very high rates mean the screen is letting weak fits onto panels.
+
+  - id: HR-KPI-004
+    name: Interview scorecard completion
+    category: quality
+    definition: Share of held interviews where the interviewer submitted an independent written scorecard within 24 hours and before the debrief.
+    formula: interviews with scorecard submitted within 24 hours and prior to debrief ÷ total interviews held × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: recruiter
+    data_source: ATS interview schedules and scorecard submission timestamps
+    starter_target: Starting point of 95% or higher
+    pitfalls: Scorecards filled in during or after the group debrief reflect groupthink rather than independent evidence.
+
+  - id: HR-KPI-005
+    name: Offer acceptance rate
+    category: lagging
+    definition: Share of formal written job offers signed and accepted by candidates.
+    formula: written offers signed ÷ written offers extended × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: head-of-people
+    data_source: ATS offer log and e-signature records
+    starter_target: Starting point of 85% or higher once pay ranges are shared early; calibrate against your market
+    pitfalls: Extending a written offer only after verbal certainty hides compensation friction earlier in the funnel. Log declined verbal offers in notes too.
+
+  - id: HR-KPI-006
+    name: Day-one readiness rate
+    category: quality
+    definition: Share of new hires whose contract, core accounts, device and 30/60/90-day plan are ready before their first morning.
+    formula: new hires passing all pre-start HR-SOP-004 checks before start time ÷ new hires starting in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: hr-generalist
+    data_source: Onboarding checklists and IT provisioning confirmations
+    starter_target: Starting point of 95% or higher
+    pitfalls: Marking IT setup "done" when the request ticket was merely opened rather than confirmed ready inflates this measure.
+
+  - id: HR-KPI-007
+    name: 90-day new-hire retention
+    category: lagging
+    definition: Share of new hires who remain employed and active 90 calendar days after their start date.
+    formula: new hires still active at day 90 ÷ new hires whose start date was 90 days before the period window × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: head-of-people
+    data_source: HR system start dates and separation dates
+    starter_target: Starting point of 90% or higher; calibrate against your historical baseline
+    pitfalls: Keeping a clear mis-hire past probation just to protect this number creates much larger team damage later.
+
+  - id: HR-KPI-008
+    name: Onboarding check-in completion
+    category: quality
+    definition: Share of new hires who completed documented 30, 60 and 90-day check-ins within five business days of each milestone.
+    formula: milestone check-ins documented within 5 business days of due date ÷ milestone check-ins due in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: hr-generalist
+    data_source: Onboarding tracker and 30/60/90 plan notes
+    starter_target: Starting point of 90% or higher
+    pitfalls: Checkbox sign-offs with no written notes on progress or support needed defeat the purpose of early check-ins.
+
+  - id: HR-KPI-009
+    name: Policy question response time
+    category: efficiency
+    definition: Business hours from an employee submitting an HR or policy question to receiving a cited handbook answer or an escalation confirmation.
+    formula: median(first substantive answer or escalation timestamp − question received timestamp) in business hours
+    unit: hours
+    direction: lower
+    frequency: weekly
+    owner: hr-generalist
+    data_source: HR help inbox or ticketing timestamps
+    starter_target: Starting point of within 8 business hours (one business day)
+    pitfalls: Fast guesses that misstate policy create employee-relations issues. Never trade handbook accuracy for speed.
+
+  - id: HR-KPI-010
+    name: Handbook acknowledgment rate
+    category: quality
+    definition: Share of active employees who have acknowledged the current version of the employee handbook.
+    formula: active employees with signed acknowledgment for the current handbook version ÷ active employees × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: hr-generalist
+    data_source: HR system or document-acknowledgment log
+    starter_target: Starting point of 98% or higher within 30 days of a handbook release or start date
+    pitfalls: Counting acknowledgments from an outdated handbook version hides unacknowledged policy changes.
+
+  - id: HR-KPI-011
+    name: Performance review completion rate
+    category: quality
+    definition: Share of eligible employees who received both a written review and a live review conversation by the cycle deadline.
+    formula: eligible employees with completed written review and confirmed conversation by deadline ÷ eligible employees × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: head-of-people
+    data_source: HR system or review tracker
+    starter_target: Starting point of 95% or higher per review cycle
+    pitfalls: Submitting one-line reviews on deadline night passes a naive completion check. Spot-check that reviews cite specific examples and goals.
+
+  - id: HR-KPI-012
+    name: Voluntary turnover rate
+    category: lagging
+    definition: Share of the workforce that resigned voluntarily during the period.
+    formula: voluntary separations in the period ÷ ((active headcount at period start + active headcount at period end) ÷ 2) × 100
+    unit: percent
+    direction: lower
+    frequency: quarterly
+    owner: head-of-people
+    data_source: HR system active headcount snapshots and separation records
+    starter_target: Calibrate against your trailing 12-month baseline and track regrettable vs non-regrettable departures
+    pitfalls: Mixing quarterly and annualized numbers causes confusion—always label the period window and exclude temporary/seasonal end-of-contract dates.
+
+  - id: HR-KPI-013
+    name: Offboarding same-day completion
+    category: quality
+    definition: Share of departing employees whose IT access was confirmed revoked on or before their last working day and whose offboarding checklist closed on time.
+    formula: leavers with same-day IT revocation confirmation and completed HR-SOP-008 checklist ÷ total leavers in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: hr-generalist
+    data_source: Offboarding checklists and IT access-revocation confirmations
+    starter_target: Starting point of 100% for same-day access revocation
+    pitfalls: Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on.
+
+  - id: HR-KPI-014
+    name: First-time-right payroll rate
+    category: quality
+    definition: Share of employee paychecks in a pay run processed accurately without requiring an off-cycle correction or adjustment.
+    formula: (total employee paychecks in the run − paychecks requiring a post-run correction) ÷ total employee paychecks in the run × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: payroll-administrator
+    data_source: Payroll run registers and post-run adjustment/off-cycle payment logs
+    starter_target: Starting point of 99% or higher
+    pitfalls: Deferring an error to "fix on next payroll" instead of logging it as a correction hides broken cutoff or verification steps.

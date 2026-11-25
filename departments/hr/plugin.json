@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "business-hr",
+  "version": "0.1.0",
+  "description": "HR and People department agents built on a written operations manual: headcount requests and job descriptions, structured candidate screening, interview kits and offers, new hire onboarding, handbook policy questions, performance reviews, leave management, offboarding and payroll change preparation. Every skill follows a numbered SOP with strict human guardrails on people and money decisions.",
+  "author": {
+    "name": "AI Agents for Business contributors",
+    "url": "https://github.com/et7admin/ai-agents-for-business"
+  },
+  "homepage": "https://github.com/et7admin/ai-agents-for-business/tree/main/departments/hr",
+  "repository": "https://github.com/et7admin/ai-agents-for-business",
+  "license": "MIT",
+  "keywords": ["hr", "people", "recruiting", "onboarding", "performance", "offboarding", "payroll", "sop", "small-business"]
+}
