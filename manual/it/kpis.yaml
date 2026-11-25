@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=../../schemas/kpi.schema.json
+# kpis.md is generated from this file by `npm run build`.
+department: it
+kpis:
+  - id: IT-KPI-001
+    name: First response time
+    category: efficiency
+    definition: Time from a support ticket arriving to the first meaningful human (or approved) response during business hours.
+    formula: median(first response timestamp − ticket created timestamp) in business minutes across tickets opened in the period
+    unit: minutes
+    direction: lower
+    frequency: weekly
+    owner: it-support-technician
+    data_source: Ticketing tool created timestamp and first public agent/technician reply
+    starter_target: "Starting point to calibrate: under 15 minutes for P1, under 60 minutes for P2, and under 240 business minutes (4 hours) for P3/P4"
+    pitfalls: Automated receipt emails do not count as a response. Report P1/P2 separately from P3/P4 so routine requests do not mask slow urgent responses.
+
+  - id: IT-KPI-002
+    name: Ticket resolution SLA attainment
+    category: quality
+    definition: Share of service desk tickets resolved within the target window for their priority level.
+    formula: tickets resolved within their priority target time ÷ total tickets resolved in the period × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: head-of-it
+    data_source: Ticketing tool priority, status history and resolution timestamps
+    starter_target: "Starting point to calibrate: 90% or higher overall, and 95% or higher for P1 and P2 incidents"
+    pitfalls: Parking tickets in "Waiting" without a clear question to the user, or lowering priority to avoid a breach, inflates this measure.
+
+  - id: IT-KPI-003
+    name: First-contact resolution rate
+    category: efficiency
+    definition: Share of support tickets resolved by first-line support in a single interaction without escalation or reopen within 7 days.
+    formula: tickets resolved on first interaction with no L2 escalation and no reopen within 7 days ÷ total resolved support tickets × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: it-support-technician
+    data_source: Ticketing tool assignment history, public reply count and reopen log
+    starter_target: "Starting point to calibrate: 60%–75% of routine support requests once common fixes are documented"
+    pitfalls: Marking tickets resolved before the user confirms the fix raises first-contact resolution on paper while driving up reopens.
+
+  - id: IT-KPI-004
+    name: Ticket reopen rate
+    category: quality
+    definition: Share of resolved tickets that the requester reopens within 7 calendar days because the problem was not fixed.
+    formula: resolved tickets reopened within 7 calendar days ÷ total tickets marked resolved in the period × 100
+    unit: percent
+    direction: lower
+    frequency: monthly
+    owner: it-support-technician
+    data_source: Ticketing tool status transition log
+    starter_target: "Starting point to calibrate: under 5%"
+    pitfalls: Opening a new ticket instead of reopening the original hides repeat failures; link duplicate follow-ups to the original ticket.
+
+  - id: IT-KPI-005
+    name: Leaver access revocation timeliness
+    category: quality
+    definition: Share of departing employees and contractors whose identity provider and non-SSO app access was disabled on time.
+    formula: leavers with all in-scope accounts and active sessions disabled by their departure time (or within 1 hour of urgent HR notice) ÷ total leavers in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: systems-administrator
+    data_source: HR offboarding notices, offboarding tickets and identity provider audit logs
+    starter_target: "Starting point to calibrate: 100% same-day revocation (within 1 hour for involuntary or urgent departures)"
+    pitfalls: Disabling SSO alone misses standalone SaaS logins, personal API tokens and active mobile sessions; verify every app on the leaver's access record.
+
+  - id: IT-KPI-006
+    name: MFA coverage
+    category: leading
+    definition: Share of active human accounts across the identity provider and critical standalone apps that enforce multi-factor authentication.
+    formula: active human accounts with MFA enforced ÷ total active human accounts across SSO and in-scope standalone apps × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: security-lead
+    data_source: Identity provider user export and critical SaaS admin exports
+    starter_target: "Starting point to calibrate: 100% of admin and privileged accounts, and 99%–100% of all active user accounts"
+    pitfalls: Checking only the main SSO directory hides standalone tools that are not behind SSO and shared mailboxes or logins.
+
+  - id: IT-KPI-007
+    name: Day-one device and access readiness
+    category: quality
+    definition: Share of new starters who have a configured, encrypted company device and baseline role access working before their start time on day one.
+    formula: joiners with device and baseline access ready on day one ÷ joiners whose HR notice arrived within the agreed lead time × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: it-support-technician
+    data_source: Onboarding tickets, asset register handover dates and starter day-one confirmation
+    starter_target: "Starting point to calibrate: 95% or higher when IT receives notice at least 5 business days before start date"
+    pitfalls: Track late HR notices separately so shipping delays from last-minute hiring notices are visible and fixed upstream.
+
+  - id: IT-KPI-008
+    name: Endpoint security baseline compliance
+    category: leading
+    definition: Share of active company devices that are enrolled in device management, have full-disk encryption active and run healthy endpoint protection.
+    formula: active devices passing MDM, disk encryption and endpoint protection checks ÷ total active devices in the asset register × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: systems-administrator
+    data_source: Endpoint management console, endpoint protection console and IT asset register
+    starter_target: "Starting point to calibrate: 98% or higher across active laptops, desktops and managed mobile devices"
+    pitfalls: An incomplete asset register inflates the score; reconcile active SSO device sign-ins against the asset register every month.
+
+  - id: IT-KPI-009
+    name: Patch SLA compliance
+    category: leading
+    definition: Share of in-scope endpoints and servers patched within the severity timeframe set in IT-SOP-004.
+    formula: in-scope assets patched within target window (excluding current approved exceptions) ÷ total in-scope assets × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: systems-administrator
+    data_source: Endpoint/server patch management reports and the approved patch exception log
+    starter_target: "Starting point to calibrate: 95% or higher within the severity target window for critical and high updates"
+    pitfalls: Powered-off spare laptops and long-leave devices distort or hide risk; tag stored spares separately and quarantine overdue devices on reconnect.
+
+  - id: IT-KPI-010
+    name: Backup job success rate
+    category: leading
+    definition: Share of scheduled backup runs across in-scope systems that succeed on schedule or are fixed within one business day.
+    formula: scheduled backup jobs completing cleanly (or remediated within 1 business day) ÷ total scheduled backup jobs in the period × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: systems-administrator
+    data_source: Backup console job logs and daily backup alert tickets
+    starter_target: "Starting point to calibrate: 99% or higher, with 100% of failures investigated within 1 business day"
+    pitfalls: A green backup status only proves a job ran, not that data is uncorrupted or restorable in time. Always pair with IT-KPI-011.
+
+  - id: IT-KPI-011
+    name: Restore test pass rate
+    category: quality
+    definition: Share of scheduled backup restore tests that recover usable systems or data within the agreed RPO and RTO.
+    formula: scheduled restore tests passing both RPO and RTO checks in an isolated environment ÷ scheduled restore tests due in the quarter × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: systems-administrator
+    data_source: Restore test records from IT-SOP-005
+    starter_target: "Starting point to calibrate: 100% of scheduled critical-system restore tests completed and passing each quarter"
+    pitfalls: Restoring a single tiny file proves almost nothing about full recovery time; test realistic data volumes and application startup.
+
+  - id: IT-KPI-012
+    name: Mean time to contain security incidents
+    category: lagging
+    definition: Typical time from a confirmed security incident being detected or reported to technical containment completing.
+    formula: median(containment completed timestamp − detection or report timestamp) in minutes for confirmed security incidents in the period
+    unit: minutes
+    direction: lower
+    frequency: quarterly
+    owner: security-lead
+    data_source: Security incident timelines under IT-SOP-006
+    starter_target: "Starting point to calibrate: under 60 minutes for S1/S2 incidents during covered hours; align after-hours targets with MSP coverage"
+    pitfalls: Starting the clock when IT opens the alert instead of when the alert fired or the employee reported it hides triage lag.
+
+  - id: IT-KPI-013
+    name: Post-incident action completion
+    category: quality
+    definition: Share of corrective actions from security incidents and P1 outages finished by their agreed due date.
+    formula: post-incident corrective actions completed on or before due date ÷ corrective actions due in the period × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: security-lead
+    data_source: Post-incident review action tracker from IT-SOP-006 and IT-SOP-001
+    starter_target: "Starting point to calibrate: 90% or higher completed on time"
+    pitfalls: Vague actions ("remind team to be careful") get checked off easily without fixing the control gap that allowed the incident.
+
+  - id: IT-KPI-014
+    name: Quarterly access review completion
+    category: quality
+    definition: Share of in-scope critical systems whose quarterly user and admin access review was signed off by the owner with all revocations verified.
+    formula: in-scope systems with completed attestation and verified removals within the review window ÷ total in-scope systems × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: security-lead
+    data_source: Quarterly access review evidence packs from IT-SOP-009
+    starter_target: "Starting point to calibrate: 100% of in-scope critical systems each quarter"
+    pitfalls: Counting a review as done when a manager replies "looks fine" without line-item decisions, or before removals are verified in the console.
+
+  - id: IT-KPI-015
+    name: Security awareness completion
+    category: leading
+    definition: Share of active staff and contractors with system access who have completed required onboarding and annual security training on time.
+    formula: active staff current on required security awareness training ÷ total active staff with system access × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: security-lead
+    data_source: Security training records and active HR/SSO roster under IT-SOP-007
+    starter_target: "Starting point to calibrate: 95% or higher within 14 days of joining and annually thereafter"
+    pitfalls: Quiz completion alone does not prove habit change; review alongside real phishing-report rates from IT-SOP-007.
