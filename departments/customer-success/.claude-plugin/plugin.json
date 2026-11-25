@@ -1,0 +1,23 @@
+{
+  "name": "business-customer-success",
+  "version": "0.1.0",
+  "description": "Customer Support & Success department agents built on a written operations manual: ticket intake and triage, troubleshooting and response quality, escalations and incident communication, knowledge base maintenance, new-customer onboarding, customer health scoring, renewals and expansion, and cancellation/refund handling. Every skill follows a numbered SOP with human approval steps.",
+  "author": {
+    "name": "AI Agents for Business contributors",
+    "url": "https://github.com/et7admin/ai-agents-for-business"
+  },
+  "homepage": "https://github.com/et7admin/ai-agents-for-business/tree/main/departments/customer-success",
+  "repository": "https://github.com/et7admin/ai-agents-for-business",
+  "license": "MIT",
+  "keywords": [
+    "customer-success",
+    "customer-support",
+    "helpdesk",
+    "onboarding",
+    "renewals",
+    "retention",
+    "knowledge-base",
+    "sop",
+    "small-business"
+  ]
+}

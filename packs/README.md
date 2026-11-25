@@ -10,6 +10,9 @@ One folder per role agent, for chat apps that don't install plugins (Claude Proj
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
+| customer-success | customer-success-manager | [INSTRUCTIONS.md](customer-success/customer-success-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](customer-success/customer-success-manager/KNOWLEDGE.md) |
+| customer-success | support-agent | [INSTRUCTIONS.md](customer-success/support-agent/INSTRUCTIONS.md) | [KNOWLEDGE.md](customer-success/support-agent/KNOWLEDGE.md) |
+| customer-success | support-lead | [INSTRUCTIONS.md](customer-success/support-lead/INSTRUCTIONS.md) | [KNOWLEDGE.md](customer-success/support-lead/KNOWLEDGE.md) |
 | sales | account-executive | [INSTRUCTIONS.md](sales/account-executive/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/account-executive/KNOWLEDGE.md) |
 | sales | sales-development-rep | [INSTRUCTIONS.md](sales/sales-development-rep/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-development-rep/KNOWLEDGE.md) |
 | sales | sales-manager | [INSTRUCTIONS.md](sales/sales-manager/INSTRUCTIONS.md) | [KNOWLEDGE.md](sales/sales-manager/KNOWLEDGE.md) |

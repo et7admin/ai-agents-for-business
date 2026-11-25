@@ -6,6 +6,12 @@
   },
   "plugins": [
     {
+      "name": "business-customer-success",
+      "source": "./departments/customer-success",
+      "description": "Customer Support & Success department agents built on a written operations manual: ticket intake and triage, troubleshooting and response quality, escalations and incident communication, knowledge base maintenance, new-customer onboarding, customer health scoring, renewals and expansion, and cancellation/refund handling. Every skill follows a numbered SOP with human approval steps.",
+      "version": "0.1.0"
+    },
+    {
       "name": "business-sales",
       "source": "./departments/sales",
       "description": "Sales department agents built on a written operations manual: lead qualification, prospecting and outreach, discovery, proposals, pipeline review and forecast, closed-deal handoff, CRM hygiene and win/loss review. Every skill follows a numbered SOP with human approval steps.",

@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=../../schemas/kpi.schema.json
+# kpis.md is generated from this file by `npm run build`.
+department: customer-success
+kpis:
+  - id: CS-KPI-001
+    name: First response time
+    category: efficiency
+    definition: Time from a customer ticket arriving to the first meaningful human (or approved agent) reply.
+    formula: median(first substantive reply timestamp − ticket created timestamp) in business minutes, reported by priority (P1–P4)
+    unit: minutes
+    direction: lower
+    frequency: weekly
+    owner: support-lead
+    data_source: Helpdesk ticket created and first public agent reply timestamps
+    starter_target: Starting point to calibrate against your baseline — P1 under 15 minutes, P2 under 60 minutes, P3 under 240 business minutes (4 hours), P4 within 1 business day
+    pitfalls: Auto-acknowledgement receipts do not count as a first response. Always slice by priority so fast P4 replies do not hide slow P1 responses.
+
+  - id: CS-KPI-002
+    name: Time to resolution
+    category: efficiency
+    definition: Active business time taken to resolve a ticket from creation to a verified resolution.
+    formula: median(resolved timestamp − ticket created timestamp − time in "Waiting on customer") in business hours, by priority
+    unit: hours
+    direction: lower
+    frequency: weekly
+    owner: support-lead
+    data_source: Helpdesk ticket status history and timestamps
+    starter_target: Starting point to calibrate — P1 under 4 hours, P2 under 8 business hours, P3 under 24 business hours, P4 under 40 business hours
+    pitfalls: Parking tickets in "Waiting on customer" without asking a clear question artificially pauses the timer. Audit status transitions during weekly QA.
+
+  - id: CS-KPI-003
+    name: SLA compliance rate
+    category: quality
+    definition: Share of resolved tickets that met both the first-response target and the resolution target for their assigned priority.
+    formula: resolved tickets meeting both FRT and TTR targets ÷ total resolved tickets in the period × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: support-lead
+    data_source: Helpdesk SLA policy logs by ticket priority
+    starter_target: Starting point to calibrate — 90% or higher overall, and 95% or higher on P1 and P2 tickets
+    pitfalls: Reclassifying urgent tickets to a lower priority right before a deadline games the number. Review priority downgrades in weekly QA.
+
+  - id: CS-KPI-004
+    name: First-contact resolution rate
+    category: efficiency
+    definition: Share of support tickets resolved completely in a single reply without being reopened.
+    formula: tickets resolved after 1 substantive reply and not reopened within 7 days ÷ total resolved tickets × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: support-agent
+    data_source: Helpdesk reply counts and reopen events
+    starter_target: Starting point to calibrate — 60% to 75% on Tier 1 how-to and account inquiries; calibrate to your ticket complexity
+    pitfalls: Rushing to mark complex tickets Resolved to boost FCR drives customer frustration and reopens. Exclude any ticket reopened within 7 days from the numerator.
+
+  - id: CS-KPI-005
+    name: Customer satisfaction score (CSAT)
+    category: quality
+    definition: Share of post-ticket survey responses rating the support interaction positively.
+    formula: positive survey responses (e.g., 4 or 5 on a 5-point scale, or "satisfied") ÷ total survey responses received × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: support-lead
+    data_source: Automated post-resolution CSAT survey responses in the helpdesk
+    starter_target: Starting point to calibrate — 85% or higher, tracked alongside survey response rate
+    pitfalls: Letting agents choose which tickets receive a survey biases the result. Trigger surveys automatically on closure and read negative comments weekly.
+
+  - id: CS-KPI-006
+    name: Support QA score
+    category: quality
+    definition: Average quality score across sampled support replies graded against the CS-SOP-002 response rubric.
+    formula: total rubric points earned across sampled tickets ÷ total possible rubric points × 100
+    unit: percent
+    direction: higher
+    frequency: weekly
+    owner: support-lead
+    data_source: Weekly QA review log from CS-SOP-002
+    starter_target: Starting point to calibrate — 85% or higher across a random sample of at least 5 tickets per agent per month
+    pitfalls: Reviewing only escalated tickets turns QA into fault-finding and skews the trend. Grade a random sample separately from targeted escalation reviews.
+
+  - id: CS-KPI-007
+    name: Ticket reopen rate
+    category: quality
+    definition: Share of resolved tickets that customers reopen because the answer was incomplete or the fix did not hold.
+    formula: resolved tickets reopened by a substantive customer reply within 7 days ÷ total resolved tickets × 100
+    unit: percent
+    direction: lower
+    frequency: monthly
+    owner: support-agent
+    data_source: Helpdesk status transitions from Resolved back to In progress or Open
+    starter_target: Starting point to calibrate — under 8% once polite "thank you" replies are filtered out
+    pitfalls: Locking tickets immediately after marking them Resolved hides unresolved issues as brand-new tickets instead of reopens. Keep the 5-business-day reopen window.
+
+  - id: CS-KPI-008
+    name: Knowledge base freshness rate
+    category: quality
+    definition: Share of published knowledge base articles verified for accuracy within the last six months.
+    formula: published articles created or reviewed within the last 180 days ÷ total published articles × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: support-lead
+    data_source: Knowledge base article `last_reviewed` dates and monthly maintenance log (CS-SOP-004)
+    starter_target: Starting point to calibrate — 90% or more of published articles reviewed within 180 days
+    pitfalls: Rewarding raw article creation fills the help center with duplicates and outdated screenshots. Measure freshness and article helpfulness ratings instead of article count.
+
+  - id: CS-KPI-009
+    name: Time to first value
+    category: leading
+    definition: Calendar days from the closed-won Sales handoff to the customer achieving their agreed first-value milestone.
+    formula: median(first-value milestone achieved date − Sales handoff confirmed date) in days, per offer segment
+    unit: days
+    direction: lower
+    frequency: monthly
+    owner: onboarding-specialist
+    data_source: CRM or onboarding tracker dates from SAL-SOP-006 and CS-SOP-005
+    starter_target: Starting point to calibrate — under 14 days for standard self-serve or SMB setups, or under 30 days for guided implementations; define per offer in business-context.md
+    pitfalls: Defining "first value" as an internal task ("account created" or "kickoff held") rather than a real customer outcome masks stalled adoption.
+
+  - id: CS-KPI-010
+    name: Onboarding on-time completion rate
+    category: quality
+    definition: Share of new customers who sign off onboarding complete on or before the target date agreed at kickoff.
+    formula: onboardings signed off complete on or before original target date ÷ onboardings scheduled to complete in the period × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: onboarding-specialist
+    data_source: Onboarding success plans and sign-off records (CS-SOP-005)
+    starter_target: Starting point to calibrate — 85% or higher against the original kickoff target date
+    pitfalls: Overwriting the original target date whenever a project slips makes every onboarding look on time. Measure against the kickoff baseline and tag customer-caused vs internal delays.
+
+  - id: CS-KPI-011
+    name: Customer health coverage
+    category: leading
+    definition: Share of active accounts in scope that have a current health score (updated within 30 days) and every Red or Amber account has an owned action plan.
+    formula: scoped active accounts with a health score ≤ 30 days old and required Amber/Red action plans open ÷ total scoped active accounts × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: customer-success-manager
+    data_source: CRM or customer health tracker from CS-SOP-006
+    starter_target: Starting point to calibrate — 95% or higher coverage each month
+    pitfalls: High coverage means nothing if every account is rubber-stamped Green and still churns. Back-test health bands against actual renewals and churn every two quarters.
+
+  - id: CS-KPI-012
+    name: Gross revenue retention (GRR)
+    category: lagging
+    definition: Percentage of recurring revenue from existing customers retained over the period, before counting any expansion.
+    formula: (starting recurring revenue of cohort − churned revenue − downgrade contraction) ÷ starting recurring revenue of cohort × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: head-of-customer-success
+    data_source: CRM renewal records and Finance billing ledger
+    starter_target: Starting point to calibrate — set above your current 6-month baseline (GRR cannot exceed 100%; SMB cohorts naturally run lower than enterprise cohorts)
+    pitfalls: Blending expansion upgrades into GRR hides customer losses (that measure is NRR). Keep GRR capped at 100% and reconcile it with Finance's ledger.
+
+  - id: CS-KPI-013
+    name: Net revenue retention (NRR)
+    category: lagging
+    definition: Percentage of recurring revenue retained from an existing customer cohort after accounting for churn, downgrades and expansion.
+    formula: (starting recurring revenue of cohort − churned revenue − downgrade contraction + expansion revenue) ÷ starting recurring revenue of cohort × 100
+    unit: percent
+    direction: higher
+    frequency: quarterly
+    owner: head-of-customer-success
+    data_source: CRM renewal and expansion records reconciled with Finance billing totals
+    starter_target: Starting point to calibrate — 100% or higher when expansion offsets contraction and churn
+    pitfalls: One large expansion deal can push NRR over 100% while dozens of smaller customers leave. Always report NRR alongside GRR and logo retention count.
+
+  - id: CS-KPI-014
+    name: Cancellation save rate
+    category: lagging
+    definition: Share of cancellation requests where the customer accepts a policy-compliant save option and remains an active paying customer 60 days later.
+    formula: cancellation-request accounts active and paying 60 days after save agreement ÷ total cancellation requests worked × 100
+    unit: percent
+    direction: higher
+    frequency: monthly
+    owner: customer-success-manager
+    data_source: Cancellation and save log from CS-SOP-008 reconciled with billing status at day 60
+    starter_target: Starting point to calibrate — 15% to 25% of addressable cancellation requests (excluding business closures), verified at day 60
+    pitfalls: Counting an account as "saved" the day you grant a pause or discount—only for it to cancel the next month—inflates the rate and gives away margin. Measure survival at 60 days.
