@@ -1,0 +1,23 @@
+{
+  "name": "business-operations",
+  "version": "0.1.0",
+  "description": "Operations department agents built on a written operations manual: purchase requests and ordering, supplier due diligence and scorecards, project intake and kickoff, weekly RAG status and change control, capacity scheduling, inventory reordering, quality checks and CAPA, facilities and safety triage, and SOP change requests. Every skill follows a numbered SOP with human approval steps.",
+  "author": {
+    "name": "AI Agents for Business contributors",
+    "url": "https://github.com/et7admin/ai-agents-for-business"
+  },
+  "homepage": "https://github.com/et7admin/ai-agents-for-business/tree/main/departments/operations",
+  "repository": "https://github.com/et7admin/ai-agents-for-business",
+  "license": "MIT",
+  "keywords": [
+    "operations",
+    "projects",
+    "procurement",
+    "suppliers",
+    "capacity",
+    "inventory",
+    "quality",
+    "sop",
+    "small-business"
+  ]
+}
