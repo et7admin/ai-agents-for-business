@@ -1,0 +1,23 @@
+{
+  "name": "business-it",
+  "version": "0.1.0",
+  "description": "IT department agents built on a written operations manual: service desk triage and troubleshooting, joiner/mover/leaver access preparation, device and asset lifecycle, patch compliance, backup and restore checks, security incident response, phishing analysis, SaaS vendor review and quarterly access audits. Every skill follows a numbered SOP with strict human security hard stops.",
+  "author": {
+    "name": "AI Agents for Business contributors",
+    "url": "https://github.com/et7admin/ai-agents-for-business"
+  },
+  "homepage": "https://github.com/et7admin/ai-agents-for-business/tree/main/departments/it",
+  "repository": "https://github.com/et7admin/ai-agents-for-business",
+  "license": "MIT",
+  "keywords": [
+    "it",
+    "service-desk",
+    "help-desk",
+    "cybersecurity",
+    "access-management",
+    "patching",
+    "backups",
+    "sop",
+    "small-business"
+  ]
+}
