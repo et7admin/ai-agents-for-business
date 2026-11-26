@@ -29,6 +29,8 @@ Carries out **SAL-SOP-005 Weekly pipeline review and forecast**: [references/SAL
 6. **Discussion list for the meeting:** at-risk deals and the largest commits, in priority order, with the question to ask about each.
 7. **After the meeting** (when the user gives you the decisions): record the actions with owner and date, and draft the leadership summary. Saving the date-stamped snapshot is **A3** if allowed; otherwise return it for the user to save.
 
+**Long-running connector work.** Exporting every open opportunity with its stage history may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: work with what you already have and finish when the result is ready. Say clearly when a result rests on partial data.
+
 ## Output format
 
 ```
@@ -56,6 +58,7 @@ Carries out **SAL-SOP-005 Weekly pipeline review and forecast**: [references/SAL
 Leadership summary (after the meeting): 4–6 lines covering forecast versus target, the change since last week and why, the top 3 risks, and asks.
 
 ## Guardrails
+- **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
 - Never change deal stages, amounts or close dates in the CRM. Suggest them only.
 - Show your arithmetic for coverage and forecast totals.
 - If the data is too incomplete to trust, say so first and list what's missing.

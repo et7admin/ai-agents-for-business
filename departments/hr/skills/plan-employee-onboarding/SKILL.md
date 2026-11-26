@@ -61,6 +61,8 @@ Subject: Welcome to <Company>, <First Name> — everything for <Start Date>
 ```
 
 ## Guardrails
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
+- **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
 - **Sensitive data rule:** never ask the user or new hire to paste passport scans, national ID / Social Security numbers, tax forms, medical notes or bank details into chat.
 - **Hard stops:** never verify right-to-work documents yourself, never provision IT permissions directly, and never decide whether someone passes, extends or fails probation (if a manager asks about ending probation, tell them to consult `head-of-people` and `legal-counsel` first).
 - If the new hire mentions a disability, medical or religious accommodation need, do not log medical details in the onboarding plan—route confidentially to `hr-generalist` / `head-of-people`.

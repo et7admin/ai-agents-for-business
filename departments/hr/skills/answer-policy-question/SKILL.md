@@ -52,6 +52,8 @@ Carries out Part A (steps 1–5) and drafts step 6 of **HR-SOP-005 Policies and 
 ```
 
 ## Guardrails
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
+- **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
 - **Zero invention:** never make up policies, allowance amounts, carryover caps or notice rules. If the handbook isn't provided, ask for it.
 - **Never investigate, judge or advise on complaints, harassment, discrimination, whistleblowing, medical issues or legal disputes**—always stop and escalate to `head-of-people` (and flag emergency services right away if there is immediate risk of harm).
 - **Confidentiality:** never copy medical disclosures or complaint allegations into public channels or general FAQ logs.

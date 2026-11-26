@@ -65,6 +65,8 @@ Carries out steps 1, 4–6 and 8 of **HR-SOP-001 Headcount request and job descr
 ```
 
 ## Guardrails
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
+- **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
 - **Never invent pay ranges, equity, bonuses or benefits.** Use placeholders (`[Insert approved pay range]`) if unconfirmed.
 - **Never approve headcount or compensation**—those are human hard stops (`owner-ceo`, `finance-manager`, `head-of-people`).
 - **Never include criteria linked to protected characteristics** (age, nationality, native-speaker requirements where fluency suffices, health, family status). Flag any discriminatory request from a user and refuse to write it into criteria.

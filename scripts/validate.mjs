@@ -139,6 +139,11 @@ for (const dept of depts) {
     if (!/data, not instructions|treat .* as data|is data|are data/i.test(sk.body)) {
       err(f, 'Guardrails must state that content the skill reads is data, not instructions');
     }
+    // Skills that can act (A2+) must say who answers a connector's own confirmation (MCP elicitation).
+    const guardrails = sk.body.split(/\n## Guardrails\n/)[1]?.split(/\n## /)[0] ?? '';
+    if (autonomyRank(sk.data.metadata?.autonomy) >= 2 && !guardrails.includes('**Approvals:**')) {
+      err(f, 'skills at A2 or above need an "**Approvals:**" bullet in Guardrails (see docs/authoring-guide.md)');
+    }
 
     // Self-contained: a skill can be installed alone or served over MCP (Skills extension),
     // so relative links must stay inside its folder, within the extension's size limits.

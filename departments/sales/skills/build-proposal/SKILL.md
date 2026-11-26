@@ -53,6 +53,7 @@ Carries out **SAL-SOP-004 Proposal and quote**: [references/SAL-SOP-004-proposal
 ```
 
 ## Guardrails
+- **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
 - Present out-of-policy items as **"pending approval"**, never as offered.
 - Never edit legal terms or the buyer's own contract; route it to legal-counsel.
 - Never send anything for signature, and never sign: these are human actions (hard stops).

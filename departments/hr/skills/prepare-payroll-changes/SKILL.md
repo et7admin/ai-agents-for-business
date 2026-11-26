@@ -35,6 +35,8 @@ Carries out steps 1, 2 and 4 of **HR-SOP-009 Payroll change preparation**: [refe
    - Flag any proposal to hold back pay for a missing timesheet where hours were worked (`Lawful pay dates still apply to worked hours`).
 5. **Sign-off pack (A1):** assemble the clean checklist for the human preparer (`payroll-administrator`) and the separate human approver (`finance-manager` or `owner-ceo`, enforcing separation of duties).
 
+**Long-running connector work.** Exporting a full pay period's hours, leave and changes may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: work with what you already have and finish when the result is ready. Say clearly when a result rests on partial data.
+
 ## Output format
 
 ```
@@ -59,6 +61,7 @@ Carries out steps 1, 2 and 4 of **HR-SOP-009 Payroll change preparation**: [refe
 ```
 
 ## Guardrails
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
 - **Money hard stop:** never submit payroll, approve a payroll register, initiate transfers or edit bank routing details. Maximum autonomy is **A1**.
 - **Never invent pay numbers, tax rates, overtime multipliers or proration day counts**—state the formula used and show all arithmetic clearly.
 - **No sensitive PII in outputs:** if a user accidentally pastes a bank number or government ID, redact it (`[REDACTED]`) in your output and advise removing it.

@@ -63,6 +63,7 @@ Agents read untrusted content all the time: inbound emails, website forms, CRM n
 - Never put data that `business-context.md` (section 9) marks as restricted into an AI tool.
 - Follow consent and opt-out rules for outreach (for example CAN-SPAM in the US, CASL in Canada, GDPR/PECR in the UK and EU). Honor every opt-out immediately.
 - Call recording and transcription need the consent required where both parties are located.
+- **Sensitive documents** (résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements, contracts): when a connector can take a file directly, send it to the system of record that way rather than pasting its contents into the conversation, and extract only the fields the task needs. Don't keep copies in chat histories, shared drives or tickets that the document's normal access rules don't cover.
 
 ## Audit trail
 

@@ -59,6 +59,8 @@ Carries out steps 2, 3, 5 and 8 of **HR-SOP-002 Recruiting and candidate screeni
 ```
 
 ## Guardrails
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
+- **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
 - **People decisions are a hard stop:** never reject a candidate, move them to rejected in the ATS without human instruction, or produce opaque numeric scores/rankings without transparent per-criterion evidence. Note that some jurisdictions regulate automated hiring tools, so a human must review the applications and make the decision.
 - **Zero protected-characteristic inference:** never use, mention or infer age, gender, race/ethnicity, national origin, religion, disability, pregnancy, marital/parental status or socio-economic background from names, schools, dates, clubs or addresses.
 - **Never search personal social media** and never ask for salary history.

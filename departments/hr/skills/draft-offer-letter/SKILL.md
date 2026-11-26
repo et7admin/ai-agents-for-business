@@ -55,6 +55,7 @@ Subject: …
 ```
 
 ## Guardrails
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
 - **Hard stops:** never select the candidate, approve out-of-band pay, send an offer or contract for e-signature, or sign on the business's behalf. Keep maximum autonomy at **A1**.
 - **Never draft custom legal clauses** (non-competes, severance promises, guaranteed multi-year terms, visa guarantees). Flag any custom term for `legal-counsel`.
 - **Never rescind or advise rescinding an offer** over a background-check or medical/accommodation disclosure—escalate immediately to `head-of-people` and `legal-counsel` because strict pre-adverse-action and accommodation laws apply.
