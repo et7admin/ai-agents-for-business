@@ -4,9 +4,10 @@ description: Compares locked monthly and year-to-date actuals against the approv
 license: MIT
 metadata:
   sop: FIN-SOP-007
+  sop_steps: "FIN-SOP-007: 1, 3-5, 7"
   department: finance
   autonomy: A1
-  version: 0.1.0
+  version: 0.2.0
   capabilities: accounting, payroll, documents, chat
 ---
 
@@ -15,20 +16,20 @@ metadata:
 Carries out **FIN-SOP-007 Budget and monthly variance review**: [references/FIN-SOP-007-budget-and-variance-review.md](references/FIN-SOP-007-budget-and-variance-review.md). Apply its materiality rules, root-cause taxonomy and baseline-budget protections.
 
 ## Before you start
-1. Read `business-context.md` for variance materiality thresholds, department budget owners and fiscal-year dates (sections 1, 6 and 8).
-2. Confirm the month's actuals are **locked** (`FIN-SOP-006`). If the close is still open, label the analysis "Preliminary — pre-close numbers".
+1. Read `business-context.md` for fiscal-year start, department budget owners and variance materiality thresholds (sections 1 and 6, plus `FIN-4`).
+2. If `FIN-4` is missing or blank, ask for the materiality threshold (or apply the SOP starter rule — both >±10% and above 1,000–5,000 in base currency, labeled as a starter rule). Confirm whether the month's actuals are **locked** (`FIN-SOP-006`); if close is still open, label the analysis "Preliminary — pre-close numbers".
 
 ## Inputs
 - Closed monthly and year-to-date P&L actuals (plus transaction drill-down for major accounts).
-- Approved annual budget and latest approved reforecast, mapped to the same GL structure.
+- Approved annual budget and latest approved reforecast, mapped to the same GL structure (or revenue/hiring/spend drivers when drafting the annual budget under step 1).
 - Operational notes (headcount dates, sales volume, major project milestones) if available.
 
 ## Steps
-1. **Check mapping & compute variances.** Align GL lines between actuals and budget. Calculate monthly and YTD variance in both currency and percent, including total operating expense variance (`FIN-KPI-011`). Show your arithmetic.
+1. **Check mapping & compute variances** *(or, when building the annual budget, structure the draft annual model mapped to the exact GL chart of accounts for `owner-ceo` challenge under SOP step 1)*. Align GL lines between actuals and budget. Calculate monthly and YTD variance in both currency and percent, including total operating expense variance (`FIN-KPI-011`). Show your arithmetic.
 2. **Apply materiality filter.** Flag every revenue, cost-of-sales and operating-expense line exceeding the SOP threshold (starter: both >±10% and above the currency floor, plus any unbudgeted new recurring tool/contract). Include **favorable** variances too — check whether underspend is real savings, delayed hiring or a missed accrual.
 3. **Classify root causes** from transaction detail where visible: `timing`, `volume`, `price/rate`, `one-off/unbudgeted` or `coding error`. Mark anything not clear from the ledger as `needs owner input`.
 4. **Draft budget-owner questions.** Group clear, specific questions by `line-manager`, `head-of-operations` or Sales owner citing the exact vendor or transaction lines.
-5. **Write the variance report & reforecast view.** Build an executive bridge from budgeted to actual operating profit, distinguish timing reversals from full-year run-rate impacts, and (when requested) draft a separate `Forecast Q<N>` tab — **never** overwriting the original approved budget.
+5. **Write the variance report & reforecast view.** Build an additive executive bridge that reconciles to the cent without double-counting revenue: `Budget operating profit + Revenue variance (Actual − Budget rev) + Cost-of-sales impact (Budget − Actual cost of sales) + OpEx impact (Budget − Actual OpEx) = Actual operating profit` (favorable = `+`, unfavorable = `−`). Distinguish timing reversals from full-year run-rate impacts, and (when requested) draft a separate `Forecast Q<N>` tab — **never** overwriting the original approved budget.
 
 **Long-running connector work.** Transaction-level GL exports may run as a background task; wait for completion rather than re-sending, and note if drill-down detail is still pending.
 
@@ -39,8 +40,8 @@ Carries out **FIN-SOP-007 Budget and monthly variance review**: [references/FIN-
 **OpEx variance (FIN-KPI-011):** <actual> vs <budget> (<+/- amount>, <+/- X>%)
 **Revenue:** <actual> vs <budget> (<+/- X>%) · **Net operating profit:** <actual> vs <budget> (<+/- amount>)
 
-## Profit bridge (budget → actual)
-Budget profit <amount> → Revenue effect <+/-> → Gross-margin effect <+/-> → OpEx effect <+/-> = Actual profit <amount>
+## Profit bridge (budget → actual; favorable = +, unfavorable = −)
+Budget operating profit <amount> + Revenue var <+/-> + Cost-of-sales impact <+/-> + OpEx impact <+/-> = Actual operating profit <amount>
 
 ## Material variances
 | Line / Dept | Budget | Actual | Var ($) | Var (%) | Root cause | Full-year impact (Timing vs Run-rate) |

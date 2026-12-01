@@ -2,7 +2,7 @@
 id: FIN-SOP-009
 title: Tax and compliance calendar
 department: finance
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: finance-manager
 raci:
@@ -27,7 +27,7 @@ skills: [maintain-tax-calendar]
 related_sops: [FIN-SOP-003, FIN-SOP-006, FIN-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # FIN-SOP-009 Tax and compliance calendar
@@ -66,14 +66,14 @@ Ask your `external-accountant` to confirm which of these apply to your business 
 - **Business insurance & regulatory renewals:** workers' compensation audits, professional indemnity/general liability renewals and industry-specific permits.
 
 ## Starter countdown milestones
-Adjust lead times in `business-context.md` (annual income tax and audits need longer lead times than monthly indirect tax):
+Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audits need longer lead times than monthly indirect tax):
 - **T − 20 business days** *(or T − 45 for annual returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](FIN-SOP-006-month-end-close.md)).
 - **T − 10 business days:** deliver complete workpapers to `external-accountant`.
 - **T − 5 business days:** receive draft return, tie numbers to the ledger and confirm cash in [FIN-SOP-008](FIN-SOP-008-cash-flow-forecast.md).
 - **T − 2 business days:** sign off, submit filing, download official confirmation receipt and release payment before cutoff.
 
 ## Decision rules
-- **Never guess a deadline or tax rule:** if a deadline, nexus/registration threshold or deductibility question isn't confirmed in writing by the `external-accountant`, route the question to them rather than assuming.
+- **Never guess a deadline or tax rule:** if a deadline, nexus/registration threshold or deductibility question isn't confirmed in writing by the `external-accountant`, route the question to them rather than assuming. When routine indirect-tax returns are prepared internally by `bookkeeper`, `finance-manager` reconciles and reviews the draft in step 6 before submission.
 - **Extension is not an extension to pay:** in many jurisdictions, extending a filing date does **not** extend the deadline to pay the tax owed (interest and late-payment penalties can still apply). Confirm payment requirements with the `external-accountant` well before the original due date. This is general information, not legal advice.
 - **Official government notices:** open and log any tax authority letter the day it arrives, verify it is genuine (scammers send fake tax-lien and corporate-registry invoices — confirm with `external-accountant` or the official government portal), and respond through the `external-accountant`.
 

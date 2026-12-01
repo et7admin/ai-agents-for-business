@@ -2,7 +2,7 @@
 id: FIN-SOP-007
 title: Budget and monthly variance review
 department: finance
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: finance-manager
 raci:
@@ -26,7 +26,7 @@ skills: [analyze-budget-variance]
 related_sops: [FIN-SOP-006, FIN-SOP-008, MKT-SOP-001, HR-SOP-001]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # FIN-SOP-007 Budget and monthly variance review
@@ -64,7 +64,7 @@ Give the business a clear financial plan for the year and check every month wher
 | 8 | Review the report in the monthly business review, agree spend or revenue trade-offs, and approve any quarterly reforecast | owner-ceo | A0 | Agreed actions; approved reforecast |
 
 ## Variance materiality threshold
-Set exact thresholds in `business-context.md`. Starter rule — investigate any line where **both** apply:
+Set exact thresholds in `business-context.md` (`FIN-4`). Starter rule — investigate any line where **both** apply:
 - Variance exceeds **±10%** of the monthly budget for that line, **and**
 - Variance exceeds a currency floor (for example, **$1,000** for a 10-person business or **$5,000** for a 40-person business), **or** any unbudgeted new recurring subscription/commitment regardless of size.
 
@@ -79,7 +79,7 @@ Good variance notes never stop at "spent more on marketing". State which of thes
 ## Decision rules
 - **Never overwrite the original annual budget.** Save reforecasts as separate versions (`Forecast Q1`, `Forecast Q2`) so the business can see both drift from the original plan and accuracy against the latest outlook.
 - **Favorable expense variances get checked too:** underspend caused by delayed hiring, skipped maintenance or unbooked supplier bills (a missed accrual in [FIN-SOP-006](FIN-SOP-006-month-end-close.md)) is not free budget to spend elsewhere without `finance-manager` confirmation.
-- **Unbudgeted recurring spend** above the threshold in `business-context.md` needs an offsetting saving or explicit `owner-ceo` sign-off before commitment.
+- **Unbudgeted recurring spend** above the threshold in `business-context.md` (`FIN-4`) needs an offsetting saving or explicit `owner-ceo` sign-off before commitment.
 
 ## Quality checks
 - [ ] Budget and actuals use identical GL account groupings so variances aren't mapping artifacts.
