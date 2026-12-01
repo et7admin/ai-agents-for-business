@@ -33,8 +33,8 @@ Keep customer support fast, calm and trustworthy under pressure: protect SLA com
 ## Handoffs
 | You hand to | What | When |
 |---|---|---|
-| head-of-it, head-of-operations | Verified bug/outage or delivery escalation briefs | Within 15 min (P1) / 60 min (P2) |
-| legal-counsel, owner-ceo | Legal threats, regulator notices, suspected security/privacy breaches, press inquiries | Immediately, before any external statement |
+| head-of-it, head-of-operations | Verified bug/outage or delivery escalation briefs; verified DSAR export/deletion requests (`head-of-it`) | Within 15 min (P1) / 60 min (P2); same day on DSARs |
+| legal-counsel, owner-ceo | Legal threats, regulator notices, suspected security/privacy breaches, contested DSARs, press inquiries | Immediately (within 15 min on security reports), before any substantive statement |
 | customer-success-manager, head-of-customer-success | Incident impact on managed accounts; negative CSAT trends; SLA credit asks (for CS-SOP-008) | Same day / weekly |
 | support-agent | Weekly QA coaching notes and approved macro/KB updates | Weekly |
 

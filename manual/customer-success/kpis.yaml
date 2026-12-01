@@ -6,40 +6,40 @@ kpis:
     name: First response time
     category: efficiency
     definition: Time from a customer ticket arriving to the first meaningful human (or approved agent) reply.
-    formula: median(first substantive reply timestamp − ticket created timestamp) in business minutes, reported by priority (P1–P4)
+    formula: median(first substantive reply timestamp − ticket created timestamp) in business minutes (or wall-clock minutes when 24/7 P1 coverage is promised), reported by priority (P1–P4)
     unit: minutes
     direction: lower
     frequency: weekly
     owner: support-lead
     data_source: Helpdesk ticket created and first public agent reply timestamps
-    starter_target: Starting point to calibrate against your baseline — P1 under 15 minutes, P2 under 60 minutes, P3 under 240 business minutes (4 hours), P4 within 1 business day
+    starter_target: Starting point to calibrate against your baseline — P1 under 15 business minutes (30–60 business minutes for 1–15 person teams without dedicated on-call; wall-clock only if 24/7 P1 is promised), P2 under 60 business minutes, P3 under 240 business minutes (4 hours), P4 within 1 business day
     pitfalls: Auto-acknowledgement receipts do not count as a first response. Always slice by priority so fast P4 replies do not hide slow P1 responses.
 
   - id: CS-KPI-002
     name: Time to resolution
     category: efficiency
     definition: Active business time taken to resolve a ticket from creation to a verified resolution.
-    formula: median(resolved timestamp − ticket created timestamp − time in "Waiting on customer") in business hours, by priority
+    formula: median(resolved timestamp − ticket created timestamp − time in "Waiting on customer") in business hours (or wall-clock hours when 24/7 P1 coverage is promised), by priority
     unit: hours
     direction: lower
     frequency: weekly
     owner: support-lead
     data_source: Helpdesk ticket status history and timestamps
-    starter_target: Starting point to calibrate — P1 under 4 hours, P2 under 8 business hours, P3 under 24 business hours, P4 under 40 business hours
+    starter_target: Starting point to calibrate — P1 under 4 business hours (wall-clock if 24/7 P1 is promised), P2 under 8 business hours, P3 under 24 business hours, P4 under 40 business hours
     pitfalls: Parking tickets in "Waiting on customer" without asking a clear question artificially pauses the timer. Audit status transitions during weekly QA.
 
   - id: CS-KPI-003
     name: SLA compliance rate
     category: quality
-    definition: Share of resolved tickets that met both the first-response target and the resolution target for their assigned priority.
-    formula: resolved tickets meeting both FRT and TTR targets ÷ total resolved tickets in the period × 100
+    definition: Share of tickets resolved in the period (plus any still-open tickets that breached an SLA target in the period) that met both the first-response target and the resolution target for their assigned priority.
+    formula: resolved tickets in the period meeting both FRT and TTR targets ÷ (total resolved tickets in the period + currently open tickets that breached FRT or TTR in the period) × 100
     unit: percent
     direction: higher
     frequency: weekly
     owner: support-lead
     data_source: Helpdesk SLA policy logs by ticket priority
     starter_target: Starting point to calibrate — 90% or higher overall, and 95% or higher on P1 and P2 tickets
-    pitfalls: Reclassifying urgent tickets to a lower priority right before a deadline games the number. Review priority downgrades in weekly QA.
+    pitfalls: Reclassifying urgent tickets to a lower priority right before a deadline games the number, and dividing only by resolved tickets hides overdue open backlog. Review priority downgrades and open breached tickets in weekly QA.
 
   - id: CS-KPI-004
     name: First-contact resolution rate
@@ -116,7 +116,7 @@ kpis:
     frequency: monthly
     owner: onboarding-specialist
     data_source: CRM or onboarding tracker dates from SAL-SOP-006 and CS-SOP-005
-    starter_target: Starting point to calibrate — under 14 days for standard self-serve or SMB setups, or under 30 days for guided implementations; define per offer in business-context.md
+    starter_target: Starting point to calibrate — under 14 days for standard self-serve or SMB setups, or under 30 days for guided implementations; define per offer in business-context.md (CS-3)
     pitfalls: Defining "first value" as an internal task ("account created" or "kickoff held") rather than a real customer outcome masks stalled adoption.
 
   - id: CS-KPI-010
@@ -174,8 +174,8 @@ kpis:
   - id: CS-KPI-014
     name: Cancellation save rate
     category: lagging
-    definition: Share of cancellation requests where the customer accepts a policy-compliant save option and remains an active paying customer 60 days later.
-    formula: cancellation-request accounts active and paying 60 days after save agreement ÷ total cancellation requests worked × 100
+    definition: Share of addressable cancellation requests from a cohort (excluding business closures and acquisitions) where the customer accepted a policy-compliant save option and remains an active paying customer 60 days later.
+    formula: addressable cancellation-request accounts from the cohort 60–90 days ago that accepted a save option and remain active and paying at day 60 ÷ total addressable cancellation requests (excluding business closures and acquisitions) in that same cohort × 100
     unit: percent
     direction: higher
     frequency: monthly

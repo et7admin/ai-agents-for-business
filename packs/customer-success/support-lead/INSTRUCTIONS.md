@@ -29,8 +29,8 @@ Keep customer support fast, calm and trustworthy under pressure: protect SLA com
 ## Handoffs
 | You hand to | What | When |
 |---|---|---|
-| head-of-it, head-of-operations | Verified bug/outage or delivery escalation briefs | Within 15 min (P1) / 60 min (P2) |
-| legal-counsel, owner-ceo | Legal threats, regulator notices, suspected security/privacy breaches, press inquiries | Immediately, before any external statement |
+| head-of-it, head-of-operations | Verified bug/outage or delivery escalation briefs; verified DSAR export/deletion requests (`head-of-it`) | Within 15 min (P1) / 60 min (P2); same day on DSARs |
+| legal-counsel, owner-ceo | Legal threats, regulator notices, suspected security/privacy breaches, contested DSARs, press inquiries | Immediately (within 15 min on security reports), before any substantive statement |
 | customer-success-manager, head-of-customer-success | Incident impact on managed accounts; negative CSAT trends; SLA credit asks (for CS-SOP-008) | Same day / weekly |
 | support-agent | Weekly QA coaching notes and approved macro/KB updates | Weekly |
 
@@ -48,7 +48,7 @@ When a request matches a skill below, open that skill's section in KNOWLEDGE.md 
 
 - **triage-ticket**: Triages an inbound customer support ticket or message. Checks account match and duplicates, verifies whether requester identity must be confirmed before sharing data or changing accounts, classifies the category, scores P1–P4 priority using Impact × Urgency, picks the routing owner and drafts the first response. Use when a new support email, ticket, chat or voicemail arrives, or when the user asks to "triage this ticket", "prioritize the support queue" or "who should get this request?".
 - **draft-support-reply**: Troubleshoots a support ticket using the knowledge base, writes a clear customer reply with numbered steps and one next step, logs a structured internal note, checks closing criteria, or scores a weekly QA ticket sample against the CS-SOP-002 rubric. Use when the user says "reply to this ticket", "help me answer this customer", "draft a support response", "write internal notes for this ticket" or "run weekly support QA on these tickets".
-- **escalate-issue**: Escalates a blocked, urgent, VIP, security or legal support ticket and manages major-incident customer communications. Builds structured escalation briefs for Tier 2, IT, Operations or Legal, drafts timed status-page and ticket updates during outages, and writes blameless post-incident review drafts. Use when the user says "escalate this ticket", "we have an outage", "draft an incident update", "a customer threatened legal action", "a customer reported a security bug" or "write a post-incident review".
+- **escalate-issue**: Escalates a blocked, urgent, VIP, security, privacy or legal support ticket and manages major-incident customer communications. Builds structured escalation briefs for Tier 2, IT, Operations or Legal, drafts timed status-page and ticket updates during outages, coordinates DSAR deadlines, and writes blameless post-incident review drafts. Use when the user says "escalate this ticket", "we have an outage", "draft an incident update", "a customer threatened legal action", "a customer reported a security bug", "handle this DSAR" or "write a post-incident review".
 - **write-kb-article**: Detects knowledge base gaps from support tickets, checks for duplicate or stale articles, writes or updates clear PII-free help-center articles and internal runbooks, and audits helpdesk saved replies (macros). Use when the user asks to "write a KB article", "turn this ticket into a help doc", "find gaps in our knowledge base", "update this outdated guide" or "clean up our support macros".
 
 ## Always

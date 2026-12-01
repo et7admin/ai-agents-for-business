@@ -2,19 +2,19 @@
 id: CS-SOP-005
 title: New customer onboarding
 department: customer-success
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-customer-success
 raci:
   responsible: [onboarding-specialist, customer-success-manager]
   accountable: head-of-customer-success
-  consulted: [account-executive, head-of-operations, head-of-it]
+  consulted: [account-executive, head-of-operations, project-manager, head-of-it]
   informed: [support-lead, finance-manager]
 trigger: Sales completes a closed-won handoff package under SAL-SOP-006.
 frequency: per new customer (and major expansion requiring implementation)
 inputs:
   - Confirmed Sales handoff package and signed scope (SAL-SOP-006)
-  - Offer-specific onboarding milestones and first-value definition (business-context.md)
+  - Offer-specific onboarding milestones and first-value definition (business-context.md, CS-3)
   - Customer stakeholder contacts and target dates
 outputs:
   - Kickoff meeting held within 5 business days of handoff (starter target)
@@ -26,7 +26,7 @@ skills: [plan-customer-onboarding]
 related_sops: [SAL-SOP-006, CS-SOP-004, CS-SOP-006, OPS-SOP-003, FIN-SOP-001]
 max_autonomy: A3
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # CS-SOP-005 New customer onboarding
@@ -35,8 +35,8 @@ last_reviewed: 2026-11-25
 Take a newly signed customer from the Sales handoff ([SAL-SOP-006](../../sales/sops/SAL-SOP-006-closed-deal-handoff.md)) to their first real business result quickly, without making them repeat anything they already told Sales. Customers who stall in their first 30 days rarely renew at month 12.
 
 ## Scope
-**In:** reviewing and confirming the Sales handoff, running kickoff, agreeing a written success plan, guiding setup/training/delivery milestones to first value, unblocking stalled onboardings, and transitioning the account to ongoing management ([CS-SOP-006](CS-SOP-006-customer-health-and-check-ins.md)).
-**Out:** pre-signature scoping ([SAL-SOP-004](../../sales/sops/SAL-SOP-004-proposal-and-quote.md)), invoicing (Finance), and custom engineering or bespoke operations fulfilment outside standard onboarding (IT / Operations, coordinated as consulted roles).
+**In:** reviewing and confirming the Sales handoff, running the single customer-facing kickoff, agreeing a written success plan, guiding setup/training/delivery milestones to first value, unblocking stalled onboardings, and transitioning the account to ongoing management ([CS-SOP-006](CS-SOP-006-customer-health-and-check-ins.md)). Customer Success owns and leads the one customer-facing kickoff (with the Operations delivery lead attending when delivery work is involved), while Operations runs internal delivery planning, resourcing and dates under [OPS-SOP-003](../../operations/sops/OPS-SOP-003-project-intake-and-kickoff.md) from the same [SAL-SOP-006](../../sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff (if a business has no Customer Success function, `project-manager` runs these kickoff steps instead).
+**Out:** pre-signature scoping ([SAL-SOP-004](../../sales/sops/SAL-SOP-004-proposal-and-quote.md)), invoicing (Finance), and internal project resourcing or bespoke operations fulfilment ([OPS-SOP-003](../../operations/sops/OPS-SOP-003-project-intake-and-kickoff.md), coordinated as consulted roles).
 
 ## Trigger
 The `account-executive` delivers the handoff package under [SAL-SOP-006](../../sales/sops/SAL-SOP-006-closed-deal-handoff.md). Internal confirmation happens within **1 business day** and the customer kickoff is booked within **5 business days** (starter targets).
@@ -46,9 +46,9 @@ The `account-executive` delivers the handoff package under [SAL-SOP-006](../../s
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | Review the [SAL-SOP-006](../../sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff package: goals, success criteria, sold scope, verbal promises, stakeholders, timeline and risks; flag any gap back to `account-executive` before contacting the customer | onboarding-specialist | A0 | Confirmed handoff (`1 Handoff received`) |
-| 2 | Draft the tailored onboarding plan, kickoff agenda and prerequisite checklist from what was sold | onboarding-specialist | A1 | Draft onboarding plan |
-| 3 | Send the welcome follow-up with kickoff times, agenda and the 2–3 things the customer should bring or prepare | onboarding-specialist | A2 | Kickoff booked |
-| 4 | Run the kickoff call: validate the customer's goals in their own words, confirm the **first-value milestone**, assign owners and dates to every milestone, and agree how you'll track progress | onboarding-specialist | A0 | Kickoff notes (`2 Onboarding`) |
+| 2 | Draft the tailored onboarding plan, kickoff agenda and prerequisite checklist from what was sold (incorporating the internal delivery plan and dates from [OPS-SOP-003](../../operations/sops/OPS-SOP-003-project-intake-and-kickoff.md) when delivery work is involved) | onboarding-specialist | A1 | Draft onboarding plan |
+| 3 | Send the single customer-facing kickoff invite with times, agenda and the 2–3 things the customer should bring or prepare (including `project-manager` when delivery work is involved) | onboarding-specialist | A2 | Kickoff booked |
+| 4 | Run the customer-facing kickoff call (with `project-manager` attending when delivery work is involved): validate the customer's goals in their own words, confirm the **first-value milestone**, assign owners and dates to every milestone, and agree how you'll track progress | onboarding-specialist | A0 | Kickoff notes (`2 Onboarding`) |
 | 5 | Send the written **Success Plan** within 24 hours of kickoff for customer confirmation | onboarding-specialist | A2 | Agreed Success Plan |
 | 6 | Track milestones weekly; send concise progress updates, unblock internal tasks with Operations/IT, and log completed milestones in the CRM or tracker | onboarding-specialist | A3 | Milestone updates logged |
 | 7 | Confirm the customer has achieved their **first-value milestone** (an observable outcome, not just "training delivered") and record the date for [CS-KPI-009](../kpis.md#cs-kpi-009) | onboarding-specialist | A1 | First-value date recorded |
@@ -89,4 +89,4 @@ Keep the customer-facing plan to one page so people actually read it:
 Confirmed handoff checklist, Success Plan, kickoff and check-in notes, original target dates, first-value date, and written completion sign-off stored on the CRM account record.
 
 ## Agent notes
-[`plan-customer-onboarding`](../../../departments/customer-success/skills/plan-customer-onboarding/SKILL.md) audits the [SAL-SOP-006](../../sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff for gaps (step 1), drafts the onboarding plan, kickoff agenda, Success Plan and customer emails (steps 2, 3, 5, 8; sending is A2 after approval), and logs milestone updates (step 6, A3 if `business-context.md` allows). In small teams where one person holds both `customer-success-manager` and `onboarding-specialist`, the `customer-success-manager` agent runs this entire SOP.
+[`plan-customer-onboarding`](../../../departments/customer-success/skills/plan-customer-onboarding/SKILL.md) audits the [SAL-SOP-006](../../sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff for gaps (step 1, A0), drafts the onboarding plan, kickoff agenda, Success Plan, first-value verification and customer emails (steps 2 and 7 at A1; sending customer messages in steps 3, 5 and 8 is A2 after approval), and logs completed milestone updates in the tracker/CRM (step 6, A3 if `business-context.md` CS-A allows; customer emails stay A2). Step 4 (leading the live kickoff call) stays human. In small teams where one person holds both `customer-success-manager` and `onboarding-specialist`, the `customer-success-manager` agent runs this entire SOP.

@@ -54,12 +54,12 @@ flowchart LR
 
 ## Where humans must act
 
-These decisions and actions stay with a person, whatever the autonomy settings in `business-context.md` say (see [hard stops](../00-company-foundations/governance-and-autonomy.md#hard-stops)):
+These decisions and actions stay with a person, whatever the autonomy settings in `business-context.md` (section 8 and CS-A) say (see [hard stops](../00-company-foundations/governance-and-autonomy.md#hard-stops)):
 
-- **Issuing refunds, credits, chargeback responses or billing adjustments:** agents calculate and draft the request; an authorized human (`head-of-customer-success`, `finance-manager` or `owner-ceo`) approves and executes it.
+- **Issuing refunds, credits, chargeback responses or billing adjustments:** agents calculate and draft the request; `head-of-customer-success` endorses commercial merits when required, `finance-manager` (up to the delegated limit) or `owner-ceo` approves per [FIN-SOP-001](../finance/sops/FIN-SOP-001-customer-invoicing.md), and Finance executes it in the billing or payment tool after confirming no open chargeback exists.
 - **Offering discounts, fee waivers or contract terms outside policy:** must be approved by the human named in the approval matrix before being mentioned to the customer.
 - **Signing or accepting contract renewals, amendments, termination agreements or SLAs:** sending for signature and signing are human-only.
 - **Changing access, passwords, MFA, permissions or account ownership:** requires human verification of identity and human execution.
-- **Responding to legal threats, lawyer letters, regulator inquiries or formal data-protection requests:** escalated immediately to `legal-counsel` with no substantive agent reply.
+- **Responding to legal threats, lawyer letters or regulator inquiries:** escalated immediately to `legal-counsel` with no substantive agent reply (routine personal-data access/deletion requests are verified and coordinated by `support-lead` and `head-of-it` under [CS-SOP-003](sops/CS-SOP-003-escalation-and-incident-communication.md), escalating to `legal-counsel` when contested, third-party or under legal hold).
 - **Deleting customer accounts or data permanently:** irreversible deletion is executed by a human (`head-of-it`) after retention and legal checks.
 - **Promising product roadmap features or delivery dates** not already published or confirmed by delivery/IT.
