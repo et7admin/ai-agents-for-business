@@ -7,11 +7,12 @@ flowchart TD
   IN[Inbound lead<br/>form, call, referral] --> Q
   OUT[Outbound prospecting<br/>SAL-SOP-002] --> Q
   Q{Qualify<br/>SAL-SOP-001}
-  Q -- "C/D: not a fit" --> NUR[Return to marketing<br/>nurture with reason]
+  Q -- "C: partial fit" --> NUR[Return to marketing<br/>nurture with reason]
+  Q -- "D: disqualified" --> DISQ[Disqualify & suppress<br/>no nurture]
   Q -- "A/B: fit" --> S1[Stage 1 Qualified<br/>meeting booked]
   S1 --> DISC[Discovery call<br/>SAL-SOP-003]
   DISC -- "no real pain / no path to buyer" --> LOST[Closed lost<br/>reason recorded]
-  DISC --> S2[Stage 2 Discovery<br/>exit criteria met]
+  DISC --> S2[Stage 2 Discovery<br/>pain, impact & process]
   S2 --> S3[Stage 3 Solution<br/>scope + success criteria]
   S3 --> PROP[Proposal & quote<br/>SAL-SOP-004]
   PROP --> S4[Stage 4 Proposal]
@@ -34,7 +35,7 @@ flowchart LR
   H[Every day:<br/>CRM updated after each call<br/>SAL-SOP-007] --> A
   A[Monday:<br/>hygiene audit<br/>audit-crm-hygiene] --> B[Tuesday:<br/>pipeline review & forecast<br/>SAL-SOP-005]
   B --> C[Deal actions<br/>owners + dates]
-  C --> D[Friday:<br/>forecast snapshot]
+  C --> D[Same day after review:<br/>forecast snapshot]
   D --> M[Monthly:<br/>win/loss review<br/>SAL-SOP-008]
 ```
 

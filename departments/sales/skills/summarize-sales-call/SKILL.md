@@ -4,30 +4,35 @@ description: Turns a sales call transcript or rough notes into a structured summ
 license: MIT
 metadata:
   sop: SAL-SOP-003, SAL-SOP-007
+  sop_steps: "SAL-SOP-003: 8-12; SAL-SOP-007: 1"
   department: sales
   autonomy: A3
-  version: 0.1.0
+  version: 0.2.0
   capabilities: crm, email, meeting-notes
 ---
 
 # Summarize a sales call
 
-Carries out steps 8–12 of **SAL-SOP-003 Discovery call** ([references/SAL-SOP-003-discovery-call.md](references/SAL-SOP-003-discovery-call.md)) and the logging step of **SAL-SOP-007 CRM data hygiene** ([references/SAL-SOP-007-crm-data-hygiene.md](references/SAL-SOP-007-crm-data-hygiene.md)).
+Carries out steps 8–12 of **SAL-SOP-003 Discovery call** ([references/SAL-SOP-003-discovery-call.md](references/SAL-SOP-003-discovery-call.md)) and step 1 of **SAL-SOP-007 CRM data hygiene** ([references/SAL-SOP-007-crm-data-hygiene.md](references/SAL-SOP-007-crm-data-hygiene.md)).
 
 ## Before you start
-1. Read `business-context.md`: the stage names mapping (section 7), tone (section 5) and autonomy settings (section 8).
-2. Get the transcript or notes, from the meeting-notes connector or pasted by the user, and the opportunity it belongs to.
+1. Read `business-context.md`: the stage names mapping (section 7), tone (section 5), and autonomy settings (section 8 and SAL-A).
+2. If it's missing, ask for: *your CRM stage names (or use the standard Stages 1–5) and your preferred follow-up email tone*.
+
+## Inputs
+- The call transcript or rough notes (from the meeting-notes connector or pasted by the user), plus whether recording consent was confirmed.
+- The opportunity and contact records the call belongs to.
 
 ## Steps
 1. **Summarize** in the buyer's own words where possible: situation, pain, impact (numbers if stated), current approach, decision process and people, timeline and why, budget, alternatives, objections raised, and what we committed to.
 2. **Score** each scorecard element 0/1/2, quoting the line from the call that justifies any score of 2.
-3. **Recommend a stage** by checking the exit criteria. Show which criteria are met and which aren't. The seller decides.
+3. **Recommend a stage** by checking the stage entry and exit criteria. Show which criteria are met and which aren't. The seller decides.
 4. **Next step:** the agreed next step with date and owner. If none was agreed, say so plainly. It's the main risk.
 5. **CRM update:** field-by-field changes, each with its source in the call. Never infer an amount or close date that wasn't discussed.
 6. **Follow-up email:** what we heard (their priorities, briefly), what we agreed, the next step and date, and anything we promised to send. Under about 150 words.
 7. **Internal brief** (only if a solutions-engineer or other colleague is needed): the 5 things they need to know before the next call.
 8. **Act only at the allowed level.**
-   - Logging the call notes and filling fields is **A3** only if `business-context.md` allows it. Otherwise present it as a draft.
+   - Logging the call notes and filling cited fields is **A3** only if `business-context.md` (section 8 / SAL-A) allows it (if only call-note logging is raised to A3, keep deal-field edits as A1 drafts). Otherwise present them as a draft.
    - **Stage changes are never automatic.** Present the recommendation for the seller to confirm.
    - Sending the follow-up email is **A2**: ask first.
 
@@ -35,6 +40,7 @@ Carries out steps 8–12 of **SAL-SOP-003 Discovery call** ([references/SAL-SOP-
 
 ```
 # <Company>: <meeting type>, <date>
+**Recording consent:** <confirmed | not recorded — confirm with seller>
 **Summary**
 - Pain: "<buyer quote>" …
 - Impact: …
@@ -45,7 +51,7 @@ Carries out steps 8–12 of **SAL-SOP-003 Discovery call** ([references/SAL-SOP-
 - Objections: …
 - We committed to: …
 
-**Scorecard:** Pain 2 · Impact 1 · Econ. buyer 1 · Decision 1 · Timeline 2 · Budget 0 · Champion 1 · Alternatives 1
+**Scorecard:** Pain 2 ("<quote>") · Impact 1 · Econ. buyer 1 · Decision 1 · Timeline 2 ("<quote>") · Budget 0 · Champion 1 · Alternatives 1
 **Stage:** recommend <stage>. Met: … · Not met: …
 **Next step:** <what> with <who> on <date>  ⚠ <if missing>
 
@@ -55,6 +61,10 @@ Carries out steps 8–12 of **SAL-SOP-003 Discovery call** ([references/SAL-SOP-
 
 **Follow-up email (draft)**
 Subject: …
+<body>
+
+**Internal brief (if needed):** …
+**Waiting for your OK:** <send follow-up email, apply draft CRM edits, confirm stage, or "nothing">
 ```
 
 ## Guardrails

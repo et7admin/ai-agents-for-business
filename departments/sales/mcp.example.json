@@ -12,6 +12,7 @@
     "outreach": { "type": "streamable-http", "url": "https://api.outreach.io/mcp/" },
     "clay": { "type": "streamable-http", "url": "https://api.clay.com/v3/mcp" },
     "zoominfo": { "type": "streamable-http", "url": "https://mcp.zoominfo.com/mcp" },
+    "lusha": { "type": "streamable-http", "url": "https://mcp.lusha.com/mcp/claude" },
     "crunchbase": { "type": "streamable-http", "url": "https://mcp.crunchbase.com/" },
     "gong": { "type": "streamable-http", "url": "https://mcp.gong.io/mcp" },
     "fireflies": { "type": "streamable-http", "url": "https://api.fireflies.ai/mcp" },

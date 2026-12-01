@@ -4,19 +4,23 @@ description: Builds a sales proposal or quote from discovery notes and the busin
 license: MIT
 metadata:
   sop: SAL-SOP-004
+  sop_steps: "SAL-SOP-004: 1-7, 9"
   department: sales
   autonomy: A2
-  version: 0.1.0
+  version: 0.2.0
   capabilities: crm, documents, email
 ---
 
 # Build a proposal
 
-Carries out **SAL-SOP-004 Proposal and quote**: [references/SAL-SOP-004-proposal-and-quote.md](references/SAL-SOP-004-proposal-and-quote.md). The proposal structure, approval matrix and negotiation rules are there.
+Carries out steps 1–7 and 9 of **SAL-SOP-004 Proposal and quote**: [references/SAL-SOP-004-proposal-and-quote.md](references/SAL-SOP-004-proposal-and-quote.md). The proposal structure, approval matrix and negotiation rules are there.
 
 ## Before you start
-1. Read `business-context.md`. You **must** have the price list, discount policy and approval limits, and the standard terms (section 2). If any is missing, ask for it. **Never make up prices or limits.**
-2. Get the discovery summary and scorecard (from the CRM or `summarize-sales-call` output) and the confirmed scope.
+1. Read `business-context.md`. You **must** have the price list, discount policy and standard terms (section 2), plus proof points (SAL-2), discount approval tiers and proposal validity (SAL-3), approver role holders (section 6), and autonomy settings (section 8 and SAL-A). If pricing or limits are missing, ask for them. **Never make up prices or limits.**
+
+## Inputs
+- Discovery summary and scorecard (from the CRM, `summarize-sales-call` output, or pasted notes).
+- Confirmed scope, deliverables and timeline from the solutions-engineer or delivery lead, plus any buyer asks during negotiation.
 
 ## Steps
 1. **Readiness check.** Confirm the Stage 3 exit criteria: pain and impact documented, solution fits, feasibility confirmed, success criteria agreed, decision-makers will attend a review. If anything is missing, list it and recommend what to do before proposing. Continue only if the user confirms.
@@ -37,23 +41,30 @@ Carries out **SAL-SOP-004 Proposal and quote**: [references/SAL-SOP-004-proposal
 | Item | Qty | List | Discount | Net |
 |---|---|---|---|---|
 | … | | | | |
-**Total:** … · **Payment terms:** …
+**Total:** … · **Payment terms:** … · **Valid until:** <date>
 
 ## Exceptions needing approval
 | Exception | Approver | Why | In return |
 |---|---|---|---|
+**Approval request (draft):** …
 
 ## Proposal draft
 # <Title for the buyer>
 ## 1. Executive summary …
 …
 
+## Cover email (draft) & negotiation log (if applicable)
+Subject: …
+<body>
+
 ## Checks
 ✔ Numbers match the build · ✔ Scope confirmed by <name> · ⚠ <anything open>
+**Waiting for your OK:** <approve exceptions first, then confirm sending cover email + proposal, or "nothing">
 ```
 
 ## Guardrails
 - **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.
+- **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
 - Present out-of-policy items as **"pending approval"**, never as offered.
 - Never edit legal terms or the buyer's own contract; route it to legal-counsel.
 - Never send anything for signature, and never sign: these are human actions (hard stops).

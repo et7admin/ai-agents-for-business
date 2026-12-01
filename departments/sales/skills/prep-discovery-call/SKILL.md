@@ -4,9 +4,10 @@ description: Prepares a seller for a discovery or first sales call. Reviews the 
 license: MIT
 metadata:
   sop: SAL-SOP-003
+  sop_steps: "SAL-SOP-003: 1-5"
   department: sales
   autonomy: A2
-  version: 0.1.0
+  version: 0.2.0
   capabilities: crm, email, calendar, enrichment
 ---
 
@@ -15,8 +16,12 @@ metadata:
 Carries out steps 1–5 of **SAL-SOP-003 Discovery call**: [references/SAL-SOP-003-discovery-call.md](references/SAL-SOP-003-discovery-call.md). The agenda, scorecard and question bank are there.
 
 ## Before you start
-1. Read `business-context.md`: offers, ICP, competitors and common objections (sections 2–4).
-2. Identify the meeting: from the calendar connector, or ask the user for the company, attendees and time.
+1. Read `business-context.md`: offers, ICP, competitors and common objections (sections 2–4), proof points (SAL-2), and autonomy settings (section 8 and SAL-A).
+2. If it's missing, ask in one message for: *what you sell, who your ideal customer is, and your 2–3 most common buyer objections*.
+
+## Inputs
+- The meeting: company, attendees and date/time (from the calendar connector or provided by the user).
+- Opportunity, lead notes and past email threads (from CRM/email connectors or pasted by the user).
 
 ## Steps
 1. **Context:** pull the opportunity, lead notes, grade and every past interaction. Summarize what we already know in five bullets or fewer.

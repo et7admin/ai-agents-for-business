@@ -20,17 +20,17 @@ All KPIs: [kpis.md](kpis.md).
 
 ## Standard pipeline stages
 
-Use these as the shared language. Map your CRM's stage names to them in `business-context.md` (section 7). A deal moves forward only when the **exit criteria** are met: activity alone doesn't move it.
+Use these as the shared language. Map your CRM's stage names to them in `business-context.md` (section 7), and record custom stage probabilities in `SAL-3`. A deal enters a stage only when its **entry criteria** are met, and advances only when its **exit criteria** are met: activity alone doesn't move it.
 
-| Stage | Meaning | Exit criteria (all required) | Starter probability* |
-|---|---|---|---|
-| **1 Qualified** | Lead accepted as a real potential buyer | Lead score A or B ([SAL-SOP-001](sops/SAL-SOP-001-lead-qualification.md)); a named contact; a first meeting booked | 10% |
-| **2 Discovery** | Understanding the problem and buying process | Pain and its business impact documented; decision process and economic buyer identified; timeline known | 20% |
-| **3 Solution** | Shaping and validating a solution | Solution fits the stated pain; technical or delivery feasibility confirmed; success criteria agreed with the buyer | 40% |
-| **4 Proposal** | Formal offer delivered | Proposal or quote sent within policy ([SAL-SOP-004](sops/SAL-SOP-004-proposal-and-quote.md)); review meeting held or booked | 60% |
-| **5 Commit** | Buyer has verbally chosen us | Economic buyer verbally agreed; paperwork path and close date confirmed; no open blocking issues | 80% |
-| **Closed won** | Signed | Signed contract or PO received; handoff complete ([SAL-SOP-006](sops/SAL-SOP-006-closed-deal-handoff.md)) | 100% |
-| **Closed lost** | Not proceeding | Loss reason recorded ([SAL-SOP-007](sops/SAL-SOP-007-crm-data-hygiene.md)) | 0% |
+| Stage | Meaning | Entry criteria (all required) | Exit criteria (all required) | Starter probability* |
+|---|---|---|---|---|
+| **1 Qualified** | Lead accepted as a real potential buyer | Lead grade A or B ([SAL-SOP-001](sops/SAL-SOP-001-lead-qualification.md)); a named contact; first discovery meeting booked | First discovery meeting held ([SAL-SOP-003](sops/SAL-SOP-003-discovery-call.md)); buyer acknowledged a problem we can solve | 10% |
+| **2 Discovery** | Understanding the problem and buying process | Stage 1 exit criteria met | Discovery scorecard ([SAL-SOP-003](sops/SAL-SOP-003-discovery-call.md)): Pain, Impact, Economic buyer, Decision process and Timeline each at least 1 | 20% |
+| **3 Solution** | Shaping and validating a solution | Stage 2 exit criteria met ([SAL-SOP-003](sops/SAL-SOP-003-discovery-call.md)) | Solution fits the stated pain; technical or delivery feasibility confirmed; success criteria agreed with the buyer; buyer agreed to review a proposal | 40% |
+| **4 Proposal** | Formal offer delivered | Stage 3 exit criteria met; approved proposal or quote sent ([SAL-SOP-004](sops/SAL-SOP-004-proposal-and-quote.md)); review meeting booked (or documented exception) | Proposal reviewed with the buyer; commercial and scope asks resolved within policy or approved; economic buyer verbally agreed | 60% |
+| **5 Commit** | Buyer has verbally chosen us | Economic buyer verbally agreed; paperwork path and close date confirmed; no open blocking issues | Signed contract, order form or purchase order received ([SAL-SOP-006](sops/SAL-SOP-006-closed-deal-handoff.md)) | 80% |
+| **Closed won** | Signed | Signed paperwork verified against the approved proposal ([SAL-SOP-006](sops/SAL-SOP-006-closed-deal-handoff.md)) | Handoff package confirmed by Customer Success and Operations ([SAL-SOP-006](sops/SAL-SOP-006-closed-deal-handoff.md)) | 100% |
+| **Closed lost** | Not proceeding | Buyer declined, deal disqualified, or stale deal closed | Standard loss reason and one-line note recorded ([SAL-SOP-007](sops/SAL-SOP-007-crm-data-hygiene.md)) | 0% |
 
 \*Starter probabilities are a starting point for weighted forecasts. Replace them with your own historical stage-to-close rates once you have about 30 closed deals.
 
@@ -53,7 +53,7 @@ End-to-end flow: [workflows.md](workflows.md). Who does what: [roles-and-raci.md
 | With | Sales receives | Sales gives |
 |---|---|---|
 | Marketing | Leads with source and context; content and case studies | Lead feedback (accepted/rejected + reason); win/loss themes; customer language |
-| Customer Success / Operations | Delivery capacity and feasibility input | Handoff package for every closed deal |
+| Customer Success / Operations | Delivery capacity and feasibility input | Handoff package for every closed deal (Customer Success runs the customer kickoff; Operations plans internal delivery) |
 | Finance | Credit checks, billing setup, approval of non-standard payment terms | Signed contract details, billing schedule |
 | Legal | Review of non-standard terms | Redlines and the business context of the ask |
 | Owner / CEO | Pricing policy, discount authority, strategic accounts | Forecast, pipeline risks, market feedback |

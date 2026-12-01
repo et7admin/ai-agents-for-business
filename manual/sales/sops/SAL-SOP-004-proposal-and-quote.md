@@ -2,20 +2,20 @@
 id: SAL-SOP-004
 title: Proposal and quote
 department: sales
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-sales
 raci:
   responsible: [account-executive]
   accountable: head-of-sales
-  consulted: [solutions-engineer, finance-manager, legal-counsel, owner-ceo]
-  informed: [sales-manager]
+  consulted: [sales-manager, solutions-engineer, finance-manager, legal-counsel, head-of-operations, owner-ceo]
+  informed: []
 trigger: An opportunity meets the Stage 3 Solution exit criteria and the buyer has agreed to review a proposal.
 frequency: per opportunity
 inputs:
   - Discovery summary and scorecard (SAL-SOP-003)
   - Confirmed scope and feasibility from the solutions-engineer or delivery
-  - Price list, discount policy and standard terms (business-context.md, section 2)
+  - Price list, discount policy and standard terms (business-context.md, section 2; approval tiers and validity in SAL-3; proof points in SAL-2)
 outputs:
   - Approved proposal or quote sent to the buyer
   - Approval records for any exception
@@ -26,7 +26,7 @@ skills: [build-proposal]
 related_sops: [SAL-SOP-003, SAL-SOP-005, SAL-SOP-006, OPS-SOP-004, OPS-SOP-005, IT-SOP-008]
 max_autonomy: A2
 review_cycle: quarterly
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-01
 ---
 
 # SAL-SOP-004 Proposal and quote
@@ -68,7 +68,7 @@ Stage 3 exit criteria are met: the solution fits the stated pain, feasibility is
 9. **Next steps:** dates and who does what to start.
 
 ## Approval matrix
-Fill in the limits in `business-context.md`, section 2. Placeholders:
+Fill in the limits in `business-context.md` (section 2 and SAL-3). Placeholders:
 
 | Ask | Approver |
 |---|---|
@@ -111,4 +111,4 @@ Fill in the limits in `business-context.md`, section 2. Placeholders:
 Price build, approvals, proposal versions, negotiation log, final paperwork. Kept with the opportunity in the CRM or document store.
 
 ## Agent notes
-[`build-proposal`](../../../departments/sales/skills/build-proposal/SKILL.md) carries out steps 1–5 and the checks in step 6, and drafts step 7. It applies only prices, discounts and terms written in `business-context.md`. Anything outside them is flagged as needing approval, never presented as offered. Sending is A2 at most. Approving an exception, sending a contract for signature and signing are human actions.
+[`build-proposal`](../../../departments/sales/skills/build-proposal/SKILL.md) carries out steps 1–5 and the checks in step 6, drafts step 7, and logs asks and suggested trades in step 9. It applies only prices, discounts and terms written in `business-context.md` (section 2 and SAL-3). Anything outside them is flagged as needing approval, never presented as offered. Sending is A2 at most (`section 8` / `SAL-A`). Approving an exception, sending a contract for signature and signing are human actions.

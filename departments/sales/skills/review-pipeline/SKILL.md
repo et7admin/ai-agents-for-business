@@ -4,30 +4,34 @@ description: Prepares and supports the weekly sales pipeline review and forecast
 license: MIT
 metadata:
   sop: SAL-SOP-005
+  sop_steps: "SAL-SOP-005: 2-4, 7, 9-10"
   department: sales
   autonomy: A3
-  version: 0.1.0
+  version: 0.2.0
   capabilities: crm, chat
 ---
 
 # Review the pipeline
 
-Carries out **SAL-SOP-005 Weekly pipeline review and forecast**: [references/SAL-SOP-005-pipeline-review-and-forecast.md](references/SAL-SOP-005-pipeline-review-and-forecast.md). Forecast categories and risk rules are defined there.
+Carries out steps 2–4, 7 and 9–10 of **SAL-SOP-005 Weekly pipeline review and forecast**: [references/SAL-SOP-005-pipeline-review-and-forecast.md](references/SAL-SOP-005-pipeline-review-and-forecast.md). Forecast categories and risk rules are defined there.
 
 ## Before you start
-1. Read `business-context.md`: the stage mapping (section 7), targets, and the starter probabilities or your own historical ones.
-2. Get the open opportunities: from the CRM connector, or a CSV export with owner, stage, amount, close date, next step, next step date, created date, last activity date and stage history if available.
-3. Get last week's snapshot if there is one (to show changes).
-4. Recommend running `audit-crm-hygiene` first if it hasn't run this week.
+1. Read `business-context.md`: the stage mapping (section 7), period targets (SAL-1), stage probabilities (SAL-3), and autonomy settings (section 8 and SAL-A).
+2. If it's missing, ask for: *your revenue target for the period, closed-won total so far, and your CRM stage names (or use the standard Stages 1–5 and starter probabilities)*.
+3. Recommend running `audit-crm-hygiene` first if it hasn't run this week.
+
+## Inputs
+- Open opportunities (from the CRM connector or a CSV export with owner, stage, amount, close date, next step, next step date, created date, last activity date, engaged contact count / sole-buyer flag, and stage history if available).
+- Closed-won total for the period and last week's forecast snapshot, if available.
 
 ## Steps
-1. **Snapshot:** totals by stage and by close period (this period, next, later); weighted pipeline; coverage = open Stage 2+ value closing this period ÷ remaining target.
+1. **Snapshot:** totals by stage and by close period (this period, next, later); weighted pipeline (amount × stage probability for non-`Omitted` deals closing this period); coverage = open Stage 2+ value closing this period ÷ remaining target.
 2. **Changes since last week:** new deals, advanced, slipped (close date moved out), lost, won, amount changes over 25%.
 3. **Risk flags:** apply every risk rule from the SOP to every deal closing this period or next. List each deal with the rules it breaks and the evidence.
 4. **Forecast categories:** suggest Commit / Best case / Pipeline / Omitted for each deal closing this period, with one line of evidence. The seller sets the category and the manager calls the forecast. You only suggest.
-5. **Numbers:** commit (sum of suggested commits), best case, weighted pipeline, gap to target. Point out any large gap between commit and weighted.
+5. **Numbers:** commit (sum of suggested commits), best case, weighted pipeline (non-`Omitted` deals closing this period), gap to target. Point out any large gap between commit and weighted.
 6. **Discussion list for the meeting:** at-risk deals and the largest commits, in priority order, with the question to ask about each.
-7. **After the meeting** (when the user gives you the decisions): record the actions with owner and date, and draft the leadership summary. Saving the date-stamped snapshot is **A3** if allowed; otherwise return it for the user to save.
+7. **After the meeting** (when the user gives you the decisions): draft the action list with owner and date and the leadership summary at **A1** for a human to send. Saving the date-stamped snapshot is **A3** if `business-context.md` (section 8 / SAL-A) allows; otherwise return it for the user to save.
 
 **Long-running connector work.** Exporting every open opportunity with its stage history may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: work with what you already have and finish when the result is ready. Say clearly when a result rests on partial data.
 
@@ -36,7 +40,11 @@ Carries out **SAL-SOP-005 Weekly pipeline review and forecast**: [references/SAL
 ```
 # Pipeline review: week of <date>
 **Target (period):** … · **Closed so far:** … · **Remaining:** …
-**Coverage:** 2.4× (Stage 2+) · **Commit (suggested):** … · **Best case:** … · **Weighted:** …
+**Coverage:** 2.4× (Stage 2+) · **Commit (suggested):** … · **Best case:** … · **Weighted (this period, excl. Omitted):** …
+
+## By stage and period
+| Stage | This period | Next period | Later |
+|---|---|---|---|
 
 ## What changed
 - New: … · Advanced: … · Slipped: … · Lost: … · Won: …
@@ -55,7 +63,7 @@ Carries out **SAL-SOP-005 Weekly pipeline review and forecast**: [references/SAL
 …
 ```
 
-Leadership summary (after the meeting): 4–6 lines covering forecast versus target, the change since last week and why, the top 3 risks, and asks.
+After the meeting, return: (1) **Deal actions** (`| Deal | Action | Owner | Due date |`), (2) **Date-stamped forecast snapshot** (`date, period, target, closed won, commit, best case, weighted`), and (3) **Leadership summary (draft, A1)**: 4–6 lines covering forecast versus target, change since last week and why, top 3 risks, and asks.
 
 ## Guardrails
 - **Approvals:** if a connector shows its own confirmation before an action (a form or a link asking to approve it), a person answers it, never you. Their confirmation counts as the approval for that one action only. Never set up anything that answers confirmations automatically, and never for a hard stop.

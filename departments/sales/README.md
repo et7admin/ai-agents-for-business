@@ -26,7 +26,7 @@ The agent side of the [Sales manual](../../manual/sales/). Every skill carries o
 | [`audit-crm-hygiene`](skills/audit-crm-hygiene/SKILL.md) | SAL-SOP-007 | A1 | Data-quality checks, per-owner fix lists, duplicates, stale deals, completeness score |
 | [`analyze-win-loss`](skills/analyze-win-loss/SKILL.md) | SAL-SOP-008 | A1 | Evidence packs, reason classification, themes, recommendations |
 
-"Max autonomy" is the most the skill may ever do. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` raises it. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
+"Max autonomy" is the most the skill may ever do. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` (section 8 / SAL-A) raises it. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
 
 ## Install
 

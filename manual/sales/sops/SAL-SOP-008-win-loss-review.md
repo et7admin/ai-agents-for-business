@@ -2,7 +2,7 @@
 id: SAL-SOP-008
 title: Win/loss review
 department: sales
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-sales
 raci:
@@ -16,6 +16,7 @@ inputs:
   - Closed opportunities from the period with stage history and loss reasons
   - Call summaries, proposals, emails and negotiation logs
   - Seller self-reviews and any buyer interviews
+  - Review threshold and stated win/loss beliefs (business-context.md, section 4 and SAL-3)
 outputs:
   - A short review for each selected deal
   - A monthly themes report with recommended changes
@@ -25,7 +26,7 @@ skills: [analyze-win-loss]
 related_sops: [SAL-SOP-005, SAL-SOP-007, SAL-SOP-003, MKT-SOP-003, OPS-SOP-009]
 max_autonomy: A1
 review_cycle: semiannual
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-01
 ---
 
 # SAL-SOP-008 Win/loss review
@@ -41,7 +42,7 @@ Learn systematically why the business wins and loses, and turn the patterns into
 The first week of each month, for deals closed in the previous month.
 
 ## Selection threshold
-Set this in `business-context.md`. A sensible start:
+Set this in `business-context.md` (`SAL-3`). A sensible start:
 - **All losses** that reached Stage 3 or later.
 - **All wins and losses** above a deal-size threshold the business sets.
 - **A sample of other wins** (for example one in three), so you learn why you win, not only why you lose.

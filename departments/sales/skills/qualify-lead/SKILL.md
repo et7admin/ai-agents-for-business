@@ -4,9 +4,10 @@ description: Qualifies an inbound sales lead against the business's ideal custom
 license: MIT
 metadata:
   sop: SAL-SOP-001
+  sop_steps: "SAL-SOP-001: 2-9"
   department: sales
   autonomy: A3
-  version: 0.1.0
+  version: 0.2.0
   capabilities: crm, email, calendar, enrichment
 ---
 
@@ -15,7 +16,7 @@ metadata:
 Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, grading matrix and decision rules are in [references/SAL-SOP-001-lead-qualification.md](references/SAL-SOP-001-lead-qualification.md). Follow them.
 
 ## Before you start
-1. Read `business-context.md` if it's available. You need: the ICP and disqualifiers (section 3), offers (section 2), tone (section 5), who holds the account-executive role (section 6), and the autonomy settings (section 8).
+1. Read `business-context.md` if it's available. You need: the ICP and disqualifiers (section 3), offers (section 2), tone (section 5), who holds the account-executive role (section 6), routing rules and strategic accounts (SAL-2), and the autonomy settings (section 8 and SAL-A).
 2. If it's missing, ask for only these, in one message: *who you sell to, what disqualifies a lead, and what you sell*. Proceed with what you get, and say which parts of the grade are uncertain as a result.
 
 ## Inputs
@@ -32,12 +33,12 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 5. **Draft the first response.** Answer what they actually asked, in the business's tone, under about 120 words:
    - A: offer two or three specific meeting times (from the calendar connector if available) or a booking link.
    - B: one or two qualifying questions plus a meeting offer.
-   - C: a genuinely useful reply or resource, no meeting push.
-   - D: a short, courteous close, only if they wrote to us personally.
-6. **Draft the CRM update:** grade, reasons, route, next step and next step date.
+   - C: a genuinely useful reply or resource, no meeting push; return to marketing nurture only where valid marketing consent or lawful basis exists.
+   - D: a short, courteous close, only if they wrote to us personally; mark disqualified and suppress from routing and nurture.
+6. **Draft the CRM update:** grade, reasons, route, next step and next step date (plus Stage 1 opportunity fields for A/B leads, or nurture/disqualified disposition for C/D leads).
 7. **Act only at the allowed level.**
-   - Sending the response, booking a meeting or creating an opportunity is **A2**: show the exact draft and ask "Send this?" / "Book this?". Act only on a clear yes, for that item only.
-   - Logging the activity is **A3** only if `business-context.md` allows it. Otherwise present it as a draft.
+   - Sending the response, booking a meeting, creating an opportunity or setting C/D status is **A2**: show the exact draft and ask "Send this?" / "Book this?" / "Apply this?". Act only on a clear yes, for that item only.
+   - Logging the activity is **A3** only if `business-context.md` (section 8 / SAL-A) allows it. Otherwise present it as a draft.
 
 ## Output format
 
@@ -46,7 +47,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 **Relationship:** <none | customer | open opp | past lost | duplicate> <detail>
 **Grade:** <A–D>. Fit: <strong/partial/none> because <evidence>. Need: <clear/unclear> because <evidence>.
 **Unverified:** <anything you couldn't confirm>
-**Route:** <book meeting | qualify by reply | nurture | disqualify | send to owner>
+**Route:** <book meeting | qualify by reply | nurture (with consent check) | disqualify & suppress | send to owner>
 
 **Draft response**
 Subject: <subject>
@@ -54,6 +55,7 @@ Subject: <subject>
 
 **CRM update (draft)**
 - Status / grade / reason: …
+- Stage 1 opportunity (if A/B): <deal name, owner, first meeting>
 - Next step: … on <date>
 - Owner: …
 

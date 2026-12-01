@@ -9,11 +9,11 @@ Skills in this department refer to **capabilities** (CRM, email, calendar…), n
 | Capability | Used by | Without a connector |
 |---|---|---|
 | **crm**: read/write leads, contacts, companies, opportunities, activities | All skills | Paste or export records (CSV); the skill returns updates for you to apply |
-| **email**: read threads, draft/send messages | `qualify-lead`, `draft-outreach`, `summarize-sales-call`, `handoff-closed-deal` | Paste the email; copy the draft into your email tool |
+| **email**: read threads, draft/send messages | `qualify-lead`, `draft-outreach`, `prep-discovery-call`, `summarize-sales-call`, `build-proposal`, `handoff-closed-deal` | Paste the email; copy the draft into your email tool |
 | **calendar**: availability, booking | `qualify-lead`, `prep-discovery-call` | Give your free times; book manually |
 | **meeting-notes**: transcripts and recordings | `summarize-sales-call`, `analyze-win-loss` | Paste the transcript or your notes |
-| **enrichment**: company and contact data | `research-prospect`, `qualify-lead` | The skill uses public information you or it can look up, and says what it couldn't verify |
-| **documents**: proposals, contracts, playbooks | `build-proposal`, `handoff-closed-deal` | Upload or paste the document |
+| **enrichment**: company and contact data | `research-prospect`, `qualify-lead`, `prep-discovery-call` | The skill uses public information you or it can look up, and says what it couldn't verify |
+| **documents**: proposals, contracts, playbooks | `build-proposal`, `handoff-closed-deal`, `analyze-win-loss` | Upload or paste the document |
 | **chat**: team notifications | `handoff-closed-deal`, `review-pipeline` | Copy the message into Slack/Teams |
 
 ## Options by company size

@@ -72,7 +72,7 @@ Share of closed opportunities that were won.
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`head-of-sales`](../00-company-foundations/roles-directory.md#head-of-sales)
 - **Data source:** CRM closed opportunities
-- **Pitfalls:** Leaving stale deals open instead of closing them lost inflates win rate. Enforce SAL-SOP-007.
+- **Pitfalls:** Leaving stale deals open instead of closing them lost inflates win rate; enforce SAL-SOP-007. Track value-weighted win rate alongside deal-count win rate so small wins don't hide large losses, and watch Stage 1-to-closed-lost volume so reps don't park doubtful deals in Stage 1.
 - **Used in:** [SAL-SOP-003](sops/SAL-SOP-003-discovery-call.md), [SAL-SOP-004](sops/SAL-SOP-004-proposal-and-quote.md), [SAL-SOP-007](sops/SAL-SOP-007-crm-data-hygiene.md), [SAL-SOP-008](sops/SAL-SOP-008-win-loss-review.md)
 
 <a id="sal-kpi-005"></a>
@@ -110,36 +110,36 @@ How much open, qualified pipeline exists compared with the remaining target for 
 - **Formula:** open pipeline value (Stage 2+) closing in the period ÷ remaining target for the period
 - **Unit:** ratio · **Better when:** target · **Review:** weekly
 - **Owner:** [`sales-manager`](../00-company-foundations/roles-directory.md#sales-manager)
-- **Data source:** CRM open opportunities with close dates in the period; targets in business context
+- **Data source:** CRM open opportunities with close dates in the period; targets in business-context.md (SAL-1)
 - **Starter target:** About 3× when win rate is near 33%. Set it to 1 ÷ your win rate.
-- **Pitfalls:** Stale or unqualified deals make coverage look healthy. Count Stage 2+ only.
+- **Pitfalls:** Stale or unqualified deals make coverage look healthy; count Stage 2+ only. Late in the period, check stage-weighted coverage and flag deals whose remaining days to close are shorter than the normal cycle time from their current stage (SAL-KPI-006).
 - **Used in:** [SAL-SOP-005](sops/SAL-SOP-005-pipeline-review-and-forecast.md)
 
 <a id="sal-kpi-008"></a>
 
 ### SAL-KPI-008 Forecast accuracy
 
-How close the committed forecast at the start of the period was to the actual result.
+How close the period-start forecast call (commit, or total period call in short-cycle businesses) was to the actual closed-won result.
 
-- **Formula:** (1 − |actual closed won − forecast committed at period start| ÷ forecast committed) × 100
+- **Formula:** max(0, (1 − |actual closed won − forecast committed at period start| ÷ forecast committed) × 100); if forecast committed is 0, score 100% when actual is 0 and N/A otherwise. Also report signed error = (actual − forecast) ÷ forecast × 100.
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`sales-manager`](../00-company-foundations/roles-directory.md#sales-manager)
 - **Data source:** Forecast snapshots from SAL-SOP-005 and CRM closed won totals
-- **Starter target:** Within ±10% of the commit
-- **Pitfalls:** Take the snapshot at the same point each period, or the measure means nothing.
+- **Starter target:** 90%+ accuracy (within ±10% of the period-start call)
+- **Pitfalls:** Take the snapshot at the same point each period, or the measure means nothing. Read signed error alongside accuracy: negative means over-forecast (missed the call); positive means under-forecast (beat the call). Symmetric accuracy can reward sandbagging—under-calling commit or delaying late-period signatures once commit is hit—so never penalize upside wins, and in short-cycle teams compare against the total period forecast call rather than Day-1 Stage 5 deals alone.
 - **Used in:** [SAL-SOP-005](sops/SAL-SOP-005-pipeline-review-and-forecast.md), [SAL-SOP-007](sops/SAL-SOP-007-crm-data-hygiene.md)
 
 <a id="sal-kpi-009"></a>
 
 ### SAL-KPI-009 Pipeline velocity
 
-Expected revenue the pipeline produces per day.
+Expected revenue the Stage 2+ pipeline produces per day.
 
-- **Formula:** (qualified opportunities × win rate × average deal size) ÷ sales cycle length in days
+- **Formula:** (open Stage 2+ opportunities × (win rate ÷ 100) × average deal size) ÷ median days from Stage 2 entry to closed won
 - **Unit:** currency · **Better when:** higher · **Review:** monthly
 - **Owner:** [`head-of-sales`](../00-company-foundations/roles-directory.md#head-of-sales)
-- **Data source:** SAL-KPI-002, SAL-KPI-004, SAL-KPI-005, SAL-KPI-006
-- **Pitfalls:** A diagnostic, not a target. Use it to see which of the four levers to pull.
+- **Data source:** CRM open Stage 2+ opportunity count and Stage 2-to-won cycle days, SAL-KPI-004, SAL-KPI-005
+- **Pitfalls:** A diagnostic, not a target: use it to see which of the four levers to pull. Keep all four inputs on the Stage 2+ cohort and express win rate as a decimal fraction (SAL-KPI-004 ÷ 100), not a whole-number percentage (if Stage 2 entry timestamps aren't tracked yet, use SAL-KPI-006 until stage history is available).
 - **Used in:** [SAL-SOP-005](sops/SAL-SOP-005-pipeline-review-and-forecast.md)
 
 <a id="sal-kpi-010"></a>
@@ -151,7 +151,7 @@ Closed won value as a share of each seller's target.
 - **Formula:** closed won value ÷ quota × 100, per seller and for the team
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`head-of-sales`](../00-company-foundations/roles-directory.md#head-of-sales)
-- **Data source:** CRM closed won; quotas in business context or the compensation plan
+- **Data source:** CRM closed won; quotas in business-context.md (SAL-1) or the compensation plan
 - **Pitfalls:** Look at the spread across sellers, not just the team total.
 - **Used in:** [SAL-SOP-005](sops/SAL-SOP-005-pipeline-review-and-forecast.md)
 
@@ -219,6 +219,6 @@ Share of significant closed deals that got a documented win/loss review.
 - **Unit:** percent · **Better when:** higher · **Review:** quarterly
 - **Owner:** [`head-of-sales`](../00-company-foundations/roles-directory.md#head-of-sales)
 - **Data source:** Win/loss review records
-- **Starter target:** 100% of losses above the review threshold, and a sample of wins
+- **Starter target:** 90%+ of deals meeting the SAL-SOP-008 threshold (all Stage 3+ losses, all wins and losses above the deal-size threshold, and a sample of other wins)
 - **Used in:** [SAL-SOP-008](sops/SAL-SOP-008-win-loss-review.md)
 

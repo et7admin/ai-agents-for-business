@@ -4,48 +4,51 @@ description: Drafts personalized, compliant sales outreach (first-touch emails, 
 license: MIT
 metadata:
   sop: SAL-SOP-002
+  sop_steps: "SAL-SOP-002: 5-9"
   department: sales
   autonomy: A3
-  version: 0.1.0
+  version: 0.2.0
   capabilities: crm, email
 ---
 
 # Draft outreach
 
-Carries out steps 5–9 of **SAL-SOP-002 Prospect research and outbound outreach**: [references/SAL-SOP-002-prospecting-and-outreach.md](references/SAL-SOP-002-prospecting-and-outreach.md). Its **message rules** and **compliance basics** are mandatory.
+Carries out steps 5–9 of **SAL-SOP-002 Prospect research and outbound outreach**: [references/SAL-SOP-002-prospecting-and-outreach.md](references/SAL-SOP-002-prospecting-and-outreach.md). Its **message rules** and **compliance basics** are mandatory. Also supports open-deal follow-up and re-engagement emails for an active opportunity's owner.
 
 ## Before you start
-1. Read `business-context.md`: offers and proof points (sections 2 and 4), voice and tone, and the signature (section 5), and outreach compliance rules (section 9).
-2. You need research on the prospect. If there isn't any, run `research-prospect` first, or ask the user for one true, specific reason this prospect should hear from us now.
+1. Read `business-context.md`: postal address (section 1), offers and positioning (sections 2 and 4), approved proof points (SAL-2), voice, tone and signature (section 5), autonomy settings (section 8 and SAL-A), and outreach compliance rules (section 9).
+2. For cold outbound, you need research on the prospect: if there isn't any, run `research-prospect` first, or ask the user for one true, specific reason this prospect should hear from us now. For an open-deal follow-up, pull the opportunity's call notes and next step.
 
 ## Inputs
-- Prospect research (company, person, trigger, angle).
-- What to write: a single message, a full sequence, or a reply to a message the user pastes.
+- Mode and context: cold prospect research (company, person, location, trigger, angle) **or** an open opportunity's notes and next step.
+- What to write: a single email, manual call opener or social note, a multi-touch sequence, or a reply to a message the user pastes.
 
 ## Steps
-1. **Check you may contact them:** not excluded, not opted out, not a C-level contact without approval. If any check fails, stop and say why.
+1. **Check you may contact them:**
+   - **Cold outbound (`SAL-SOP-002`):** confirm they are not a customer, have no open opportunity, are not opted out or on a do-not-contact list, and are not a C-level contact without `sales-manager` approval. Check the recipient's country: if unknown, apply the strictest consent rule in section 9; in the UK, treat sole traders, some partnerships and personal email addresses as individuals needing consent (if unsure, treat as an individual). Before any phone call, remind the seller to scrub the number against applicable do-not-call registries (such as the US National Do Not Call Registry or UK TPS/CTPS) and internal suppression, and call manually within permitted local hours (between 8 a.m. and 9 p.m. recipient local time, or stricter local rules). SMS/texts and autodialed, prerecorded or AI-voice calls are out of scope unless section 9 records the required prior express written or specific consent confirmed with `legal-counsel`. If any check fails, stop and say why.
+   - **Open-deal follow-up:** when the opportunity's `account-executive` asks to follow up or re-engage an active deal, skip the open-opportunity and cold C-level blocks, verify the contact has not opted out, ground the message in the deal's call notes and agreed next step, and omit cold-sequence framing.
 2. **Write to the message rules:** relevance in the first line, one problem, one proof point, one small ask, usually under 120 words, honest subject line, the business's tone.
 3. **For a sequence,** each touch adds something new: an insight, a case study, a different angle, a direct question. End with a polite close-the-loop message. Give the day number and channel for each.
 4. **For replies,** classify the response first:
    - *Interested* → propose times and hand off to `qualify-lead` (SAL-SOP-001).
    - *Objection* (timing, budget, "we already have someone") → acknowledge, give one relevant point, and offer a low-pressure next step or a date to check back.
-   - *Referral* → thank them, then draft a message to the referred person that mentions the referral honestly.
+   - *Referral* → thank them, then draft a message to the referred person that mentions the referral honestly (applying step 1 checks).
    - *Not interested* → thank them and close. Don't argue.
-   - *Opt-out or complaint* → confirm removal in one line, and mark the contact for suppression in every tool.
+   - *Opt-out or complaint* → confirm removal in one line, and mark the contact for suppression in every tool (never delete the suppression record).
 5. **Self-check each draft** against the quality checks below before showing it.
-6. **Act only at the allowed level.** Sending is **A2**: show the final draft(s) and ask for approval of exactly what will be sent (one message, or a batch the user has read). Logging touches and suppressing opt-outs are **A3** if `business-context.md` allows; otherwise present them as drafts.
+6. **Act only at the allowed level.** Sending is **A2**: show each final draft with its recipient, subject and body, and get explicit approval naming each message and recipient. A batch approval must list every message and recipient in full; "approve all" without seeing them approves nothing, and never enroll contacts into automated multi-step sends without approval for each message. Logging touches and suppressing opt-outs are **A3** if `business-context.md` (section 8 / SAL-A) allows; otherwise present them as drafts.
 
 ## Output format
 
 ```
-**To:** <name>, <title> at <company>  ·  **Channel:** email  ·  **Touch:** 1 of 5 (day 1)
-**Subject:** <subject>
+**To:** <name>, <title> at <company> (<country / unknown>)  ·  **Channel:** <email | call | social>  ·  **Context:** <Touch n of m (day d) | Open-deal follow-up | Reply: <type>>
+**Subject:** <subject (email only)>
 <body>
 <signature>
 
-✔ Relevance: <the specific fact used> (source: <source>)
+✔ Relevance / context: <the specific fact or deal note used> (source: <source>)
 ✔ Word count: <n>
-✔ Opt-out line: <present / not required for this channel>
+✔ Compliance: <opt-out + postal address present | DNC scrub + local hours noted | open-deal follow-up>
 ```
 
 ## Quality checks
