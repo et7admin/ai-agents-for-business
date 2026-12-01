@@ -4,9 +4,10 @@ description: For businesses that hold stock, checks inventory against reorder po
 license: MIT
 metadata:
   sop: OPS-SOP-006
+  sop_steps: "OPS-SOP-006: 1-4, 6-7"
   department: operations
   autonomy: A2
-  version: 0.1.0
+  version: 0.2.0
   capabilities: inventory, procurement, chat
 ---
 
@@ -15,7 +16,7 @@ metadata:
 Carries out **OPS-SOP-006 Inventory and reordering** *(for businesses that hold stock)*: [references/OPS-SOP-006-inventory-and-reordering.md](references/OPS-SOP-006-inventory-and-reordering.md). Uses its ABC classes, reorder point formula and blind-count rules.
 
 ## Before you start
-1. Read `business-context.md` if available to confirm the business holds physical stock, write-off approval thresholds and role holders (`operations-coordinator`, `procurement-specialist`, `head-of-operations`, `finance-manager`). If the business is pure services with no physical stock, tell the user this skill is for businesses that hold stock and ask if they meant a one-off purchase (`prepare-purchase-request`).
+1. Read `business-context.md` if available to confirm the business holds physical stock, ABC count tolerances and write-off approval thresholds (`OPS-4`), role holders (`operations-coordinator`, `procurement-specialist`, `head-of-operations`, `finance-manager` in section 6), and autonomy settings (`OPS-A`). If the business is pure services with no physical stock, tell the user this skill is for businesses that hold stock and ask if they meant a one-off purchase (`prepare-purchase-request`).
 2. Confirm whether the user wants a **reorder & stock-out check**, a **blind cycle-count sheet**, or **count variance reconciliation**.
 
 ## Inputs
@@ -23,18 +24,19 @@ Carries out **OPS-SOP-006 Inventory and reordering** *(for businesses that hold 
 - **Count reconciliation:** completed physical count rows paired with the system stock export and unit cost.
 
 ## Steps
-1. **Compute available stock and reorder points** (showing formulas):
-   - `Available = On hand − Reserved + On open approved PO`
+1. **Compute available stock, inventory position and reorder points** (showing formulas):
+   - `Available stock = On hand − Reserved` (excludes unreceived open POs; used for job readiness and `OPS-KPI-010` stock-outs)
+   - `Inventory position = Available stock + On open approved PO` (used to decide when to reorder)
    - `Reorder point = (Average daily usage × Supplier lead time in days) + Safety stock` (if safety stock is missing, flag it and suggest a starter buffer based on lead-time variability for the user to confirm).
 2. **Classify urgency & draft replenishment:**
-   - **Stock-out (`On hand − Reserved ≤ 0`):** list affected open jobs/orders, check substitutes in the list, and draft a same-day internal alert to affected `project-manager` / `customer-success-manager` plus an expedite check for `procurement-specialist`.
-   - **At or below reorder point:** calculate suggested order quantity respecting MOQ and pack size, and prepare a draft purchase request ready for `prepare-purchase-request` (`OPS-SOP-001`).
+   - **Stock-out (`Available stock ≤ 0`):** list affected open jobs/orders, check substitutes in the list, and draft a same-day internal alert to affected `project-manager` / `customer-success-manager` plus an expedite check for `procurement-specialist`.
+   - **At or below reorder point (`Inventory position ≤ Reorder point`):** calculate suggested order quantity respecting MOQ and pack size, and prepare a draft purchase request ready for `prepare-purchase-request` (`OPS-SOP-001`).
    - **Dead / slow stock:** flag items with 0 usage in 180+ days (or near expiry) so cash isn't locked into reorders.
 3. **Generate blind cycle-count sheets** (when scheduled or requested): select Class A (monthly), B (quarterly) or C (semiannual) items due, listing **SKU, description, bin/location and unit of measure ONLY—never include system quantity** so the count stays blind.
 4. **Reconcile completed counts:**
-   - Compare counted qty vs system qty. Any variance outside class tolerance (e.g. ±1% Class A, ±3% Class B) is marked **Recount required by second counter** before adjustment.
-   - For confirmed variances, list likely operational causes to check (unlogged job pick, receiving mismatch, damage—log damaged goods via `log-quality-issue`), calculate write-off/adjustment value, and draft an approval request for `head-of-operations` (and `finance-manager` above threshold), reminding them the counter cannot self-approve.
-5. **Act only at the allowed level.** Sending an internal stock-out alert is **A2** (ask first). **Placing supplier orders, approving stock write-offs, posting accounting adjustments and deleting stock records are human-only actions (`A0`).**
+   - Compare counted qty vs system qty. Any variance outside class tolerance (`OPS-4`, e.g. ±1% Class A, ±3% Class B) is marked **Recount required by second counter** before adjustment.
+   - For confirmed variances, list likely operational causes to check (unlogged job pick, receiving mismatch, damage—log damaged goods via `log-quality-issue`), calculate write-off/adjustment value, and draft an approval request for `head-of-operations` (and `finance-manager` above the `OPS-4` threshold), reminding them the counter cannot self-approve.
+5. **Act only at the allowed level.** Sending an internal stock-out alert (step 3) is **A2** (`OPS-A` or ask first). **Placing supplier orders, approving stock write-offs, posting ledger adjustments and deleting stock records are human-only actions (`A0`).**
 
 **Long-running connector work.** Large SKU ledger exports may run in the background; do not repeat an active export request, and state clearly if an analysis covers a partial SKU set.
 
@@ -45,8 +47,8 @@ Carries out **OPS-SOP-006 Inventory and reordering** *(for businesses that hold 
 **Summary:** <n> SKUs checked · <x> stock-outs · <y> at/below reorder point · <z> slow/dead items
 
 ## Action list (stock-outs & reorders)
-| SKU & Item | Class | On hand | Reserved | Open PO | Avail | Reorder pt | Suggested order qty | Approved supplier |
-|---|---|---|---|---|---|---|---|---|
+| SKU & Item | Class | On hand | Reserved | Avail | Open PO | Inv pos | Reorder pt | Suggested order qty | Approved supplier |
+|---|---|---|---|---|---|---|---|---|---|
 
 ## Draft purchase request summary (for OPS-SOP-001 — human approval & ordering required)
 …

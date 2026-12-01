@@ -22,13 +22,13 @@ All KPIs: [kpis.md](kpis.md).
 
 ## Standard project stages and health
 
-Use these stages across delivery so everyone means the same thing. Map your project tool's status names to them in `business-context.md` (section 7). A project moves forward only when its **exit criteria** are met.
+Use these stages across delivery so everyone means the same thing. Map your project tool's status names to them in `business-context.md` (section 10, `OPS-3`). A project moves forward only when its **exit criteria** are met.
 
 | Stage | Meaning | Exit criteria (all required) |
 |---|---|---|
 | **1 Intake** | Handed off from sales or approved internally | Handoff package ([SAL-SOP-006](../sales/sops/SAL-SOP-006-closed-deal-handoff.md)) or internal brief checked; scope, exclusions and acceptance criteria clear; project manager assigned ([OPS-SOP-003](sops/OPS-SOP-003-project-intake-and-kickoff.md)) |
-| **2 Planned** | Ready to start | Milestones, baseline hours/budget, quality checkpoints and RAID log created; capacity confirmed ([OPS-SOP-005](sops/OPS-SOP-005-capacity-and-scheduling.md)); kickoff booked |
-| **3 Active** | Work in progress | Kickoff held; weekly RAG status and RAID log current; any scope, date or price change under formal change control ([OPS-SOP-004](sops/OPS-SOP-004-project-status-change-and-closure.md)) |
+| **2 Planned** | Ready to start | Milestones, baseline hours/budget, quality checkpoints and RAID log created; capacity confirmed ([OPS-SOP-005](sops/OPS-SOP-005-capacity-and-scheduling.md)); delivery inputs sent to Customer Success for the customer kickoff ([CS-SOP-005](../customer-success/sops/CS-SOP-005-new-customer-onboarding.md)) or internal kickoff booked |
+| **3 Active** | Work in progress | Customer kickoff held ([CS-SOP-005](../customer-success/sops/CS-SOP-005-new-customer-onboarding.md), or internal sponsor kickoff for internal projects); weekly RAG status and RAID log current; any scope, date or price change under formal change control ([OPS-SOP-004](sops/OPS-SOP-004-project-status-change-and-closure.md)) |
 | **4 Acceptance** | Ready for sign-off | Deliverables complete and passed internal quality check ([OPS-SOP-007](sops/OPS-SOP-007-quality-and-corrective-action.md)); submitted to customer or sponsor against acceptance criteria |
 | **Closed complete** | Accepted and wrapped up | Written acceptance sign-off received; final billing handoff sent to Finance; closure review and lessons learned recorded ([OPS-SOP-004](sops/OPS-SOP-004-project-status-change-and-closure.md)) |
 | **On hold / Cancelled** | Paused or stopped | Written confirmation from customer or sponsor; reason recorded; scheduled capacity released; Finance notified |

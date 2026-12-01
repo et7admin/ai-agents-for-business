@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "business-operations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Operations department agents built on a written operations manual: purchase requests and ordering, supplier due diligence and scorecards, project intake and kickoff, weekly RAG status and change control, capacity scheduling, inventory reordering, quality checks and CAPA, facilities and safety triage, and SOP change requests. Every skill follows a numbered SOP with human approval steps.",
   "author": {
     "name": "AI Agents for Business contributors",
