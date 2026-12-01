@@ -14,7 +14,7 @@ import {
 
 // While department jobs run in parallel, checks that depend on their edits emit warnings.
 // Flip to false after merging all department branches so these checks become errors.
-const PENDING_DEPARTMENT_FIXES = true;
+const PENDING_DEPARTMENT_FIXES = false;
 
 const errors = [];
 const warnings = [];
