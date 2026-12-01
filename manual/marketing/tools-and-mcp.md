@@ -69,6 +69,7 @@ Skills in this department refer to **capabilities** (CRM, email marketing, CMS, 
 A ready-to-copy configuration is in [`departments/marketing/mcp.example.json`](../../departments/marketing/mcp.example.json). Copy only the servers your business uses.
 
 ## Connector safety
+- **Clear new tools and connectors before connecting:** run any new SaaS, AI or enrichment tool (including free trials) through [OPS-SOP-001](../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) (when paid) and [IT-SOP-008](../it/sops/IT-SOP-008-new-software-and-vendor-review.md) before granting workspace OAuth access or uploading contact data.
 - **Least privilege and read-only on ad spend:** connect ad and analytics accounts with read/reporting permissions. Agents never create paid campaigns with live budgets or raise spend limits (moving money is a hard stop).
 - **Publishing stays gated:** even when a CMS, email or social connector supports publishing, every publish or schedule action is **A2 at most** (explicit human approval of that exact item) and starts at **A1** (draft only).
 - **Protect suppression lists:** grant connectors permission to *add* opt-outs and bounces to suppression lists, never to delete suppression history.

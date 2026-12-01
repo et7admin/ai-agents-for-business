@@ -2,7 +2,7 @@
 id: MKT-SOP-001
 title: Quarterly marketing plan and budget
 department: marketing
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-marketing
 raci:
@@ -14,7 +14,7 @@ trigger: Three weeks before the start of each fiscal quarter, or when leadership
 frequency: quarterly
 inputs:
   - Next quarter's revenue and new-pipeline target from leadership and sales (SAL-SOP-005)
-  - Ideal customer profile, offers and positioning (business-context.md, sections 2–4)
+  - Ideal customer profile, offers, positioning and budget/payback settings (business-context.md, sections 2–4 and MKT-1)
   - Trailing two quarters of channel performance and unit costs (MKT-SOP-008)
   - Recent win/loss themes and lead-quality feedback from sales (SAL-SOP-008, MKT-SOP-005)
   - Preliminary budget guidance and payback rules from finance
@@ -26,10 +26,10 @@ outputs:
   - Quarterly measurement plan with KPI targets and stop/scale thresholds
 kpis: [MKT-KPI-001, MKT-KPI-002, MKT-KPI-003, MKT-KPI-005, MKT-KPI-007]
 skills: [plan-marketing-quarter]
-related_sops: [MKT-SOP-002, MKT-SOP-005, MKT-SOP-008, SAL-SOP-005, SAL-SOP-008, FIN-SOP-007]
+related_sops: [MKT-SOP-002, MKT-SOP-005, MKT-SOP-008, SAL-SOP-005, SAL-SOP-008, FIN-SOP-007, OPS-SOP-001, OPS-SOP-002, IT-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # MKT-SOP-001 Quarterly marketing plan and budget
@@ -62,16 +62,16 @@ Start **three weeks before day one of the new quarter**, or within five business
 Work backward from the revenue marketing must help close, accounting for sales cycle lag ([SAL-KPI-006](../../sales/kpis.md#sal-kpi-006)):
 1. **Marketing-sourced closed-won target** = total new-business target × agreed marketing-sourced share.
 2. **Stage 2+ pipeline target** ([MKT-KPI-003](../kpis.md#mkt-kpi-003)) = closed-won target ÷ historical win rate ([SAL-KPI-004](../../sales/kpis.md#sal-kpi-004)).
-3. **Stage 1 Qualified opportunities needed** = Stage 2+ pipeline target ÷ average deal size ([SAL-KPI-005](../../sales/kpis.md#sal-kpi-005)) ÷ Stage-1-to-Stage-2 progression rate.
-4. **MQL target** ([MKT-KPI-001](../kpis.md#mkt-kpi-001)) = Stage 1 opportunities needed ÷ MQL-to-SQL acceptance rate ([MKT-KPI-002](../kpis.md#mkt-kpi-002)).
+3. **Stage 1 Qualified opportunities needed** = Stage 2+ pipeline target ÷ average deal size ([SAL-KPI-005](../../sales/kpis.md#sal-kpi-005)) ÷ Stage-1-to-Stage-2 progression rate (Stage 2+ entries ÷ Stage 1 created).
+4. **MQL target** ([MKT-KPI-001](../kpis.md#mkt-kpi-001)) = Stage 1 opportunities needed ÷ MQL-to-SAL acceptance rate ([MKT-KPI-002](../kpis.md#mkt-kpi-002)).
 
 When sales cycles exceed 45 days, separate **pipeline created this quarter** (closes next quarter) from **air-cover and acceleration for open pipeline** closing this quarter.
 
 ## Decision rules
 - If the business has fewer than 30 closed deals of history, mark conversion rates as **assumptions to calibrate** and review them at week 6 of the quarter—never invent industry benchmarks to justify spend.
-- Keep unproven experiments to a bounded share of program budget (for example 10–20%, set in `business-context.md`) until a channel proves it can produce Stage 1 opportunities.
-- No paid media spend, agency retainer or new paid tool begins until `owner-ceo` approves the budget in writing (step 8) and any contract is signed by an authorized person.
-- Shifting spend *between* approved channels during the quarter is allowed within the delegated limit in `business-context.md`; increasing the total quarterly spend ceiling always goes back to `owner-ceo`.
+- Keep unproven experiments to a bounded share of program budget (for example 10–20%, set in `business-context.md`, MKT-1) until a channel proves it can produce Stage 1 opportunities.
+- No paid media spend begins until `owner-ceo` approves the budget in writing (step 8). Any new agency, subcontractor or paid/free software or AI tool follows the single purchasing path: purchase request and spend approval under [OPS-SOP-001](../../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) → security, privacy and AI review under [IT-SOP-008](../../it/sops/IT-SOP-008-new-software-and-vendor-review.md) whenever software or company/customer data is involved → supplier onboarding and pre-renewal review under [OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md) → bill matching and payment under [FIN-SOP-003](../../finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) (with [IT-SOP-008](../../it/sops/IT-SOP-008-new-software-and-vendor-review.md) data tiers governing security review and [OPS-SOP-001](../../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) spend tiers governing commercial approval).
+- Shifting spend *between* approved channels during the quarter is allowed within the delegated limit in `business-context.md` (MKT-1); increasing the total quarterly spend ceiling always goes back to `owner-ceo`.
 
 ## Quality checks
 - [ ] Funnel math uses actual historical conversion rates (or clearly labeled starter assumptions where history is missing), and the arithmetic checks out.

@@ -21,7 +21,7 @@ flowchart TD
   SCORE -- "opt-out / bounce" --> SUP["Suppress across all tools<br/>MKT-SOP-004"]
   SCORE -- "MEL: below MQL" --> NUR["Marketing nurture<br/>MKT-SOP-004"]
   SCORE -- "MQL: fit + intent" --> SAL["Handoff to sales<br/>SAL-SOP-001"]
-  SAL -- "Grade C: not ready" --> NUR
+  SAL -- "Grade C: recycled (nurture if consented)" --> NUR
   SAL -- "Grade A/B: accepted" --> OPP["Stage 1+ Opportunity"]
   OPP --> REP["Performance reporting<br/>MKT-SOP-008"]
   NUR --> REP
@@ -54,9 +54,9 @@ flowchart LR
 
 ## Where humans must act
 
-These decisions and actions stay with a person, whatever autonomy level is set in `business-context.md` (see [hard stops](../00-company-foundations/governance-and-autonomy.md#hard-stops)):
+These decisions and actions stay with a person, whatever autonomy level is set in `business-context.md` (MKT-A; see [hard stops](../00-company-foundations/governance-and-autonomy.md#hard-stops)):
 
-- approving the quarterly marketing budget, signing agency or tool contracts, and setting or changing ad platform budgets or bids (moving or committing money),
+- approving the quarterly marketing budget, signing agency or tool contracts (following [OPS-SOP-001](../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) and [IT-SOP-008](../it/sops/IT-SOP-008-new-software-and-vendor-review.md)), and setting or changing ad platform budgets or bids (moving or committing money),
 - approving every live publication—email blast, web page update, campaign launch or social post—before it goes out (publishing is A2 at most, never unattended A3),
 - approving comparative claims, regulated-industry statements, contest terms or privacy notices (`legal-counsel`),
 - confirming written customer permission before publishing any testimonial, logo, named case study, or likeness of a real person,
