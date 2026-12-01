@@ -1,0 +1,33 @@
+name: New department or vertical overlay request
+description: Propose a Phase 4 department (Legal, Procurement, Product, Executive) or a Phase 5 industry vertical overlay.
+title: "[Proposal]: "
+labels: ["proposal"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Proposal type
+      options:
+        - Phase 4 department (LEG, PRC, PRD, EXE)
+        - Phase 5 industry vertical overlay (verticals/<industry>/)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Department or industry name
+      placeholder: e.g. Healthcare clinics (HIPAA) or Managed Service Providers
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Core procedures and differences
+      description: List the 5–9 core SOPs this department needs, or which existing SOPs an industry overlay would extend or tighten.
+    validations:
+      required: true
+  - type: textarea
+    id: compliance
+    attributes:
+      label: Key regulations, hard stops and roles
+      description: Which human-only gates, compliance rules or specialized roles apply?

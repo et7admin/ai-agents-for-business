@@ -10,6 +10,19 @@ export const BRANCH = 'main';
 export const AUTONOMY = ['A0', 'A1', 'A2', 'A3'];
 export const PACK_INSTRUCTIONS_LIMIT = 8000; // custom GPT instructions limit (characters)
 
+export const DEPT_BY_CODE = {
+  SAL: 'sales',
+  MKT: 'marketing',
+  CS: 'customer-success',
+  HR: 'hr',
+  IT: 'it',
+  FIN: 'finance',
+  OPS: 'operations',
+};
+
+export const SENSITIVE_DOCS_BULLET =
+  '**Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.';
+
 export const rel = (p) => relative(ROOT, p).split(sep).join('/');
 export const read = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 export const readYaml = (p) => YAML.parse(read(p));
@@ -99,6 +112,17 @@ export const skillSops = (skill) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
+/** Extract the numbered hard stops under "## Hard stops" in governance-and-autonomy.md. */
+export function parseHardStops(governanceMarkdown) {
+  const section = governanceMarkdown.split(/^##\s+Hard stops\s*$/m)[1]?.split(/^##\s+/m)[0] ?? '';
+  const items = [];
+  for (const line of section.split('\n')) {
+    const m = line.match(/^\d+\.\s+(.+?)\s*$/);
+    if (m) items.push(m[1]);
+  }
+  return items;
+}
+
 /** GitHub-style heading slug. */
 export function slugify(heading) {
   return heading
@@ -146,14 +170,31 @@ export function linksOf(markdown) {
 
 export const isExternal = (t) => /^(https?:|mailto:|tel:)/i.test(t);
 
-/** Rewrite relative links in a Markdown file (located at srcFile) to absolute GitHub URLs. */
+/** Rewrite relative links in a Markdown file (located at srcFile) to absolute GitHub URLs, skipping code fences and inline code. */
 export function absolutizeLinks(markdown, srcFile) {
-  return markdown.replace(/\]\(([^)\s]+)\)/g, (whole, target) => {
-    if (isExternal(target) || target.startsWith('#')) return whole;
-    const [path, hash] = target.split('#');
-    const abs = resolve(dirname(srcFile), path);
-    const kind = isDir(abs) ? 'tree' : 'blob';
-    const url = `${REPO_URL}/${kind}/${BRANCH}/${rel(abs)}${hash ? `#${hash}` : ''}`;
-    return `](${url})`;
-  });
+  let inFence = false;
+  return markdown
+    .split('\n')
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) {
+        inFence = !inFence;
+        return line;
+      }
+      if (inFence) return line;
+      return line
+        .split(/(`[^`]*`)/g)
+        .map((part, idx) => {
+          if (idx % 2 === 1) return part;
+          return part.replace(/\]\(([^)\s]+)\)/g, (whole, target) => {
+            if (isExternal(target) || target.startsWith('#')) return whole;
+            const [path, hash] = target.split('#');
+            const abs = resolve(dirname(srcFile), path);
+            const kind = isDir(abs) ? 'tree' : 'blob';
+            const url = `${REPO_URL}/${kind}/${BRANCH}/${rel(abs)}${hash ? `#${hash}` : ''}`;
+            return `](${url})`;
+          });
+        })
+        .join('');
+    })
+    .join('\n');
 }

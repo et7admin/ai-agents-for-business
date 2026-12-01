@@ -1,8 +1,15 @@
 node_modules/
 .DS_Store
-Thumbs.db
-*.log
 .env
 .env.*
-# Local business context: never commit a real one
+Thumbs.db
+*.log
+
+# Local business context: never commit filled-in or restricted copies
+business-context.md
+!templates/business-context.md
 business-context.local.md
+business-context.restricted.md
+*.restricted.md
+!templates/*.restricted.md
+!templates/**/*.restricted.md

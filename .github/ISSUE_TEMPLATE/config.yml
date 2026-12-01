@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security or prompt-injection vulnerability
+    url: https://github.com/et7admin/ai-agents-for-business/security/advisories/new
+    about: Report unsafe agent instructions, prompt-injection bypasses, untrusted MCP endpoints or data leaks privately (see SECURITY.md).

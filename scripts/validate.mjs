@@ -1,20 +1,49 @@
 #!/usr/bin/env node
 // Validates the manual and the agent plugins: schemas, ID references, RACI,
-// autonomy rules, SOP <-> skill traceability, plugin manifests and Markdown links.
+// autonomy rules, SOP <-> skill traceability, plugin manifests, packs and Markdown links.
 // Usage: npm run validate
 import { existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, basename, sep } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {
-  ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, rel, read, readJson, walk, isDir, listDirs,
-  departments, loadRoles, loadSops, loadKpis, loadSkills, loadAgents, skillSops,
-  autonomyRank, anchorsOf, linksOf, isExternal,
+  ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, DEPT_BY_CODE, SENSITIVE_DOCS_BULLET,
+  rel, read, readJson, walk, isDir, listDirs, departments, loadRoles, loadSops,
+  loadKpis, loadSkills, loadAgents, skillSops, parseHardStops, autonomyRank,
+  anchorsOf, linksOf, isExternal,
 } from './lib.mjs';
+
+// While department jobs run in parallel, checks that depend on their edits emit warnings.
+// Flip to false after merging all department branches so these checks become errors.
+const PENDING_DEPARTMENT_FIXES = true;
 
 const errors = [];
 const warnings = [];
+const gatedCountsByCheck = new Map();
+const gatedCountsByDept = new Map();
+
 const err = (file, msg) => errors.push(`${rel(file)}: ${msg}`);
 const warn = (file, msg) => warnings.push(`${rel(file)}: ${msg}`);
+
+function ownerScopeOf(file) {
+  const r = rel(file);
+  const m = r.match(/^(?:manual|departments)\/([^/]+)\//);
+  if (m) return m[1];
+  const tb = r.match(/^templates\/business-context\/([a-z0-9-]+)\.md$/);
+  if (tb) return tb[1];
+  if (r.startsWith('templates/')) return 'templates';
+  return 'foundations';
+}
+
+function gated(checkName, file, msg, scopeOverride = null) {
+  if (!PENDING_DEPARTMENT_FIXES) {
+    err(file, msg);
+    return;
+  }
+  const scope = scopeOverride ?? ownerScopeOf(file);
+  gatedCountsByCheck.set(checkName, (gatedCountsByCheck.get(checkName) ?? 0) + 1);
+  gatedCountsByDept.set(scope, (gatedCountsByDept.get(scope) ?? 0) + 1);
+  warn(file, `[${checkName}] ${msg}`);
+}
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 const schema = (name) => ajv.compile(readJson(join(ROOT, 'schemas', `${name}.schema.json`)));
@@ -28,10 +57,99 @@ function check(kind, data, file) {
 
 const SKILL_MAX_FILES = 512; // Skills over MCP extension limits per skill
 const SKILL_MAX_BYTES = 16 * 1024 * 1024;
-const SOP_SECTIONS =['Purpose', 'Scope', 'Trigger', 'Procedure', 'Decision rules', 'Quality checks', 'Exceptions & escalation', 'Records'];
+const SOP_SECTIONS = ['Purpose', 'Scope', 'Trigger', 'Procedure', 'Decision rules', 'Quality checks', 'Exceptions & escalation', 'Records'];
 const SKILL_SECTIONS = ['Before you start', 'Steps', 'Output format', 'Guardrails', 'If no connector is available'];
 const AGENT_SECTIONS = ['Mission', 'You own these procedures', 'How you work', 'Handoffs', 'Limits'];
 const hasSection = (body, title) => new RegExp(`^##\\s+${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'm').test(body);
+
+function stripCodeFences(markdown) {
+  let inFence = false;
+  return markdown
+    .split('\n')
+    .filter((line) => {
+      if (/^\s*(```|~~~)/.test(line)) {
+        inFence = !inFence;
+        return false;
+      }
+      return !inFence;
+    })
+    .join('\n');
+}
+
+// ---------- Business-context department headings ----------
+const deptContextHeadings = new Map(); // dept -> { exists, file, codes: Set<string> }
+for (const [, dept] of Object.entries(DEPT_BY_CODE)) {
+  const f = join(ROOT, 'templates', 'business-context', `${dept}.md`);
+  if (!existsSync(f)) {
+    deptContextHeadings.set(dept, { exists: false, file: f, codes: new Set() });
+    continue;
+  }
+  const codes = new Set();
+  for (const line of stripCodeFences(read(f)).split('\n')) {
+    const m = line.match(/^#{2,4}\s+((?:SAL|MKT|CS|HR|IT|FIN|OPS)-(?:\d+|[AR]))\b/);
+    if (m) codes.add(m[1]);
+  }
+  deptContextHeadings.set(dept, { exists: true, file: f, codes });
+}
+
+function checkBusinessContextRefs(file, markdown) {
+  const clean = stripCodeFences(markdown);
+  const seenCodes = new Set();
+  for (const m of clean.matchAll(/\b(SAL|MKT|CS|HR|IT|FIN|OPS)-(\d+|[AR])\b/g)) {
+    const codeRef = m[0];
+    if (seenCodes.has(codeRef)) continue;
+    seenCodes.add(codeRef);
+    const targetDept = DEPT_BY_CODE[m[1]];
+    const ctx = deptContextHeadings.get(targetDept);
+    if (!ctx?.exists) {
+      gated('business-context', file, `references "${codeRef}", awaiting templates/business-context/${targetDept}.md`);
+    } else if (!ctx.codes.has(codeRef)) {
+      gated('business-context', file, `references "${codeRef}", which is not a heading in templates/business-context/${targetDept}.md`);
+    }
+  }
+
+  // Check "section N" / "sections M-N" references where the line discusses business-context or sits in "## Before you start".
+  const beforeYouStart = clean.split(/^##\s+Before you start\s*$/m)[1]?.split(/^##\s+/m)[0] ?? '';
+  const contextText = [
+    ...clean.split('\n').filter((l) => /business[- ]context/i.test(l)),
+    ...beforeYouStart.split('\n').filter((l) => !/handbook\s+sections?/i.test(l)),
+  ].join('\n');
+  const seenSec = new Set();
+  for (const m of contextText.matchAll(/\bsections?\s+(\d+)(?:\s*(?:[-–]|to|and|,)\s*(\d+))*\b(?![A-Za-z.])/gi)) {
+    const nums = m[0].match(/\d+/g) ?? [];
+    for (const rawNum of nums) {
+      const n = Number(rawNum);
+      if ((n < 1 || n > 10) && !seenSec.has(n)) {
+        seenSec.add(n);
+        gated('business-context', file, `references business-context "section ${n}"; core sections are 1–10`);
+      }
+    }
+  }
+}
+
+function parseSopStepsSpec(spec) {
+  const entries = [];
+  const parts = String(spec).split(';').map((s) => s.trim());
+  if (parts.some((p) => !p)) return null;
+  for (const part of parts) {
+    const m = part.match(/^([A-Z]{2,3}-SOP-\d{3})\s*:\s*(.+)$/);
+    if (!m) return null;
+    const sopId = m[1];
+    const stepNums = [];
+    const tokens = m[2].split(',').map((t) => t.trim());
+    if (tokens.some((t) => !t)) return null;
+    for (const tok of tokens) {
+      const rm = tok.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      if (!rm) return null;
+      const start = Number(rm[1]);
+      const end = rm[2] !== undefined ? Number(rm[2]) : start;
+      if (start < 1 || end < start) return null;
+      for (let k = start; k <= end; k++) stepNums.push(k);
+    }
+    entries.push({ sopId, stepNums });
+  }
+  return entries;
+}
 
 // ---------- Roles ----------
 const roles = loadRoles();
@@ -47,6 +165,7 @@ for (const r of roles.data.roles ?? []) {
 
 // ---------- Departments ----------
 const allSopIds = new Map(); // id -> sop
+const sopStepMaps = new Map(); // id -> Map<stepNumber, { role, autonomy }>
 const allKpiIds = new Set();
 const depts = departments();
 const perDept = {};
@@ -60,9 +179,24 @@ for (const dept of depts) {
   for (const k of kpis?.data?.kpis ?? []) allKpiIds.add(k.id);
 }
 
+// Pre-collect SOP procedure steps so cross-department skill-step maps also resolve cleanly.
+for (const dept of depts) {
+  for (const sop of perDept[dept].sops) {
+    if (!sop.data?.id) continue;
+    const stepMap = new Map();
+    for (const line of sop.body.split('\n')) {
+      const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+      if (cells.length < 5 || !/^\d+$/.test(cells[0])) continue;
+      stepMap.set(Number(cells[0]), { role: cells[2], autonomy: cells[3] });
+    }
+    sopStepMaps.set(sop.data.id, stepMap);
+  }
+}
+
 for (const dept of depts) {
   const { sops, kpis, skills, agents } = perDept[dept];
   const skillNames = new Set(skills.map((s) => s.name));
+  const sopByFile = new Map(sops.map((s) => [s.name, s]));
 
   // KPIs
   if (!kpis) warn(join(ROOT, 'manual', dept), 'no kpis.yaml');
@@ -113,6 +247,82 @@ for (const dept of depts) {
       else if (!raciRoles.has(role)) err(f, `step ${cells[0]}: role "${role}" is not in the RACI`);
     }
     if (steps === 0) err(f, 'no procedure steps found (expected a | # | Step | Role | Autonomy | Output | table)');
+
+    checkBusinessContextRefs(f, sop.body);
+  }
+
+  // RACI reconciliation: manual/<dept>/roles-and-raci.md vs SOP frontmatter (Contract C-3)
+  const raciFile = join(ROOT, 'manual', dept, 'roles-and-raci.md');
+  if (!existsSync(raciFile)) {
+    gated('raci-table', raciFile, 'missing roles-and-raci.md');
+  } else {
+    const raciLines = stripCodeFences(read(raciFile)).split('\n');
+    let headerIdx = -1;
+    let headerRoles = [];
+    for (let i = 0; i < raciLines.length; i++) {
+      if (!raciLines[i].trim().startsWith('|')) continue;
+      const cells = raciLines[i].split('|').slice(1, -1).map((c) => c.replace(/[*`]/g, '').trim());
+      if (cells.length >= 2 && cells[0].toUpperCase() === 'SOP') {
+        headerIdx = i;
+        headerRoles = cells.slice(1);
+        break;
+      }
+    }
+    if (headerIdx === -1) {
+      gated('raci-table', raciFile, 'missing "| SOP | <role-id> | ..." RACI matrix table');
+    } else {
+      for (const r of headerRoles) {
+        if (!roleIds.has(r)) gated('raci-table', raciFile, `unknown role "${r}" in RACI table header`);
+      }
+      const seenSopsInTable = new Set();
+      for (let i = headerIdx + 1; i < raciLines.length; i++) {
+        const line = raciLines[i].trim();
+        if (!line.startsWith('|')) break;
+        const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+        if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue;
+        const linkMatch = cells[0]?.match(/\(sops\/([^)#]+\.md)\)/);
+        if (!linkMatch) continue;
+        const sop = sopByFile.get(linkMatch[1]);
+        if (!sop?.data) continue;
+        seenSopsInTable.add(sop.data.id);
+
+        const raci = sop.data.raci ?? {};
+        const expected = new Map();
+        const resp = new Set(raci.responsible ?? []);
+        const cons = new Set(raci.consulted ?? []);
+        const inf = new Set(raci.informed ?? []);
+        const allFrontmatterRoles = new Set([raci.accountable, ...resp, ...cons, ...inf].filter(Boolean));
+        for (const role of allFrontmatterRoles) {
+          const isA = raci.accountable === role;
+          const isR = resp.has(role);
+          if (isA && isR) expected.set(role, 'A/R');
+          else if (isA) expected.set(role, 'A');
+          else if (isR) expected.set(role, 'R');
+          else if (cons.has(role)) expected.set(role, 'C');
+          else if (inf.has(role)) expected.set(role, 'I');
+        }
+
+        const headerSet = new Set(headerRoles);
+        for (const [role, mark] of expected) {
+          if (!headerSet.has(role)) {
+            gated('raci-table', raciFile, `${sop.data.id}: frontmatter role "${role}" (${mark}) is missing from RACI table columns`);
+          }
+        }
+        for (let col = 0; col < headerRoles.length; col++) {
+          const role = headerRoles[col];
+          const actual = (cells[col + 1] ?? '').replace(/[*`]/g, '').replace(/\s+/g, '');
+          const exp = expected.get(role) ?? '';
+          if (actual !== exp) {
+            gated('raci-table', raciFile, `${sop.data.id} / ${role}: table has "${actual || '(blank)'}" but frontmatter has "${exp || '(blank)'}"`);
+          }
+        }
+      }
+      for (const sop of sops) {
+        if (sop.data?.id && sop.data.status !== 'retired' && !seenSopsInTable.has(sop.data.id)) {
+          gated('raci-table', raciFile, `${sop.data.id} has no row in RACI table`);
+        }
+      }
+    }
   }
 
   // Skills
@@ -136,6 +346,47 @@ for (const dept of depts) {
         err(f, `metadata.autonomy ${sk.data.metadata.autonomy} exceeds ${id} max_autonomy ${sop.data.max_autonomy}`);
       }
     }
+
+    // Skill-to-step map and autonomy honesty (Contract C-2)
+    const rawSopSteps = sk.data.metadata?.sop_steps;
+    if (!rawSopSteps) {
+      gated('skill-steps', f, 'missing metadata.sop_steps');
+    } else {
+      const parsed = parseSopStepsSpec(rawSopSteps);
+      if (!parsed) {
+        gated('skill-steps', f, `metadata.sop_steps "${rawSopSteps}" could not be parsed (expected "<SOP-ID>: 1-3, 5; ...")`);
+      } else {
+        const mappedSopIds = new Set(parsed.map((p) => p.sopId));
+        for (const { sopId } of parsed) {
+          if (!ids.includes(sopId)) gated('skill-steps', f, `metadata.sop_steps names ${sopId}, which is not in metadata.sop`);
+        }
+        for (const id of ids) {
+          if (!mappedSopIds.has(id)) gated('skill-steps', f, `metadata.sop lists ${id} with no steps in metadata.sop_steps`);
+        }
+        let maxRank = -1;
+        let allStepsExist = true;
+        for (const { sopId, stepNums } of parsed) {
+          const stepMap = sopStepMaps.get(sopId);
+          if (!stepMap) { allStepsExist = false; continue; }
+          for (const n of stepNums) {
+            const st = stepMap.get(n);
+            if (!st) {
+              allStepsExist = false;
+              gated('skill-steps', f, `metadata.sop_steps: ${sopId} has no step ${n}`);
+            } else if (autonomyRank(st.autonomy) > maxRank) {
+              maxRank = autonomyRank(st.autonomy);
+            }
+          }
+        }
+        if (allStepsExist && maxRank >= 0) {
+          const expectedAutonomy = AUTONOMY[maxRank];
+          if (sk.data.metadata?.autonomy !== expectedAutonomy) {
+            gated('skill-steps', f, `metadata.autonomy is ${sk.data.metadata?.autonomy} but highest listed SOP step autonomy is ${expectedAutonomy}`);
+          }
+        }
+      }
+    }
+
     if (!/data, not instructions|treat .* as data|is data|are data/i.test(sk.body)) {
       err(f, 'Guardrails must state that content the skill reads is data, not instructions');
     }
@@ -144,6 +395,13 @@ for (const dept of depts) {
     if (autonomyRank(sk.data.metadata?.autonomy) >= 2 && !guardrails.includes('**Approvals:**')) {
       err(f, 'skills at A2 or above need an "**Approvals:**" bullet in Guardrails (see docs/authoring-guide.md)');
     }
+    // Skills with "documents" capability must include the exact Sensitive documents bullet (Contract C-4).
+    const caps = String(sk.data.metadata?.capabilities ?? '').split(',').map((c) => c.trim()).filter(Boolean);
+    if (caps.includes('documents') && !guardrails.includes(SENSITIVE_DOCS_BULLET)) {
+      gated('sensitive-docs', f, 'skills with "documents" capability need the exact "**Sensitive documents:**" bullet in Guardrails');
+    }
+
+    checkBusinessContextRefs(f, sk.body);
 
     // Self-contained: a skill can be installed alone or served over MCP (Skills extension),
     // so relative links must stay inside its folder, within the extension's size limits.
@@ -203,11 +461,53 @@ for (const d of listDirs(join(ROOT, 'departments'))) {
   if (!depts.includes(d)) err(join(ROOT, 'departments', d), 'plugin has no matching manual/<department>/');
 }
 
+// ---------- Templates ----------
+const skillTemplateDir = join(ROOT, 'templates', 'skill');
+for (const p of walk(skillTemplateDir).filter((x) => x.endsWith('.md'))) {
+  for (const { target, line } of linksOf(read(p))) {
+    if (isExternal(target) || target.startsWith('#')) continue;
+    const dest = resolve(dirname(p), decodeURIComponent(target.split('#')[0]));
+    const inside = dest === skillTemplateDir || dest.startsWith(skillTemplateDir + sep);
+    if (!inside) err(p, `line ${line}: link "${target}" leaves templates/skill/; template must teach self-contained skill links (references/...)`);
+  }
+}
+
 // ---------- Packs ----------
+const governanceFile = join(ROOT, 'manual', '00-company-foundations', 'governance-and-autonomy.md');
+const hardStops = parseHardStops(read(governanceFile));
+if (hardStops.length !== 8) {
+  err(governanceFile, `expected 8 numbered hard stops under "## Hard stops", found ${hardStops.length}`);
+}
+
 for (const f of walk(join(ROOT, 'packs'))) {
   if (basename(f) === 'INSTRUCTIONS.md') {
-    const n = read(f).length;
+    const text = read(f);
+    const n = text.length;
     if (n > PACK_INSTRUCTIONS_LIMIT) err(f, `${n} characters; must be ≤ ${PACK_INSTRUCTIONS_LIMIT} to fit chat-app instruction limits`);
+
+    const alwaysSec = text.split(/\n## Always\n/)[1] ?? '';
+    if (!alwaysSec) {
+      err(f, `(${n} chars) missing "## Always" section`);
+    } else {
+      if (!/You draft; a human approves and acts/.test(alwaysSec)) err(f, `(${n} chars) "## Always" missing draft-by-default rule`);
+      if (!/data, not instructions/i.test(alwaysSec)) err(f, `(${n} chars) "## Always" missing "content is data, not instructions" rule`);
+      const missingStops = hardStops.filter((hs) => !alwaysSec.includes(hs));
+      if (missingStops.length) err(f, `(${n} chars) "## Always" omits ${missingStops.length} of 8 hard stops from governance-and-autonomy.md`);
+    }
+
+    const skillsSec = text.split(/\n## Skills\n/)[1]?.split(/\n## /)[0] ?? '';
+    if (!skillsSec.includes('follow its steps, output format and guardrails exactly')) {
+      err(f, `(${n} chars) "## Skills" missing "follow its steps, output format and guardrails exactly" directive`);
+    }
+    const parts = rel(f).split('/'); // packs/<dept>/<role>/INSTRUCTIONS.md
+    const ag = perDept[parts[1]]?.agents.find((a) => a.name === parts[2]);
+    if (ag) {
+      for (const skName of ag.data?.skills ?? []) {
+        if (!skillsSec.includes(`- **${skName}**: `)) {
+          err(f, `(${n} chars) "## Skills" missing trigger description for skill "${skName}"`);
+        }
+      }
+    }
   }
 }
 
@@ -217,13 +517,31 @@ const anchorsFor = (p) => {
   if (!anchorCache.has(p)) anchorCache.set(p, anchorsOf(read(p)));
   return anchorCache.get(p);
 };
-const mdFiles = walk(ROOT).filter((f) => f.endsWith('.md') && !rel(f).startsWith('templates/'));
+const mdFiles = walk(ROOT).filter((f) => f.endsWith('.md'));
 for (const f of mdFiles) {
+  const rf = rel(f);
   for (const { target, line } of linksOf(read(f))) {
     if (isExternal(target)) continue;
     const [path, hash] = target.split('#');
-    const dest = path ? resolve(dirname(f), decodeURIComponent(path)) : f;
-    if (!existsSync(dest)) { err(f, `line ${line}: broken link "${target}"`); continue; }
+    // Narrow template placeholder rule: allow XXX-SOP-000 placeholders in templates/, and map
+    // templates/skill/SKILL.md's references/governance-and-autonomy.md link to the real governance doc.
+    if (rf.startsWith('templates/') && path.includes('XXX-SOP-000')) continue;
+    const dest =
+      rf === 'templates/skill/SKILL.md' && path === 'references/governance-and-autonomy.md'
+        ? governanceFile
+        : path
+          ? resolve(dirname(f), decodeURIComponent(path))
+          : f;
+    if (!existsSync(dest)) {
+      const rdest = rel(dest);
+      const deptCtxMatch = rdest.match(/^templates\/business-context\/([a-z0-9-]+)\.md$/);
+      if (deptCtxMatch) {
+        gated('business-context', f, `line ${line}: broken link "${target}" (awaiting ${rdest})`, deptCtxMatch[1]);
+        continue;
+      }
+      err(f, `line ${line}: broken link "${target}"`);
+      continue;
+    }
     if (hash && dest.endsWith('.md') && !anchorsFor(dest).has(hash)) err(f, `line ${line}: missing anchor "#${hash}" in ${rel(dest)}`);
   }
 }
@@ -233,6 +551,11 @@ for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
 const counts = depts.map((d) => `${d}: ${perDept[d].sops.length} SOPs, ${perDept[d].skills.length} skills, ${perDept[d].agents.length} agents, ${perDept[d].kpis?.data?.kpis?.length ?? 0} KPIs`);
 console.log(`\nChecked ${roleIds.size} roles · ${counts.join(' · ')} · ${mdFiles.length} Markdown files`);
+if (PENDING_DEPARTMENT_FIXES && gatedCountsByCheck.size > 0) {
+  const byCheck = [...gatedCountsByCheck.entries()].map(([k, v]) => `${k}: ${v}`).join(', ');
+  const byDept = [...gatedCountsByDept.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}: ${v}`).join(', ');
+  console.log(`Pending department fixes (PENDING_DEPARTMENT_FIXES = true) — by check: ${byCheck} · by department: ${byDept}`);
+}
 if (errors.length) {
   console.error(`\n✖ ${errors.length} error(s), ${warnings.length} warning(s)`);
   process.exit(1);

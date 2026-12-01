@@ -85,8 +85,8 @@ roles:
     department: finance
     reports_to: owner-ceo
     summary: Owns billing, collections, credit checks, financial approvals and reporting.
-    also_known_as: [Controller, Bookkeeper, Office Manager, Accounts Manager]
-    small_business_holder: The bookkeeper or outsourced accountant
+    also_known_as: [Controller, Office Manager, Accounts Manager]
+    small_business_holder: The owner (a bookkeeper or outsourced accountant prepares the work; the owner reviews and approves)
 
   # Legal
   - id: legal-counsel
@@ -113,7 +113,7 @@ roles:
     reports_to: owner-ceo
     summary: Owns hiring, onboarding, policies, performance and employee relations.
     also_known_as: [HR Manager, People Operations, HR Director]
-    small_business_holder: The owner with an outsourced HR provider
+    small_business_holder: The owner (an outsourced HR provider or PEO may prepare documents and advise; the owner approves people and pay decisions)
 
   # IT
   - id: head-of-it
@@ -121,8 +121,8 @@ roles:
     department: it
     reports_to: owner-ceo
     summary: Owns systems, security, access, devices and IT vendors.
-    also_known_as: [IT Manager, IT Director, CIO, outsourced MSP]
-    small_business_holder: An outsourced managed service provider (MSP)
+    also_known_as: [IT Manager, IT Director, CIO]
+    small_business_holder: The owner or an office/operations manager (an outsourced IT provider, or MSP, does the work but never approves its own access)
 
   # ---- Department roles (phase 3) ----
   # Marketing
@@ -236,7 +236,7 @@ roles:
     reports_to: head-of-it
     summary: Owns security policy, risk, access reviews, security awareness and incident response.
     also_known_as: [Information Security Officer, CISO, vCISO]
-    small_business_holder: The head of IT or an MSP's virtual CISO service
+    small_business_holder: The internal head of IT or owner (an MSP or virtual CISO may prepare reviews, but never certifies the MSP's own access)
 
   # Finance
   - id: bookkeeper

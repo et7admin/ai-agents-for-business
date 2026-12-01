@@ -1,0 +1,41 @@
+name: SOP, skill or KPI improvement
+description: Suggest a practical improvement to an existing procedure, RACI, KPI formula or agent skill from real-world operating experience.
+title: "[Improve]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: department
+    attributes:
+      label: Department
+      options:
+        - Company foundations (00-company-foundations)
+        - Sales (SAL)
+        - Marketing (MKT)
+        - Customer Support & Success (CS)
+        - HR / People (HR)
+        - IT (IT)
+        - Finance & Accounting (FIN)
+        - Operations (OPS)
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: SOP, skill or KPI ID
+      placeholder: e.g. OPS-SOP-005 / plan-capacity / OPS-KPI-006
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe what should change in the steps, decision rules, RACI, autonomy tags or skill output.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Real-world context
+      description: What company size or business type does this help, and what goes wrong without it? (Use fictional examples only—no real company or personal data.)
+    validations:
+      required: true

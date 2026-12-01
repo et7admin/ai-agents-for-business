@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.2.0] - 2026-12-01
+
+### Added
+- [Agent incidents](manual/00-company-foundations/agent-incidents.md) procedure in company foundations covering immediate agent stop/kill switch, blast-radius containment, system-log impact assessment, specialist SOP routing (`CS-SOP-003`, `IT-SOP-006`, `legal-counsel`), record recovery, autonomy rollback and `OPS-SOP-009` review.
+- Per-department business-context templates (`templates/business-context/<dept>.md`) referenced from section 10 of [`templates/business-context.md`](templates/business-context.md), plus a separate `business-context.restricted.md` convention (`<CODE>-R`) for confidential HR, IT and Finance parameters.
+- Explicit `metadata.sop_steps` skill-to-step mapping across skills and [`templates/skill/SKILL.md`](templates/skill/SKILL.md).
+- Validator checks in `scripts/validate.mjs` for `sop_steps` existence and step-level autonomy parity, `roles-and-raci.md` matrix reconciliation against SOP frontmatter, `**Sensitive documents:**` guardrails on document-handling skills, `business-context` core section (`1`–`10`) and `<CODE>-*` references, closed skill/agent schemas (`additionalProperties: false`), `templates/` link and self-containment checks, and chat-pack hard-stop/trigger completeness.
+- Seven-department daily, weekly, monthly, quarterly and annual cadence in [operating rhythm](manual/00-company-foundations/operating-rhythm.md).
+- Open-source repository files: `.github/ISSUE_TEMPLATE/` YAML forms (`bug_report.yml`, `sop_or_skill_improvement.yml`, `new_department_or_vertical.yml`, `config.yml`), `.github/CODEOWNERS` and `CHANGELOG.md`.
+
+### Changed
+- Rebuilt [`templates/business-context.md`](templates/business-context.md) to cover company-wide fields across all seven departments, all 37 roles in `roles.yaml`, full capability rows, aligned CRM stages with starter probabilities, A3 rate-cap columns and multi-domain compliance notes.
+- Updated `scripts/build.mjs` so chat-app packs (`packs/<dept>/<role>/INSTRUCTIONS.md`) always include all eight hard stops from [governance and autonomy](manual/00-company-foundations/governance-and-autonomy.md) and preserve every skill's trigger description under 8,000 characters by trimming only the agent overview body when needed (while keeping the full role overview in `KNOWLEDGE.md`), and fixed `roles-directory.md` department headings (`HR / People`, `IT`, `Customer Support & Success`, `Finance & Accounting`).
+- Clarified `README.md` and `docs/getting-started.md` for non-technical small-business owners (interactive on-demand execution, draft-by-default safety, zero-code chat-pack and ZIP paths first, Windows PowerShell and macOS/Linux commands, and Claude Code's `"type": "http"` `.mcp.json` note).
+- Reconciled cross-department handoffs and SOP/skill details across Sales, Marketing, Customer Support & Success, HR / People, IT, Finance & Accounting and Operations (single post-sale kickoff owner, unified purchasing and software review path, leaver legal-hold and mover access handoffs, KPI formula edge cases and RACI alignment).
+
+### Fixed
+- Updated `small_business_holder` in `roles.yaml` for `finance-manager`, `head-of-it`, `security-lead` and `head-of-people` so small-business role collapse never assigns review or access-certification authority to the bookkeeper or outsourced provider who prepares the work.
+- Updated [`templates/skill/SKILL.md`](templates/skill/SKILL.md) to link to self-contained `references/` copies instead of `../../../../manual/` and fixed `absolutizeLinks` in `scripts/lib.mjs` to skip code fences and inline code.
+- Updated `CODE_OF_CONDUCT.md` so conduct concerns no longer point to GitHub Security vulnerability advisories.
+
+### Security
+- Added `.gitignore` entries for `business-context.md` (preserving `!templates/business-context.md`), `business-context.local.md`, `business-context.restricted.md` and non-template `*.restricted.md` files, and unified documentation around keeping filled-in files outside cloned repositories and never uploading `business-context.restricted.md` to shared chat projects or custom GPTs.
+- Hardened [governance and autonomy](manual/00-company-foundations/governance-and-autonomy.md) with connector/system-log audit integrity, per-skill tool scoping (`allowed-tools`), mandatory A3 rate/value limits and an immediate kill-switch procedure.
+- Tightened supplier bank-change separation of duties and independent-source phone verification rules, customer support identity verification, owner-implicated complaint routing and sensitive-document handling across department SOPs and skills.
+
+## [0.1.0] - 2026-11-25
+
+### Added
+- Initial open-source release with company foundations (`governance-and-autonomy.md`, `roles.yaml`, `operating-rhythm.md`), JSON Schemas, authoring templates, `scripts/build.mjs` and `scripts/validate.mjs`.
+- Seven core departments—Sales, Marketing, Customer Support & Success, HR / People, IT, Finance & Accounting and Operations—comprising 60 SOPs, 101 KPIs, 66 Agent Skills, 23 role agents, Claude Code marketplace manifests and 23 generated chat-app packs.

@@ -4,9 +4,10 @@
 
 One folder per role agent, for chat apps that don't install plugins (Claude Projects, ChatGPT custom GPTs, Microsoft Copilot agents and similar).
 
-1. Paste **`INSTRUCTIONS.md`** into the project / GPT / agent instructions (each is under 8,000 characters).
-2. Upload **`KNOWLEDGE.md`** and your filled-in **`business-context.md`** as knowledge files.
-3. Start with low-risk tasks and review every draft before acting on it.
+1. Copy [`templates/business-context.md`](../templates/business-context.md) to **`business-context.md`** (outside any cloned repository), fill it in, and paste the `templates/business-context/<dept>.md` sections you use under section 10.
+2. Paste **`INSTRUCTIONS.md`** into the project / GPT / agent instructions (each is under 8,000 characters and keeps all skill triggers and all eight company hard stops).
+3. Upload **`KNOWLEDGE.md`** and your filled-in **`business-context.md`** as knowledge files. **Never** upload **`business-context.restricted.md`** to a shared project, custom GPT or team agent.
+4. Start at `A1` (drafts only) and review every draft before acting on it.
 
 | Department | Role | Instructions | Knowledge |
 |---|---|---|---|
