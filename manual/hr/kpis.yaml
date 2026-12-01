@@ -18,28 +18,28 @@ kpis:
   - id: HR-KPI-002
     name: Candidate response time
     category: leading
-    definition: Business days from a candidate applying to their first human-reviewed status update or screen invitation.
-    formula: median(first substantive update date − application date) in business days for applications received in the period
+    definition: Business days from a candidate applying to their first human-reviewed status update or screen invitation (counting overdue unanswered applications at period end).
+    formula: median(coalesce(first substantive update date, period end date) − application date) in business days for applications received at least 3 business days before period end
     unit: days
     direction: lower
     frequency: weekly
     owner: recruiter
     data_source: ATS application timestamps and candidate message logs
     starter_target: Starting point of 3 business days or fewer; calibrate to application volume
-    pitfalls: Automated "we got your application" receipts do not count as a status update.
+    pitfalls: Automated "we got your application" receipts do not count as a status update, and excluding unanswered applications hides ghosted candidates—always include open applications past 3 business days using period end date.
 
   - id: HR-KPI-003
     name: Qualified-screen pass rate
     category: quality
-    definition: Share of screened applicants who meet must-have criteria and advance to structured interviews.
-    formula: candidates moved from Stage 3 Screen to Stage 4 Interview ÷ candidates screened in Stage 3 × 100
+    definition: Share of candidates entering Stage 3 Screen who pass the recruiter screen and advance to Stage 4 Interview.
+    formula: candidates moved from Stage 3 Screen to Stage 4 Interview ÷ candidates entering Stage 3 Screen in the period × 100
     unit: percent
     direction: target
     frequency: monthly
     owner: recruiter
     data_source: ATS stage transition history
-    starter_target: Starting point of 20–40% of screened candidates; calibrate per role family
-    pitfalls: Near-zero rates usually mean the job posting or sourcing target is unclear; very high rates mean the screen is letting weak fits onto panels.
+    starter_target: Starting point of 20–40% of Stage 3 candidates; calibrate per role family
+    pitfalls: Near-zero rates usually mean the Stage 2 criteria check or job posting is unclear; very high rates mean the screen call is letting weak fits onto interview panels.
 
   - id: HR-KPI-004
     name: Interview scorecard completion
@@ -161,15 +161,15 @@ kpis:
   - id: HR-KPI-013
     name: Offboarding same-day completion
     category: quality
-    definition: Share of departing employees whose IT access was confirmed revoked on or before their last working day and whose offboarding checklist closed on time.
-    formula: leavers with same-day IT revocation confirmation and completed HR-SOP-008 checklist ÷ total leavers in the period × 100
+    definition: Share of departing employees whose IT access was confirmed revoked on or before their last working day and whose last-day offboarding items were completed on time.
+    formula: leavers with confirmed same-day IT access revocation and completed last-day HR-SOP-008 items ÷ total leavers in the period × 100
     unit: percent
     direction: higher
     frequency: monthly
     owner: hr-generalist
     data_source: Offboarding checklists and IT access-revocation confirmations
     starter_target: Starting point of 100% for same-day access revocation
-    pitfalls: Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on.
+    pitfalls: Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on, and track post-exit courier hardware recovery (within 5 business days) separately so delayed shipping does not blur same-day access cutoff.
 
   - id: HR-KPI-014
     name: First-time-right payroll rate

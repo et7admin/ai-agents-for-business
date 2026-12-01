@@ -3,9 +3,9 @@
 **Purpose:** hire people who can do the work, bring them up to speed fast, treat everyone fairly and consistently, keep employee records and pay inputs accurate, and manage transitions cleanly.
 
 ## Scope
-**In:** headcount requests and job descriptions, recruiting and structured candidate screening, structured interviews and offers, new hire onboarding and 30/60/90-day plans, the employee handbook and policy questions, performance check-ins and review cycles, leave and absence tracking, offboarding, and preparing verified payroll inputs.
+**In:** headcount requests, pre-engagement worker classification checks for individual contractors, and job descriptions; recruiting and structured candidate screening; structured interviews, offers and employment contracts; new hire onboarding and 30/60/90-day plans; the employee handbook and policy questions; performance check-ins, review cycles and role-change mover notices; leave and absence tracking; offboarding and legal-hold flags; and preparing verified payroll inputs.
 
-**Out:** paying wages, filing payroll taxes and running accounting ledgers (Finance and the payroll provider), provisioning or revoking IT accounts and devices (IT), employment litigation and formal legal opinions (Legal), and company-wide headcount budget or compensation *policy* (owner-ceo). HR applies approved compensation bands and employment policies; humans make every people decision.
+**Out:** paying wages, filing payroll taxes and running accounting ledgers (Finance and the payroll provider), provisioning or revoking IT accounts and devices (IT), commercial supplier onboarding and purchase orders once contractor classification is cleared (Operations), employment litigation and formal legal opinions (Legal), and company-wide headcount budget or compensation *policy* (owner-ceo). HR applies approved compensation bands and employment policies; humans make every people decision.
 
 ## Outcomes and headline KPIs
 | Outcome | KPI |
@@ -22,16 +22,16 @@ All KPIs: [kpis.md](kpis.md).
 
 ## Standard hiring stages
 
-Use these stages across every role. Map your applicant tracking system (ATS) stage names to them in `business-context.md` (section 7). A candidate advances only when the **exit criteria** are met and a human approves the move.
+Use these stages across every role. Map your applicant tracking system (ATS) stage names to them in `business-context.md` (`HR-1`). A candidate advances only when the **exit criteria** are met and a human approves the move.
 
-| Stage | Meaning | Exit criteria (all required) |
+| Stage | Meaning | Exit criteria to advance (all required) |
 |---|---|---|
-| **1 Open requisition** | Role approved to hire | Headcount and budget ceiling approved ([HR-SOP-001](sops/HR-SOP-001-headcount-and-job-description.md)); outcomes-based job description, must-have criteria and pay range signed off |
-| **2 Applied / Sourced** | Candidate in the pipeline | Application or sourced profile logged in the ATS with source and requisition ID ([HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md)) |
-| **3 Screen** | Initial fit check against job criteria | Structured screen against documented must-have criteria completed; recruiter screen call held; human decision to advance ([HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md)) |
-| **4 Interview** | Structured panel assessment | Every interviewer submitted an independent scorecard before the debrief; panel debrief held; human hiring manager selected the finalist ([HR-SOP-003](sops/HR-SOP-003-interviews-selection-and-offer.md)) |
-| **5 Offer** | Terms approved and extended | Compensation and terms approved; consented reference checks (and lawful background checks where applicable) completed as required; written offer delivered ([HR-SOP-003](sops/HR-SOP-003-interviews-selection-and-offer.md)) |
-| **Hired** | Offer accepted | Signed offer received; start date confirmed; onboarding triggered ([HR-SOP-004](sops/HR-SOP-004-new-hire-onboarding.md)) |
+| **1 Open requisition** | Role approved to hire | Headcount and budget ceiling approved ([HR-SOP-001](sops/HR-SOP-001-headcount-and-job-description.md)); outcomes-based job description, must-have criteria and pay range signed off; requisition opened in the ATS |
+| **2 Applied / Sourced** | Candidate logged in the pipeline | Application or sourced profile logged in the ATS (with sourcing privacy notice sent if passively sourced), structured evidence screen completed against must-haves, and human decision recorded to advance to Stage 3 ([HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md)) |
+| **3 Screen** | Initial live fit check | Recruiter screen call held against standard script; must-haves, eligible location/schedule and pay-range alignment checked; human decision to advance to Stage 4 ([HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md)) |
+| **4 Interview** | Structured panel assessment | Every interviewer submitted an independent scorecard before the debrief; panel debrief held; human hiring manager selected the finalist for Stage 5 ([HR-SOP-003](sops/HR-SOP-003-interviews-selection-and-offer.md)) |
+| **5 Offer** | Terms approved and extended | Compensation and terms approved; consented reference checks (and lawful background checks where applicable) completed; written offer, employment contract (or written particulars) and IP/confidentiality agreement signed by the candidate ([HR-SOP-003](sops/HR-SOP-003-interviews-selection-and-offer.md)) |
+| **Hired** | Offer accepted | Signed offer and required day-one agreements on file; start date confirmed; onboarding triggered with `Pre-start` status ([HR-SOP-004](sops/HR-SOP-004-new-hire-onboarding.md)) |
 | **Closed — not selected / withdrawn** | Not proceeding | Job-related disposition reason recorded; respectful notice sent to the candidate ([HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md), [HR-SOP-003](sops/HR-SOP-003-interviews-selection-and-offer.md)) |
 
 ## Employee lifecycle statuses
@@ -65,7 +65,8 @@ End-to-end flow: [workflows.md](workflows.md). Who does what: [roles-and-raci.md
 | With | HR receives | HR gives |
 |---|---|---|
 | Finance | Headcount budget confirmation, compensation band limits, payroll funding and accounting sign-off | Verified pay-period change sheets, new-hire and leaver pay instructions, headcount reconciliation |
-| IT | Confirmation of provisioned accounts/devices for starters and revoked access/returned hardware for leavers | Pre-start provisioning requests, role changes, and same-day offboarding access-removal triggers |
+| IT | Confirmation of provisioned accounts/devices for starters, adjusted mover permissions, and revoked access/returned hardware for leavers | Pre-start provisioning requests, role-change mover notices ([HR-SOP-006](sops/HR-SOP-006-performance-check-ins-and-reviews.md)), and same-day offboarding access-removal notices carrying the legal-hold flag ([HR-SOP-008](sops/HR-SOP-008-offboarding.md)) |
+| Operations | Individual-contractor engagement requests ([OPS-SOP-002](../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)) and delivery capacity signals | Pre-engagement worker classification decisions ([HR-SOP-001](sops/HR-SOP-001-headcount-and-job-description.md)) before an individual is set up as a supplier |
 | Legal | Employment-law guidance, template reviews, advice on statutory leave, accommodations and terminations | Escalated complaints, non-standard offer/separation terms, handbook change drafts |
 | All departments (line managers) | Hiring needs, job outcomes, interview scorecards, 30/60/90 plans, review evidence, leave approvals | Structured hiring pipelines, onboarding checklists, policy answers, review templates, offboarding coordination |
 | Owner / CEO | Headcount approvals, compensation policy, executive sign-off on exceptions and involuntary separations | Hiring progress, retention and turnover metrics, people risks, payroll sign-off packs |

@@ -36,15 +36,15 @@ flowchart LR
 
 | When | What | SOP | Skill |
 |---|---|---|---|
-| When a team requests a new role or backfill | Business case, budget sign-off, outcomes-based JD and pay range | HR-SOP-001 | `write-job-description` |
+| When a team requests a new role, backfill or individual contractor | Business case, budget sign-off, outcomes-based JD and pay range (or contractor worker-status check) | HR-SOP-001 | `write-job-description` |
 | Within 2–5 business days of application | Screen against job criteria and update every candidate | HR-SOP-002 | `screen-candidates` |
 | Before interviews open for a role | Structured interview plan, questions and scorecards | HR-SOP-003 | `build-interview-kit` |
-| After human finalist selection and offer approval | Draft offer letter from approved terms; draft finalist rejections | HR-SOP-003 | `draft-offer-letter` |
-| Immediately on signed offer (and at days 1, 30, 60, 90) | Pre-start checklist, IT request, 30/60/90 plan and check-ins | HR-SOP-004 | `plan-employee-onboarding` |
+| After human finalist selection and offer approval | Draft offer pack (offer, contract/particulars, IP/confidentiality) and finalist rejections | HR-SOP-003 | `draft-offer-letter` |
+| Immediately on signed offer (and at days 1, 30, 60, 90) | Pre-start checklist, contract/IP check, IT request, 30/60/90 plan and check-ins | HR-SOP-004 | `plan-employee-onboarding` |
 | Within 1 business day of an employee question | Cite handbook answer or escalate sensitive matters immediately | HR-SOP-005 | `answer-policy-question` |
-| Weekly/biweekly 1:1s and each review cycle | Structure review evidence, goal tracking and discussion guides | HR-SOP-006 | `prep-performance-review` |
+| Weekly/biweekly 1:1s, review cycles and role moves | Structure review evidence, goal tracking, discussion guides and IT mover notices | HR-SOP-006 | `prep-performance-review` |
 | When leave or absence is requested or reported | Check policy/coverage, route statutory leave to HR, log dates | HR-SOP-007 | `process-leave-request` |
-| Upon resignation or approved separation notice | Offboarding checklist, same-day IT access cutoff, final-pay inputs | HR-SOP-008 | `run-offboarding-checklist` |
+| Upon resignation or approved separation notice | Offboarding checklist, legal-hold flag, same-day IT access cutoff, final-pay inputs | HR-SOP-008 | `run-offboarding-checklist` |
 | 2–3 business days before every payroll cutoff | Compile, verify and reconcile all pay-period changes for approval | HR-SOP-009 | `prepare-payroll-changes` |
 
 ## Where humans must act

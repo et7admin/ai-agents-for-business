@@ -24,12 +24,12 @@ Role IDs come from the [roles directory](../00-company-foundations/roles-directo
 | [003 Interviews, selection & offer](sops/HR-SOP-003-interviews-selection-and-offer.md) | **A** | C | **R** | **R** |  | I | C | C |  | C |
 | [004 New hire onboarding](sops/HR-SOP-004-new-hire-onboarding.md) | **A** | **R** | I | **R** | C | C |  |  | C |  |
 | [005 Policies & employee questions](sops/HR-SOP-005-policies-and-employee-questions.md) | **A** | **R** |  | I | I |  | C |  |  | C |
-| [006 Performance check-ins & reviews](sops/HR-SOP-006-performance-check-ins-and-reviews.md) | **A** | **R** |  | **R** | C | I | C | C |  | C |
+| [006 Performance check-ins & reviews](sops/HR-SOP-006-performance-check-ins-and-reviews.md) | **A** | **R** |  | **R** | C | I | C | C | C | C |
 | [007 Leave & absence](sops/HR-SOP-007-leave-and-absence.md) | **A** | **R** |  | **R** | C | I |  |  |  | C |
 | [008 Offboarding](sops/HR-SOP-008-offboarding.md) | **A** | **R** |  | **R** | I | C | C | I | C | C |
 | [009 Payroll change preparation](sops/HR-SOP-009-payroll-change-preparation.md) | **A** | C |  | C |  | **R** | C | C |  |  |
 
-Consulted roles outside HR join when a procedure requires them: `owner-ceo` and `finance-manager` for headcount budgets, out-of-band offers, compensation changes, involuntary separations and payroll release; `head-of-it` for starter provisioning and leaver access removal; `legal-counsel` for pay-transparency/background-check rules, handbook updates, protected leave, PIPs and separations.
+Consulted roles outside HR join when a procedure requires them: `owner-ceo` and `finance-manager` for headcount budgets, out-of-band offers, compensation changes, involuntary separations and payroll release; `head-of-it` for starter provisioning, role-change mover notices and leaver access removal; `legal-counsel` for worker classification, pay-transparency/background-check rules, handbook updates, protected leave, PIPs and separations.
 
 ## How roles collapse in a small business
 
@@ -46,5 +46,5 @@ Small teams rarely have dedicated HR specialists. Keep the RACI intact so the pe
 
 - **Hiring and pay:** the `line-manager` who selects a finalist does not unilaterally approve an out-of-band salary or sign the employment offer; `head-of-people` (and `finance-manager` or `owner-ceo` when outside band) approves compensation.
 - **Payroll:** the `payroll-administrator` who prepares pay-period changes never approves and releases the payroll run alone. A separate authorized person (`finance-manager` or `owner-ceo`) reviews the variance report and signs off before funds move.
-- **Complaints and exit interviews:** a complaint about a `line-manager`—and, whenever staffing permits, an exit interview—is handled by `head-of-people` or `hr-generalist`, never by the manager involved.
+- **Complaints and exit interviews:** a complaint about a `line-manager`—and, whenever staffing permits, an exit interview—is handled by `head-of-people` or `hr-generalist`, never by the manager involved. If a complaint or whistleblowing report implicates `owner-ceo` (or whoever holds `head-of-people`), it routes only to the independent contact named in advance in `business-context.md` (`HR-2` — outside employment counsel, an independent board member or adviser), never to the person implicated.
 - **Agents never decide or approve:** hiring, rejecting, firing, disciplining, rating performance, setting pay and releasing payroll are human actions (see [governance](../00-company-foundations/governance-and-autonomy.md)).

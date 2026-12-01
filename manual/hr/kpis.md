@@ -39,28 +39,28 @@ Calendar days from an approved job requisition to a signed offer.
 
 ### HR-KPI-002 Candidate response time
 
-Business days from a candidate applying to their first human-reviewed status update or screen invitation.
+Business days from a candidate applying to their first human-reviewed status update or screen invitation (counting overdue unanswered applications at period end).
 
-- **Formula:** median(first substantive update date − application date) in business days for applications received in the period
+- **Formula:** median(coalesce(first substantive update date, period end date) − application date) in business days for applications received at least 3 business days before period end
 - **Unit:** days · **Better when:** lower · **Review:** weekly
 - **Owner:** [`recruiter`](../00-company-foundations/roles-directory.md#recruiter)
 - **Data source:** ATS application timestamps and candidate message logs
 - **Starter target:** Starting point of 3 business days or fewer; calibrate to application volume
-- **Pitfalls:** Automated "we got your application" receipts do not count as a status update.
+- **Pitfalls:** Automated "we got your application" receipts do not count as a status update, and excluding unanswered applications hides ghosted candidates—always include open applications past 3 business days using period end date.
 - **Used in:** [HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md)
 
 <a id="hr-kpi-003"></a>
 
 ### HR-KPI-003 Qualified-screen pass rate
 
-Share of screened applicants who meet must-have criteria and advance to structured interviews.
+Share of candidates entering Stage 3 Screen who pass the recruiter screen and advance to Stage 4 Interview.
 
-- **Formula:** candidates moved from Stage 3 Screen to Stage 4 Interview ÷ candidates screened in Stage 3 × 100
+- **Formula:** candidates moved from Stage 3 Screen to Stage 4 Interview ÷ candidates entering Stage 3 Screen in the period × 100
 - **Unit:** percent · **Better when:** target · **Review:** monthly
 - **Owner:** [`recruiter`](../00-company-foundations/roles-directory.md#recruiter)
 - **Data source:** ATS stage transition history
-- **Starter target:** Starting point of 20–40% of screened candidates; calibrate per role family
-- **Pitfalls:** Near-zero rates usually mean the job posting or sourcing target is unclear; very high rates mean the screen is letting weak fits onto panels.
+- **Starter target:** Starting point of 20–40% of Stage 3 candidates; calibrate per role family
+- **Pitfalls:** Near-zero rates usually mean the Stage 2 criteria check or job posting is unclear; very high rates mean the screen call is letting weak fits onto interview panels.
 - **Used in:** [HR-SOP-001](sops/HR-SOP-001-headcount-and-job-description.md), [HR-SOP-002](sops/HR-SOP-002-recruiting-and-screening.md)
 
 <a id="hr-kpi-004"></a>
@@ -193,14 +193,14 @@ Share of the workforce that resigned voluntarily during the period.
 
 ### HR-KPI-013 Offboarding same-day completion
 
-Share of departing employees whose IT access was confirmed revoked on or before their last working day and whose offboarding checklist closed on time.
+Share of departing employees whose IT access was confirmed revoked on or before their last working day and whose last-day offboarding items were completed on time.
 
-- **Formula:** leavers with same-day IT revocation confirmation and completed HR-SOP-008 checklist ÷ total leavers in the period × 100
+- **Formula:** leavers with confirmed same-day IT access revocation and completed last-day HR-SOP-008 items ÷ total leavers in the period × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist)
 - **Data source:** Offboarding checklists and IT access-revocation confirmations
 - **Starter target:** Starting point of 100% for same-day access revocation
-- **Pitfalls:** Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on.
+- **Pitfalls:** Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on, and track post-exit courier hardware recovery (within 5 business days) separately so delayed shipping does not blur same-day access cutoff.
 - **Used in:** [HR-SOP-008](sops/HR-SOP-008-offboarding.md)
 
 <a id="hr-kpi-014"></a>

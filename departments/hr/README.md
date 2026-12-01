@@ -15,14 +15,14 @@ The agent side of the [HR / People manual](../../manual/hr/). Every skill carrie
 | Skill | SOP | Max autonomy | What it does |
 |---|---|---|---|
 | [`write-job-description`](skills/write-job-description/SKILL.md) | HR-SOP-001 | A2 | Headcount business case, 90-day/12-month outcomes, job-related criteria, inclusive-language check and job description draft |
-| [`screen-candidates`](skills/screen-candidates/SKILL.md) | HR-SOP-002 | A3 | Evaluates applications strictly against documented job criteria for human decision; drafts screen invites and status updates |
+| [`screen-candidates`](skills/screen-candidates/SKILL.md) | HR-SOP-002 | A3 | Logs applications (A3 applies to ATS logging only); evaluates stated evidence at A1 for human decision; drafts sourcing notices, screen invites and updates (A2) |
 | [`build-interview-kit`](skills/build-interview-kit/SKILL.md) | HR-SOP-003 | A2 | Competency-mapped interview plan, behavioral questions, 1–4 anchored scorecards and pre-debrief evidence compilation |
-| [`draft-offer-letter`](skills/draft-offer-letter/SKILL.md) | HR-SOP-003 | A1 | Checks offer terms against approved band, flags exceptions, fills the approved offer template and drafts finalist updates |
-| [`plan-employee-onboarding`](skills/plan-employee-onboarding/SKILL.md) | HR-SOP-004 | A2 | Pre-start checklist, IT starter request, welcome email, 30/60/90-day outcomes plan and check-in guides |
-| [`answer-policy-question`](skills/answer-policy-question/SKILL.md) | HR-SOP-005 | A2 | Answers routine employee questions strictly from the handbook with citations; escalates complaints, medical or legal matters |
-| [`prep-performance-review`](skills/prep-performance-review/SKILL.md) | HR-SOP-006 | A1 | Organizes full-period evidence in Situation–Behavior–Impact format, checks for recency/personality bias, drafts discussion guides |
+| [`draft-offer-letter`](skills/draft-offer-letter/SKILL.md) | HR-SOP-003 | A1 | Checks offer terms against approved band, flags exceptions, populates approved offer, contract/particulars and IP/confidentiality templates, and drafts finalist updates |
+| [`plan-employee-onboarding`](skills/plan-employee-onboarding/SKILL.md) | HR-SOP-004 | A2 | Pre-start checklist, day-one contract/IP check, IT starter request, welcome email, 30/60/90-day outcomes plan and check-in guides |
+| [`answer-policy-question`](skills/answer-policy-question/SKILL.md) | HR-SOP-005 | A2 | Answers routine employee questions strictly from the handbook with citations; escalates complaints, medical or legal matters confidentially |
+| [`prep-performance-review`](skills/prep-performance-review/SKILL.md) | HR-SOP-006 | A1 | Organizes full-period evidence in Situation–Behavior–Impact format, checks for recency/personality bias, drafts cycle prompts, discussion guides and IT mover notices |
 | [`process-leave-request`](skills/process-leave-request/SKILL.md) | HR-SOP-007 | A2 | Routes statutory/medical leave confidentially to HR; checks balances and coverage for routine PTO; drafts handoff and return notes |
-| [`run-offboarding-checklist`](skills/run-offboarding-checklist/SKILL.md) | HR-SOP-008 | A2 | Dated offboarding plan, work transition, same-day IT revocation request, final-pay input check and voluntary exit interview guide |
+| [`run-offboarding-checklist`](skills/run-offboarding-checklist/SKILL.md) | HR-SOP-008 | A2 | Dated offboarding plan, work transition, same-day IT revocation request with legal-hold flag, final-pay input check and voluntary exit interview guide |
 | [`prepare-payroll-changes`](skills/prepare-payroll-changes/SKILL.md) | HR-SOP-009 | A1 | Consolidates starters, changes, hours, leave and leavers; reconciles headcount; flags missing approvals, variances and bank-change fraud |
 
 "Max autonomy" is the ceiling a skill may ever reach. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` raises specific steps, and **people decisions, contract signing, access changes and moving money are permanent human hard stops**. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
@@ -41,7 +41,7 @@ claude plugin install business-hr@ai-agents-for-business
 
 ## Connectors
 
-The plugin ships **without** connectors switched on, because which HR system, ATS, email and calendar you use is your choice. [`mcp.example.json`](mcp.example.json) lists verified remote MCP servers for common HR and workplace tools in Agent Plugins format. Copy only the ones you use into `mcp.json` (Agent Plugins tools) or your client's MCP settings. (Claude Code uses `"type": "http"` where this file says `"streamable-http"`.) Connector status and least-privilege safety rules are in [tools-and-mcp.md](../../manual/hr/tools-and-mcp.md).
+The plugin ships **without** connectors switched on, because which HR system, ATS, email and calendar you use is your choice. [`mcp.example.json`](mcp.example.json) lists verified remote MCP servers for common HR and workplace tools in Agent Plugins format. Copy only the ones you use into `mcp.json` (Agent Plugins tools) or your client's MCP settings—noting that connectors in `mcp.json` apply **plugin-wide** across `recruiter`, `line-manager` and `hr-generalist`, so never enable payroll or full-HRIS connectors (such as `gusto`) in a shared workspace used by `recruiter` or `line-manager` (use separate per-role profiles instead). (Claude Code uses `"type": "http"` where this file says `"streamable-http"`.) Connector status and least-privilege safety rules are in [tools-and-mcp.md](../../manual/hr/tools-and-mcp.md).
 
 ## Files
 

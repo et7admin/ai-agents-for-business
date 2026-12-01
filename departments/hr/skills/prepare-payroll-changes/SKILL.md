@@ -4,9 +4,10 @@ description: Consolidates and audits pay-period changes (new hires, compensation
 license: MIT
 metadata:
   sop: HR-SOP-009
+  sop_steps: "HR-SOP-009: 1, 2, 4"
   department: hr
   autonomy: A1
-  version: 0.1.0
+  version: 0.2.0
   capabilities: payroll, hris, documents, chat
 ---
 
@@ -15,12 +16,13 @@ metadata:
 Carries out steps 1, 2 and 4 of **HR-SOP-009 Payroll change preparation**: [references/HR-SOP-009-payroll-change-preparation.md](references/HR-SOP-009-payroll-change-preparation.md). Source/fraud verification (step 3), entering changes into live payroll (step 5), separation-of-duties approval (step 6) and submitting payroll / releasing funds (step 7) are **strictly human actions** (A0). Maximum autonomy for this skill is **A1**.
 
 ## Before you start
-1. Read `business-context.md` if available: pay frequency, proration rule, who holds `payroll-administrator`, `hr-generalist`, `finance-manager` and `owner-ceo` (section 6), and restricted-data rules (section 9).
-2. **Data-minimization warning:** remind the user **never** to paste national ID / Social Security numbers, tax IDs or bank account / routing numbers into chat. Employee names or employee IDs, dates, gross pay figures and approval references are sufficient.
+1. Read `business-context.md` if available: pay frequency, proration day-count rule and variance thresholds (`HR-3`), who holds `payroll-administrator`, `hr-generalist`, `finance-manager` and `owner-ceo` (section 6), and restricted-data/compliance rules (section 9 and `HR-4`). Individual pay and prior registers live in `business-context.restricted.md` (`HR-R`). If you can't open `business-context.restricted.md`, ask `payroll-administrator` or `head-of-people` for only the value this task needs. Never copy restricted values into drafts, tickets or shared channels beyond what the task needs.
+2. If **pay frequency** or the **proration day-count rule** (e.g. working days in the period, 260 annual working days, or calendar days) is missing from `business-context.md`, ask the user to confirm them before computing any mid-period proration.
+3. **Data-minimization warning:** remind the user **never** to paste national ID / Social Security numbers, tax IDs or bank account / routing numbers into chat (nor query connector fields that return them). Employee names or employee IDs, dates, gross pay figures and approval references are sufficient.
 
 ## Inputs
-- Pay period dates, pay date and prior pay-period headcount / gross total (or non-sensitive summary export).
-- Period inputs: starters (HR-SOP-004), salary/role changes (HR-SOP-006), pay-affecting leave dates without medical details (HR-SOP-007), approved overtime/timesheets, bonuses/commissions, benefit/deduction updates, and leavers/final-pay items (HR-SOP-008).
+- Pay period dates, pay date, pay frequency, proration rule and prior pay-period headcount / gross total (or non-sensitive summary export).
+- Period inputs: starters (HR-SOP-004), salary/role changes and retroactive adjustments (HR-SOP-006), pay-affecting leave dates without medical details (HR-SOP-007), approved overtime/timesheets, bonuses/commissions, voluntary benefit deductions and statutory/court-ordered deductions (garnishments, tax levies, statutory pension), and leavers/final-pay items (HR-SOP-008).
 
 ## Steps
 1. **Headcount reconciliation (A1):** compute `Prior paid headcount + Starters − Prior-period leavers = Expected current paid headcount` and compare against the active pay list. Highlight any mismatch:
@@ -29,7 +31,8 @@ Carries out steps 1, 2 and 4 of **HR-SOP-009 Payroll change preparation**: [refe
 2. **Consolidate & check approvals (A1):** organize every change into one structured change table with `Employee`, `Change type`, `Effective date`, `Old value`, `New / one-time value`, `Proration math (if mid-period)` and `Written approval source`. Any pay, bonus, commission or allowance lacking a named human approver and date is marked **`HOLD — MISSING APPROVAL`**.
 3. **Bank-change & fraud audit (A0):** scan inputs and messages for any bank-account / direct-deposit change requested by email, chat or ticket. Flag every such item **`CRITICAL HOLD — SUSPECTED PAYROLL FRAUD UNTIL VERIFIED OUT OF BAND`** (must be submitted via MFA self-service or verified by live phone call to the employee's known number on file).
 4. **Variance & wage-compliance checks (A1):**
-   - Show explicit arithmetic for mid-period starter, leaver and salary-change prorations so a human can double-check every figure.
+   - Show explicit arithmetic for mid-period starter, leaver and salary-change prorations (and any retroactive adjustments) so a human can double-check every figure.
+   - Check salaried-exempt vs hourly-non-exempt classification before applying partial-day unpaid leave or overtime (in the US, docking a salaried-exempt employee's pay for partial-day absences can break the exemption—have payroll or `legal-counsel` confirm), and verify statutory/court-ordered deductions (garnishments, tax levies, statutory pension) match official notices.
    - Flag total gross variance > 5% vs prior run or individual gross variance > 10% without a logged explanation.
    - Flag any proposed deduction from wages (e.g. unreturned equipment or overpayment clawback) as `Confirm local wage-deduction law & written consent before applying`.
    - Flag any proposal to hold back pay for a missing timesheet where hours were worked (`Lawful pay dates still apply to worked hours`).
