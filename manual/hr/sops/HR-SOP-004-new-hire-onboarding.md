@@ -2,7 +2,7 @@
 id: HR-SOP-004
 title: New hire onboarding
 department: hr
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-people
 raci:
@@ -10,15 +10,15 @@ raci:
   accountable: head-of-people
   consulted: [employee, payroll-administrator, head-of-it]
   informed: [recruiter]
-trigger: A candidate signs their offer letter and confirms a start date (Stage Hired in HR-SOP-003).
+trigger: A candidate signs their offer pack and confirms a start date (Stage Hired in HR-SOP-003).
 frequency: per new hire
 inputs:
-  - Signed offer letter, start date, location and role outcomes (HR-SOP-001, HR-SOP-003)
+  - Signed offer pack (including employment contract or written statement of particulars and any IP/confidentiality agreement), start date, location and role outcomes (HR-SOP-001, HR-SOP-003)
   - Employee handbook and required policy acknowledgments (HR-SOP-005)
-  - Standard role tool list and onboarding checklist (business-context.md)
+  - Standard role tool list, required trainings and onboarding checklist (business-context.md, section 7, section 9, HR-2 and HR-4)
 outputs:
-  - Pre-start paperwork, payroll enrollment inputs and IT provisioning request completed before day one
-  - Right-to-work / eligibility verification completed within statutory deadlines
+  - Pre-start paperwork, signed day-one contract/IP check, payroll enrollment inputs and IT provisioning request completed before day one
+  - Right-to-work / eligibility verification and scheduled statutory/security trainings completed within deadlines
   - Written 30/60/90-day plan agreed in week one
   - Documented 30, 60 and 90-day (and probation) check-ins
 kpis: [HR-KPI-006, HR-KPI-007, HR-KPI-008, HR-KPI-010]
@@ -26,7 +26,7 @@ skills: [plan-employee-onboarding]
 related_sops: [HR-SOP-003, HR-SOP-005, HR-SOP-006, HR-SOP-009, IT-SOP-002, IT-SOP-003, IT-SOP-007]
 max_autonomy: A2
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # HR-SOP-004 New hire onboarding
@@ -47,9 +47,9 @@ Signed offer received ([HR-SOP-003](HR-SOP-003-interviews-selection-and-offer.md
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Create the employee record (`Pre-start` status) in the HR system and generate the dated onboarding checklist | hr-generalist | A2 | HR record and checklist |
+| 1 | Create the employee record (`Pre-start` status) in the HR system, verify that a signed employment contract (or written statement of particulars) and any IP/confidentiality agreement are in place where law or policy requires, and generate the dated onboarding checklist | hr-generalist | A2 | HR record and checklist |
 | 2 | Send the pre-start welcome email: start time, location/link, day-one schedule, buddy name and secure self-service link for tax/bank/emergency forms | hr-generalist | A2 | Welcome email sent |
-| 3 | Submit the starter request to IT (`head-of-it`) with start date, role, manager, device spec and least-privilege tool list, and confirm readiness 2 business days before start | hr-generalist | A2 | IT starter request confirmed ([HR-KPI-006](../kpis.md#hr-kpi-006)) |
+| 3 | Submit the starter request to IT (`head-of-it`) at least 5 business days before start with start date, role, manager, device spec and least-privilege tool list, and confirm readiness 2 business days before start | hr-generalist | A2 | IT starter request confirmed ([HR-KPI-006](../kpis.md#hr-kpi-006)) |
 | 4 | Pass verified starter compensation, start date and tax/payroll setup status to `payroll-administrator` for the next pay run ([HR-SOP-009](HR-SOP-009-payroll-change-preparation.md)) | hr-generalist | A1 | Starter payroll handoff |
 | 5 | Draft the 30/60/90-day plan from the role outcomes in [HR-SOP-001](HR-SOP-001-headcount-and-job-description.md), assign an onboarding buddy and book week-one intros | line-manager | A1 | 30/60/90-day plan and week-one calendar |
 
@@ -58,7 +58,7 @@ Signed offer received ([HR-SOP-003](HR-SOP-003-interviews-selection-and-offer.md
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 6 | Complete statutory right-to-work / work-eligibility verification on time by inspecting required documents through the lawful process | hr-generalist | A0 | Verified eligibility record |
-| 7 | Run day-one orientation: welcome, tool sign-in check, security basics, benefits enrollment deadlines and handbook acknowledgment ([HR-SOP-005](HR-SOP-005-policies-and-employee-questions.md)) | hr-generalist | A0 | Orientation complete; status set to `Onboarding` |
+| 7 | Run day-one orientation: welcome, tool sign-in check, security basics, scheduling 14-calendar-day security awareness training ([IT-SOP-007](../../it/sops/IT-SOP-007-phishing-and-security-awareness.md)) and any mandatory local harassment-prevention or workplace-safety training, benefits enrollment deadlines and handbook acknowledgment ([HR-SOP-005](HR-SOP-005-policies-and-employee-questions.md)) | hr-generalist | A0 | Orientation complete; status set to `Onboarding` |
 | 8 | Walk through the 30/60/90-day plan together, agree any adjustments, set recurring 1:1s and assign a small week-one deliverable | line-manager | A0 | Agreed 30/60/90-day plan |
 
 **Days 30, 60 and 90 / probation**
@@ -74,17 +74,17 @@ Signed offer received ([HR-SOP-003](HR-SOP-003-interviews-selection-and-offer.md
 - **Days 61–90 (Own outcomes):** operate at expected autonomy on the 90-day outcomes from the job description; agree Q2 goals for [HR-SOP-006](HR-SOP-006-performance-check-ins-and-reviews.md).
 
 ## Compliance basics
-Employers must verify every new hire's legal right to work—for example, completing Form I-9 in the US (employee Section 1 no later than the first day of work for pay, and employer inspection of documents in Section 2 within three business days of the first day of work) or completing a statutory right-to-work check *before* employment starts in the UK. Tax withholding forms, statutory new-hire reporting, workplace safety briefings, mandatory harassment-prevention training and benefits-enrollment windows also carry local deadlines. Probationary periods and the notice rules that apply during probation are regulated by law in many countries outside the US (for example, EU Directive 2019/1152 generally caps probation at six months), while the UK and Canadian provinces set no fixed probation length but still apply statutory notice and dismissal-protection rules. Check local law and counsel, and record your jurisdiction's deadlines in `business-context.md`, section 9. This is general information, not legal advice.
+Employers must verify every new hire's legal right to work—for example, completing Form I-9 in the US (employee Section 1 no later than the first day of work for pay, and employer inspection of documents in Section 2 within three business days of the first day of work) or completing a statutory right-to-work check *before* employment starts in the UK. Written terms also carry strict timing rules: in the UK, employees and workers must receive a written statement of particulars on or before day one for the principal statement (with the wider statement within two months; check current rules), and across EU member states essential written terms are due within the first week to month depending on the item and country. Tax withholding forms, statutory new-hire reporting, workplace safety briefings, mandatory harassment-prevention training and benefits-enrollment windows also carry local deadlines. Probationary periods and the notice rules that apply during probation are regulated by law in many countries outside the US, while the UK and Canadian provinces set no fixed probation length but still apply statutory notice and dismissal-protection rules. Check local law and `legal-counsel`, and record your jurisdiction's deadlines in `business-context.md` (section 9 and `HR-4`). This is general information, not legal advice.
 
 ## Decision rules
-- **No work before required pre-work eligibility checks:** where local law requires right-to-work verification before work starts (such as the UK) or within a strict window (such as US Form I-9), missed verification pauses work until resolved with `head-of-people`.
+- **Signed contract, IP terms and pre-work eligibility checks by day one:** verify that a signed employment contract (or written statement of particulars) and any IP/confidentiality agreement are in place by day one where the law or policy requires, and pause work if a required pre-work right-to-work check (such as in the UK) or statutory window (such as US Form I-9) is missed until resolved with `head-of-people`.
 - **Collect bank, tax and ID details only in the secure HR/payroll portal:** never ask a new hire to email photos of passports, Social Security / national ID numbers or bank details in plain email or chat.
 - **No surprise probation failures:** if a new hire is off track at day 30 or 45, `line-manager` must alert `hr-generalist` and `head-of-people` immediately, state clear written expectations and offer support—never wait silent until day 89.
 
 ## Quality checks
-- [ ] IT confirmed accounts and hardware ready at least 1–2 business days before day one ([HR-KPI-006](../kpis.md#hr-kpi-006)).
+- [ ] Signed employment contract (or written statement of particulars) and any required IP/confidentiality agreement are on file by day one, and IT confirmed accounts and hardware ready at least 2 business days before day one ([HR-KPI-006](../kpis.md#hr-kpi-006)).
 - [ ] Right-to-work verification was completed within the statutory deadline.
-- [ ] Employee signed the current handbook acknowledgment ([HR-KPI-010](../kpis.md#hr-kpi-010)).
+- [ ] Employee signed the current handbook acknowledgment ([HR-KPI-010](../kpis.md#hr-kpi-010)), and 14-calendar-day security awareness ([IT-SOP-007](../../it/sops/IT-SOP-007-phishing-and-security-awareness.md)) plus any mandatory local trainings are scheduled with due dates.
 - [ ] Written 30/60/90-day plan was reviewed live in week one.
 - [ ] 30, 60 and 90-day check-ins are documented on time ([HR-KPI-008](../kpis.md#hr-kpi-008)).
 

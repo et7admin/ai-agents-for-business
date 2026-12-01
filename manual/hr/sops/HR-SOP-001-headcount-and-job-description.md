@@ -2,7 +2,7 @@
 id: HR-SOP-001
 title: Headcount request and job description
 department: hr
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-people
 raci:
@@ -10,36 +10,36 @@ raci:
   accountable: head-of-people
   consulted: [owner-ceo, finance-manager, legal-counsel]
   informed: [hr-generalist]
-trigger: A line manager identifies a need for a new role, an expansion hire or a backfill for a departing employee.
-frequency: per hiring need
+trigger: A line manager identifies a need for a new role, an expansion hire or a backfill for a departing employee, or Operations triggers a worker-classification check before onboarding an individual contractor.
+frequency: per hiring or individual-contractor need
 inputs:
-  - Team hiring need, workload evidence and target start date
-  - Headcount plan and compensation bands (business-context.md)
-  - Pay-transparency and employment rules for the hiring location(s) (section 9)
+  - Team hiring need, workload evidence and target start date (or proposed individual-contractor scope from Operations)
+  - Headcount plan, eligible hiring locations (business-context.md, HR-1) and compensation bands (business-context.restricted.md, HR-R)
+  - Pay-transparency and employment rules for the hiring location(s) (business-context.md, section 9 and HR-4)
 outputs:
-  - Approved headcount request with budget ceiling and employment type
+  - Approved headcount request with budget ceiling and employment type (or written worker-classification decision for an individual contractor)
   - Outcomes-based job description with documented must-have criteria and pay range
   - Inclusive-language and job-relevance check completed
   - Stage 1 Open requisition created in the applicant tracking system
 kpis: [HR-KPI-001, HR-KPI-003, HR-KPI-005]
 skills: [write-job-description]
-related_sops: [HR-SOP-002, HR-SOP-003, FIN-SOP-007, OPS-SOP-005]
+related_sops: [HR-SOP-002, HR-SOP-003, FIN-SOP-007, OPS-SOP-002, OPS-SOP-005]
 max_autonomy: A2
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # HR-SOP-001 Headcount request and job description
 
 ## Purpose
-Confirm that every hire solves a real business problem the business can afford, and define clear outcomes and job-related criteria before talking to a single candidate. Most hiring mistakes start with a vague wish-list job description or unapproved pay expectations.
+Confirm that every hire solves a real business problem the business can afford, check worker classification before engaging an individual as a contractor, and define clear outcomes and job-related criteria before talking to a single candidate. Most hiring mistakes start with a vague wish-list job description, unapproved pay expectations or disguised employment.
 
 ## Scope
-**In:** full-time and part-time employee requisitions, both net-new headcount and backfills; job descriptions; screening criteria; pay-range disclosure.
-**Out:** engaging independent contractors or agencies (procurement / operations, reviewed with legal so contractor roles aren't disguised employment), setting company-wide salary bands (owner-ceo and finance), posting and screening ([HR-SOP-002](HR-SOP-002-recruiting-and-screening.md)).
+**In:** full-time and part-time employee requisitions, both net-new headcount and backfills; pre-engagement worker classification checks when Operations ([OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)) or a manager proposes engaging an individual as a contractor; job descriptions; screening criteria; pay-range disclosure.
+**Out:** commercial supplier setup and purchase orders once contractor status is cleared ([OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)), setting company-wide salary bands (`owner-ceo` and Finance), posting and screening ([HR-SOP-002](HR-SOP-002-recruiting-and-screening.md)).
 
 ## Trigger
-A `line-manager` requests a new hire or a backfill after a resignation ([HR-SOP-008](HR-SOP-008-offboarding.md)). No role is posted or sourced before step 7 is complete.
+A `line-manager` requests a new hire or a backfill after a resignation ([HR-SOP-008](HR-SOP-008-offboarding.md)), or Operations ([OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)) triggers a classification check before setting up an individual as a supplier. No employee role is posted or sourced before step 7 is complete, and no individual contractor starts before step 9 is complete.
 
 ## Procedure
 
@@ -54,6 +54,12 @@ A `line-manager` requests a new hire or a backfill after a resignation ([HR-SOP-
 | 7 | Approve the final job description, screening criteria, interview panel and pay-range disclosure | head-of-people | A0 | Approved requisition pack |
 | 8 | Open the Stage 1 requisition in the applicant tracking system with the approved text and criteria | recruiter | A2 | Open requisition ([Stage 1](../README.md#standard-hiring-stages)) |
 
+**Individual-contractor classification check (when triggered by Operations)**
+
+| # | Step | Role | Autonomy | Output |
+|---|---|---|---|---|
+| 9 | When Operations ([OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)) or a `line-manager` proposes engaging an individual or personal-service supplier, review the facts (such as control over the work and integration into the business) with `legal-counsel` and record whether the person may be engaged as an independent contractor or must be hired as an employee under steps 1–8 | head-of-people | A0 | Written classification decision (**hard stop**) |
+
 ## Job description structure
 1. **About the role (3–4 sentences):** what the person will do, who they report to, where the role works (on-site, hybrid or remote, with eligible locations/time zones), and why the role matters.
 2. **What you'll achieve:** 3–5 concrete outcomes in the first 90 days and first year, written so a candidate can picture the actual work.
@@ -63,16 +69,17 @@ A `line-manager` requests a new hire or a backfill after a resignation ([HR-SOP-
 6. **How we hire:** the steps and expected timeline so candidates know what to expect, plus how to request a reasonable accommodation during the hiring process.
 
 ## Compliance basics
-Employment and pay-transparency laws depend on where the company operates and where the employee may work (including remote states or countries). Several jurisdictions, including multiple US states (such as California, Colorado, New York and Washington) and the national laws implementing the EU Pay Transparency Directive, require employers to give pay information to job applicants, in the posting itself or before the interview. Job requirements that screen out protected groups without a genuine job necessity can create disparate-impact liability under anti-discrimination laws, and physical or schedule requirements must allow reasonable accommodations where required by disability, pregnancy or religious-accommodation laws. Check local law and counsel for every hiring location and record your business's rules in `business-context.md`, section 9. This is general information, not legal advice.
+Employment and pay-transparency laws depend on where the company operates and where the employee may work (including remote states or countries). Several jurisdictions, including multiple US states (such as California, Colorado, New York and Washington) and the national laws implementing the EU Pay Transparency Directive, require employers to give pay information to job applicants, in the posting itself or before the interview. Job requirements that screen out protected groups without a genuine job necessity can create disparate-impact liability under anti-discrimination laws, and physical or schedule requirements must allow reasonable accommodations where required by disability, pregnancy or religious-accommodation laws. Whether a worker is an independent contractor or an employee depends on the jurisdiction and on facts such as control and integration—escalate to `legal-counsel` before engaging an individual as a contractor. Check local law and counsel for every hiring location and record your business's rules in `business-context.md` (section 9 and `HR-4`). This is general information, not legal advice.
 
 ## Decision rules
 - **Backfills are not automatic:** even when replacing a leaver, confirm budget and whether the role's scope has changed (steps 1–3) before posting.
+- **Worker classification precedes supplier setup:** Operations ([OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)) does not onboard an individual as a contractor until `head-of-people` (with `legal-counsel`) clears step 9 in writing.
 - **Every must-have criterion must tie to an outcome:** if you cannot name which 90-day or 12-month outcome requires a degree or a specific year count, drop it or move it to nice-to-have.
 - **One bar from day one:** changing must-have criteria mid-search requires pausing, updating the job description with `head-of-people` sign-off, and re-evaluating active candidates fairly against the updated criteria.
 - **Remote eligibility must match payroll registration:** do not advertise "remote anywhere" unless Finance confirms the business can legally employ and run payroll in those jurisdictions.
 
 ## Quality checks
-- [ ] Headcount and compensation ceiling have written human approval from `owner-ceo` / `finance-manager`.
+- [ ] Headcount and compensation ceiling have written human approval from `owner-ceo` / `finance-manager` (or written step 9 classification sign-off for an individual contractor).
 - [ ] The job description lists 3–5 outcomes rather than a laundry list of 15+ tasks.
 - [ ] Must-have criteria are 6 or fewer, observable and strictly job-related.
 - [ ] Pay range and benefits match the approved band and satisfy pay-transparency rules for all listed locations.
@@ -90,4 +97,4 @@ Employment and pay-transparency laws depend on where the company operates and wh
 Approved headcount request, budget sign-off, final job description version, and documented must-have/nice-to-have criteria, stored with the requisition in the ATS for at least the local statutory hiring-record retention period.
 
 ## Agent notes
-[`write-job-description`](../../../departments/hr/skills/write-job-description/SKILL.md) carries out steps 1 and 4–6 as drafts (A1) and opens the ATS requisition at step 8 only after explicit approval (A2). It never approves headcount or compensation bands (steps 2, 3 and 7 are A0 human actions) and never invents salary ranges or benefits.
+[`write-job-description`](../../../departments/hr/skills/write-job-description/SKILL.md) carries out steps 1 and 4–6 as drafts (A1) and opens the ATS requisition at step 8 only after explicit approval (A2). It never approves headcount or compensation bands, never decides contractor vs employee classification (steps 2, 3, 7 and 9 are A0 human actions), and never invents salary ranges or benefits.

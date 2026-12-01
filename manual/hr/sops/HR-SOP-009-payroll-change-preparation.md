@@ -2,7 +2,7 @@
 id: HR-SOP-009
 title: Payroll change preparation
 department: hr
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-people
 raci:
@@ -13,9 +13,9 @@ raci:
 trigger: Every scheduled payroll cutoff (typically 3–5 business days before pay date), or an urgent statutory off-cycle final-pay event.
 frequency: per pay period (weekly, biweekly, semimonthly or monthly)
 inputs:
-  - Prior pay-period register and active employee headcount snapshot
+  - Prior pay-period register (business-context.restricted.md, HR-R), active employee headcount snapshot, and pay-frequency/proration rules (business-context.md, HR-3 and HR-4)
   - Verified starter records (HR-SOP-004), leaver final-pay instructions (HR-SOP-008) and pay-affecting leave records (HR-SOP-007)
-  - Approved compensation/role changes (HR-SOP-006), approved overtime/timesheets, bonuses/commissions and benefit deductions
+  - Approved compensation/role changes and retroactive adjustments (HR-SOP-006), approved overtime/timesheets, bonuses/commissions, benefit deductions and statutory/court-ordered deductions
 outputs:
   - Verified payroll change sheet with source approval cited for every line
   - Headcount reconciliation and period-over-period variance check
@@ -26,7 +26,7 @@ skills: [prepare-payroll-changes]
 related_sops: [HR-SOP-004, HR-SOP-006, HR-SOP-007, HR-SOP-008, FIN-SOP-006, FIN-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # HR-SOP-009 Payroll change preparation
@@ -46,9 +46,9 @@ The payroll input cutoff date on the annual payroll calendar (typically 3–5 bu
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | Announce the pay-period cutoff 2 business days ahead so managers approve timesheets/overtime and HR closes starter, leave and leaver inputs | payroll-administrator | A1 | Cutoff reminder |
-| 2 | Collect all pay-period changes from authoritative records: new hires ([HR-SOP-004](HR-SOP-004-new-hire-onboarding.md)), pay/role changes ([HR-SOP-006](HR-SOP-006-performance-check-ins-and-reviews.md)), pay-affecting leave ([HR-SOP-007](HR-SOP-007-leave-and-absence.md)), approved timesheets/commissions, deductions and leavers ([HR-SOP-008](HR-SOP-008-offboarding.md)) | payroll-administrator | A1 | Consolidated change list |
+| 2 | Collect all pay-period changes from authoritative records: new hires ([HR-SOP-004](HR-SOP-004-new-hire-onboarding.md)), pay/role changes and retroactive adjustments ([HR-SOP-006](HR-SOP-006-performance-check-ins-and-reviews.md)), pay-affecting leave ([HR-SOP-007](HR-SOP-007-leave-and-absence.md)), approved timesheets/commissions, voluntary and statutory/court-ordered deductions, and leavers ([HR-SOP-008](HR-SOP-008-offboarding.md)) | payroll-administrator | A1 | Consolidated change list |
 | 3 | Verify that every change has its required written approval and that any bank/direct-deposit update came through authenticated self-service or live phone verification | payroll-administrator | A0 | Source-verified inputs |
-| 4 | Reconcile headcount (`prior paid headcount + starters − leavers = current paid headcount`) and check every checklist rule below | payroll-administrator | A1 | Reconciliation & variance sheet |
+| 4 | Reconcile headcount (`prior paid headcount + starters − prior-period leavers = current paid headcount`; mid-period leavers paid on-cycle stay in current paid headcount and drop off next run) and check every checklist rule below | payroll-administrator | A1 | Reconciliation & variance sheet |
 | 5 | Enter the verified changes into the payroll system to generate a **preview / draft register** (do not submit) and compare gross/net totals against the prior period | payroll-administrator | A0 | Draft payroll register & variance report |
 | 6 | Review the change sheet, draft register, headcount reconciliation and all variances above threshold; sign off in writing (must be a separate person from the preparer) | finance-manager | A0 | Written payroll approval (**hard stop**) |
 | 7 | Submit the approved payroll run in the payroll provider and authorize funding | finance-manager | A0 | Payroll submitted (**money hard stop**) |
@@ -58,12 +58,13 @@ The payroll input cutoff date on the annual payroll calendar (typically 3–5 bu
 Flag and resolve every item below before step 6 sign-off:
 - **Ghost or Zombie check:** any `Former` employee from prior periods still showing pay > 0, or any `Active` salaried employee showing 0 pay without documented unpaid leave.
 - **Unapproved change:** any base pay, bonus, commission or allowance lacking dated written approval from the authorized approver.
-- **Proration check:** mid-period starters, mid-period leavers and mid-period salary changes prorated using the business's standard day-count rule.
+- **Proration check:** mid-period starters, mid-period leavers and mid-period salary changes prorated using the business's standard day-count rule (`HR-3`), plus any retroactive pay adjustments carried from prior cutoffs.
+- **Exempt status & statutory deductions check:** verify salaried-exempt vs hourly-non-exempt classification before applying partial-day unpaid leave or overtime, and confirm court-ordered garnishments, tax levies and statutory pension deductions match official notices.
 - **Variance flag:** total payroll gross changing by more than 5% vs prior run (explainable by named starters/bonuses/leavers), or any individual employee's gross pay changing by more than 10% without a logged change entry.
 - **Bank-change fraud check:** any direct-deposit change requested via email, team chat or text message (**automatic hold** until verified out of band).
 
 ## Compliance basics
-Wage-and-hour laws—such as the US Fair Labor Standards Act (FLSA) and state wage laws, or national working-time and minimum-wage laws elsewhere—govern overtime eligibility, timely payment of wages, and strict limits on deductions from employee pay, and require employers to retain payroll records for statutory periods (for example, at least three years under the FLSA and longer under many tax and local rules). Even when an employee misses a timesheet deadline, employers generally must pay hours known to have been worked on time and resolve timesheet compliance separately rather than withholding wages. Check local wage laws, tax rules and your payroll provider's cutoff schedule, and record them in `business-context.md`, section 9. This is general information, not legal advice.
+Wage-and-hour laws—such as the US Fair Labor Standards Act (FLSA) and state wage laws, or national working-time and minimum-wage laws elsewhere—govern overtime eligibility, timely payment of wages, and strict limits on deductions from employee pay, and require employers to retain payroll records for statutory periods (for example, at least three years under the FLSA and longer under many tax and local rules). In the US, exempt employees must generally be paid on a salary basis; docking pay for partial-day absences or work quality can break the exemption outside a short permitted-deduction list, so payroll or `legal-counsel` should confirm before applying partial-day deductions. Even when an employee misses a timesheet deadline, employers generally must pay hours known to have been worked on time and resolve timesheet compliance separately rather than withholding wages. Check local wage laws, tax rules and your payroll provider's cutoff schedule, and record them in `business-context.md` (section 9, `HR-3` and `HR-4`). This is general information, not legal advice.
 
 ## Decision rules
 - **Separation of duties is mandatory:** in a very small company where one person prepares payroll, `owner-ceo` reviews the draft register and signs off (step 6) before submission.
