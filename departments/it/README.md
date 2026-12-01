@@ -15,17 +15,17 @@ The agent side of the [IT manual](../../manual/it/). Every skill carries out a n
 | Skill | SOP | Max autonomy | What it does |
 |---|---|---|---|
 | [`triage-it-request`](skills/triage-it-request/SKILL.md) | IT-SOP-001 | A3 | Screens requests for security/social-engineering risk, sets priority P1–P4, routes specialized asks and drafts acknowledgments |
-| [`troubleshoot-it-issue`](skills/troubleshoot-it-issue/SKILL.md) | IT-SOP-001 | A3 | Diagnoses symptoms from logs and runbooks, drafts user fix steps, L2/MSP escalations or P1 updates, and logs resolution notes |
+| [`troubleshoot-it-issue`](skills/troubleshoot-it-issue/SKILL.md) | IT-SOP-001 | A3 | Diagnoses symptoms from logs and runbooks, drafts user fix steps, L2/MSP escalations or P1 updates, sends resolution checks, and records confirmed closure notes |
 | [`prepare-access-change`](skills/prepare-access-change/SKILL.md) | IT-SOP-002 | A1 | Prepares least-privilege access requests, joiner setups, mover add/remove diffs and same-day leaver revocation checklists |
 | [`plan-device-setup`](skills/plan-device-setup/SKILL.md) | IT-SOP-003 | A2 | Drafts hardware specs, standard encrypted/MDM build checklists, asset register updates, handover notes and pre-wipe checks |
 | [`report-patch-compliance`](skills/report-patch-compliance/SKILL.md) | IT-SOP-004 | A2 | Reconciles inventory against severity patch windows, flags overdue devices and expired exceptions, and drafts rollout/compliance reports |
 | [`check-backups`](skills/check-backups/SKILL.md) | IT-SOP-005 | A2 | Reviews backup job logs against 3-2-1 rules and RPO/RTO targets, flags failures, and plans/documents isolated restore tests |
 | [`run-security-incident`](skills/run-security-incident/SKILL.md) | IT-SOP-006 | A1 | Structures incident timelines, severity S1–S4, containment/recovery checklists, legal review briefs and blameless post-incident reports |
 | [`analyze-phishing-report`](skills/analyze-phishing-report/SKILL.md) | IT-SOP-007 | A2 | Safely analyzes pasted email headers and defanged indicators, escalates clicks to incident response, and drafts block lists and user replies |
-| [`review-saas-vendor`](skills/review-saas-vendor/SKILL.md) | IT-SOP-008 | A1 | Classifies data tier 1–4, checks duplicate tools, evaluates security/SSO/AI/DPA posture, and prepares renewal and shadow-IT reviews |
+| [`review-saas-vendor`](skills/review-saas-vendor/SKILL.md) | IT-SOP-008 | A1 | Classifies data tier 1–4, checks duplicate tools, evaluates security/SSO/AI/DPA posture for IT clearance, and prepares renewal and shadow-IT reviews |
 | [`run-access-review`](skills/run-access-review/SKILL.md) | IT-SOP-009 | A2 | Cross-checks user/admin exports against the HR roster, flags orphaned leavers and missing MFA, and builds owner attestation packs |
 
-"Max autonomy" is the most the skill may ever do. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` raises it, and **access, security-setting and destructive actions are permanent human-only hard stops**. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
+"Max autonomy" is the most the skill may ever do. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` (`IT-A`) raises a step, and **access, security-setting and destructive actions are permanent human-only hard stops**. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
 
 ## Install
 
@@ -41,7 +41,7 @@ claude plugin install business-it@ai-agents-for-business
 
 ## Connectors
 
-The plugin ships **without** connectors switched on, because which ticketing tool, email system and workspace your business uses is your choice. [`mcp.example.json`](mcp.example.json) lists verified remote MCP servers for common IT and workspace tools in Agent Plugins format. Copy the ones you use into `mcp.json` (Agent Plugins tools) or your client's MCP settings, always using least-privilege accounts rather than global-admin accounts. (Claude Code uses `"type": "http"` where this file says `"streamable-http"`.) Status and safety rules are in [tools-and-mcp.md](../../manual/it/tools-and-mcp.md).
+The plugin ships **without** connectors switched on, because which ticketing tool, email system and workspace your business uses is your choice. [`mcp.example.json`](mcp.example.json) lists verified remote MCP servers for common IT and workspace tools in Agent Plugins format. Copy only the ones you use into `mcp.json` (Agent Plugins tools) or your client's MCP settings, always using least-privilege accounts rather than global-admin accounts—connectors enabled in `mcp.json` apply plugin-wide across every role agent in this department. (Claude Code uses `"type": "http"` where this file says `"streamable-http"`.) Status and safety rules are in [tools-and-mcp.md](../../manual/it/tools-and-mcp.md).
 
 ## Files
 

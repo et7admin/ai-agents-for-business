@@ -4,18 +4,19 @@ description: Triages incoming IT service desk tickets, help-channel messages and
 license: MIT
 metadata:
   sop: IT-SOP-001
+  sop_steps: "IT-SOP-001: 1-5"
   department: it
   autonomy: A3
-  version: 0.1.0
+  version: 0.2.0
   capabilities: ticketing, email, chat, directory
 ---
 
 # Triage an IT request
 
-Carries out steps 1–6 of **IT-SOP-001 Service desk requests and incidents**. Full rules and the priority matrix are in [references/IT-SOP-001-service-desk-requests-and-incidents.md](references/IT-SOP-001-service-desk-requests-and-incidents.md) and [references/governance-and-autonomy.md](references/governance-and-autonomy.md).
+Carries out steps 1–5 of **IT-SOP-001 Service desk requests and incidents** (and flags when a human must run step 6 identity verification). Full rules and the priority matrix are in [references/IT-SOP-001-service-desk-requests-and-incidents.md](references/IT-SOP-001-service-desk-requests-and-incidents.md) and [references/governance-and-autonomy.md](references/governance-and-autonomy.md).
 
 ## Before you start
-1. Read `business-context.md` if available: business hours, priority SLA targets, who holds `it-support-technician`, `systems-administrator` and `security-lead` (or the MSP queue), the approved second-channel verification method, and section 8 autonomy settings.
+1. Read `business-context.md` if available: locations and time zones (section 1), who holds `it-support-technician`, `systems-administrator`, `security-lead` and `head-of-it` (section 6), connected tools (section 7), and IT service-desk settings (`IT-1` for MSP model, covered hours, SLA targets, status names and second-channel verification rule; `IT-A` and section 8 for autonomy raises).
 2. If `business-context.md` is missing, use the SOP's starter priority targets and ask only if critical context is unclear: *who handles L1/MSP tickets and how you verify employee identity on lockouts*.
 
 ## Inputs
@@ -23,20 +24,21 @@ Carries out steps 1–6 of **IT-SOP-001 Service desk requests and incidents**. F
 - Optional directory lookup (requester's role, manager and status) or recent open-ticket list to spot duplicates and multi-user outages.
 
 ## Steps
-1. **Screen for security and fraud first.** Check for malware alerts, ransom notes, lost/stolen devices, suspicious logins, clicked phishing links or credential exposure:
-   - Active compromise or lost device → stop routine triage and route immediately to **IT-SOP-006** (`run-security-incident`) as S1/S2.
+1. **Screen for security, insider sensitivity and pasted secrets first (SOP step 1, A0).** Check for malware alerts, ransom notes, lost/stolen devices, suspicious logins, clicked phishing links, insider/MSP concerns or pasted secrets before creating any ticket:
+   - Active compromise, insider/MSP concern or lost device → stop routine triage and route immediately to **IT-SOP-006** (`run-security-incident`) as S1/S2 without writing into a shared or MSP-visible general queue.
    - Suspicious email/message with **no** click or credential entry → route to **IT-SOP-007** (`analyze-phishing-report`).
    - Password/MFA reset request with urgency, executive name-dropping or pressure to skip verification → flag **possible help-desk social engineering** for `security-lead`.
+   - Any pasted password, MFA code, recovery code or API key → strip it `[REDACTED-SECRET]` from your summary/ticket draft and warn the technician to rotate it out-of-band.
 2. **Check for duplicates or wider outage.** Look for open tickets on the same system. Three or more people hitting the same failure upgrades impact at least to Medium/High.
-3. **Classify and route:**
+3. **Classify and route (SOP step 3, A1):**
    - Permission, account or joiner/mover/leaver → **IT-SOP-002** (`prepare-access-change`).
    - Laptop/hardware request, return or refresh → **IT-SOP-003** (`plan-device-setup`).
    - New software, browser extension or SaaS tool → **IT-SOP-008** (`review-saas-vendor`).
    - Break/fix incident or how-to question → stays in **IT-SOP-001** (`troubleshoot-it-issue`).
-4. **Score priority P1–P4** from Impact (High/Medium/Low) and Urgency (High/Medium/Low) using the SOP matrix. Give one sentence of evidence for each. If P1, note that `head-of-it` must declare a major incident and open timed updates.
-5. **Flag identity verification** whenever the ticket touches sign-in, locked accounts, MFA or password resets: state the exact second-channel check the human technician must complete before acting.
-6. **Draft the first response:** friendly, plain English, giving the ticket reference, assigned priority, any immediate safe question needed, and when the next update will arrive. Never ask the user for a password, MFA code or recovery code.
-7. **Act only at the allowed level.** Logging a new ticket record is **A3** only if `business-context.md` explicitly allows it. Sending the acknowledgment to the user is **A2**: show the exact draft and wait for a clear yes. Default is **A1** (draft only).
+4. **Score priority P1–P4 (SOP step 4, A1)** from Impact (High/Medium/Low) and Urgency (High/Medium/Low) using the SOP matrix. Give one sentence of evidence for each. If P1, note that `head-of-it` must declare a major incident and open timed updates.
+5. **Flag required human identity verification** whenever the ticket touches sign-in, locked accounts, MFA or password resets (for SOP step 6): for a routine password lockout where MFA is intact, require directory phone or live video check; for **any MFA reset or factor change**, require live video against the HR record or in-person verification **plus** `line-manager` confirmation (`head-of-it` too for admin, finance or executive accounts — never a phone call alone).
+6. **Draft the first response (SOP step 5):** friendly, plain English, giving the ticket reference, assigned priority, any immediate safe question needed, and when the next update will arrive. Never ask the user for a password, MFA code or recovery code.
+7. **Act only at the allowed level.** Logging a sanitized non-security ticket record (SOP step 2) is **A3** only if `business-context.md` (`IT-A`) explicitly allows it (security or secret-flagged requests stay `A1` draft). Sending the initial acknowledgment (SOP step 5) is **A2**: show the exact draft and wait for a clear yes. Default is **A1** (draft only).
 
 ## Output format
 
