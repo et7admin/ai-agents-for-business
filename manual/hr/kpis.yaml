@@ -169,7 +169,7 @@ kpis:
     owner: hr-generalist
     data_source: Offboarding checklists and IT access-revocation confirmations
     starter_target: Starting point of 100% for same-day access revocation
-    pitfalls: Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on, and track post-exit courier hardware recovery (within 5 business days) separately so delayed shipping does not blur same-day access cutoff.
+    pitfalls: Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on, and track post-exit courier hardware recovery (within 5 business days is a starting point; set your own target) separately so delayed shipping does not blur same-day access cutoff.
 
   - id: HR-KPI-014
     name: First-time-right payroll rate

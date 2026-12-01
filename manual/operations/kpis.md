@@ -98,7 +98,7 @@ Share of active projects with a current RAG rating and updated RAID log publishe
 
 Share of available delivery hours spent on scheduled customer or approved project delivery work.
 
-- **Formula:** scheduled or logged delivery hours ÷ available delivery hours (excluding leave, public holidays and company training) × 100
+- **Formula:** scheduled or logged delivery hours ÷ available delivery hours (excluding leave, public holidays, company training and any fixed non-delivery management split) × 100
 - **Unit:** percent · **Better when:** target · **Review:** weekly
 - **Owner:** [`head-of-operations`](../00-company-foundations/roles-directory.md#head-of-operations)
 - **Data source:** Capacity schedule and time-tracking records (OPS-SOP-005)

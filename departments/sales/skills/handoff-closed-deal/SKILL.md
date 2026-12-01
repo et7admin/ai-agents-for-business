@@ -1,6 +1,6 @@
 ---
 name: handoff-closed-deal
-description: Hands a newly signed deal from sales to delivery. Checks the signed paperwork against the approved proposal, builds the complete handoff package from cited sources, and drafts the CRM closed-won update, the billing request to finance, the introduction to the customer success contact and the welcome email. Use when the user says "we won…", "they signed", "closed won", "hand this off to delivery" or "set up the kickoff".
+description: Hands a newly signed deal from sales to Customer Success (who run the customer kickoff) and Operations (internal delivery planning). Checks the signed paperwork against the approved proposal, builds the complete handoff package from cited sources, and drafts the CRM closed-won update, the billing request to finance, the introduction to the customer success contact and the welcome email. Use when the user says "we won…", "they signed", "closed won", "hand this off to delivery" or "start the handoff to Customer Success".
 license: MIT
 metadata:
   sop: SAL-SOP-006

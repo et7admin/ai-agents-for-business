@@ -29,6 +29,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `.gitignore` entries for `business-context.md` (preserving `!templates/business-context.md`), `business-context.local.md`, `business-context.restricted.md` and non-template `*.restricted.md` files, and unified documentation around keeping filled-in files outside cloned repositories and never uploading `business-context.restricted.md` to shared chat projects or custom GPTs.
 - Hardened [governance and autonomy](manual/00-company-foundations/governance-and-autonomy.md) with connector/system-log audit integrity, per-skill tool scoping (`allowed-tools`), mandatory A3 rate/value limits and an immediate kill-switch procedure.
 - Tightened supplier bank-change separation of duties and independent-source phone verification rules, customer support identity verification, owner-implicated complaint routing and sensitive-document handling across department SOPs and skills.
+- Employee bank and direct-deposit changes (HR-SOP-009) now follow the same verification and separation rules as supplier bank details.
+- Pinned `actions/checkout` and `actions/setup-node` in CI to full commit SHAs (v4.4.0).
+
+### Department fixes (from the 2026-12-01 expert-panel audit)
+- **Sales:** stage table split into entry and exit criteria; solo-buyer exception to the two-contact rule; outreach compliance (do-not-call scrubbing, strictest rule when the country is unknown, batch approvals that list every message, SMS and automated calls out of scope without specific consent); Grade D leads suppressed; SAL-KPI-008/009 formula fixes.
+- **Marketing:** Grade C nurture only with consent; SMS consent; tool purchases routed through OPS-SOP-001 and IT-SOP-008; KPI calibration fixes.
+- **Customer Support & Success:** an email match is no longer identity verification; hard Red overrides in the health score; `triage-ticket` capped at the SOP steps' autonomy; routine data-subject requests and cancellations handled within confirmed legal timings; invented deadlines removed.
+- **HR / People:** complaints implicating the owner go only to a pre-named independent contact; crisis check in leave, review and offboarding skills; legal-hold flag and mover notice to IT; contract and confidentiality agreement by day one where required; AI screening wording (NYC LL144, EU AI Act timing) and candidate sourcing notices.
+- **IT:** owner (not the MSP) holds `head-of-it` approval; MFA resets need more than a callback; no authenticator-app or push method called phishing-resistant; leaver revocation covers forwarding rules, delegates, OAuth grants and access tokens; evidence recorded before OAuth revocation.
+- **Finance & Accounting:** whoever enters supplier bank details cannot release payments; independent-source callbacks; Customer Success billing holds and chargeback evidence routing.
+- **Operations:** internal delivery planning only (Customer Success runs the customer kickoff); one purchasing path; injuries never logged automatically to shared boards, with immediate phone escalation; contractor classification checked by HR first; OPS-SOP-009 is the company-wide change process.
+- **All departments:** every skill maps to the SOP steps it carries out (`sop_steps`), every RACI table matches its SOPs, and department settings live in `templates/business-context/<dept>.md`.
 
 ## [0.1.0] - 2026-11-25
 

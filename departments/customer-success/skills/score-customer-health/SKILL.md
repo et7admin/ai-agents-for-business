@@ -31,8 +31,8 @@ Carries out **CS-SOP-006 Customer health and check-ins**. The five-input scoring
      2. Onboarding stalled 14+ business days (CS-SOP-005),
      3. Any open P1 or P2 escalation (CS-SOP-003),
      4. Unresolved executive complaint,
-     5. Undisputed invoice 30+ days past due (or unfixed failed payment),
-     6. Lost champion or economic buyer with no engaged replacement,
+     5. Invoice 30+ days past due (or unfixed failed payment),
+     6. Lost champion or economic buyer (note whether a replacement is engaged),
      7. Active cancellation or non-renewal signal.
 2. **Assign the band and playbook** (`Green 75–100`, `Amber 50–74`, `Red 0–49`, or `Red (override)`) and show the change since the last snapshot if provided:
    - **Red (step 4, A1):** draft a 2-business-day **Recovery Plan** (root cause, 2–4 dated actions, owner, whether `head-of-customer-success` / executive sponsor is needed). If overdue billing is a factor, note *"Check with `finance-manager` before contacting customer on billing."*

@@ -24,7 +24,7 @@ outputs:
   - Completed cycle counts, variance investigations and human-approved adjustments
 kpis: [OPS-KPI-010, OPS-KPI-011, OPS-KPI-009]
 skills: [check-reorder-levels]
-related_sops: [OPS-SOP-001, OPS-SOP-002, OPS-SOP-007]
+related_sops: [OPS-SOP-001, OPS-SOP-002, OPS-SOP-007, FIN-SOP-006]
 max_autonomy: A2
 review_cycle: quarterly
 last_reviewed: 2026-12-01
@@ -78,7 +78,7 @@ Set **safety stock** higher for Class A items and suppliers with variable lead t
 | 6 | Compare physical counts with system quantities; trigger an independent recount by a second person (or second pass) for any variance outside tolerance | operations-coordinator | A0 | Variance report |
 | 7 | Investigate confirmed variances (unlogged job usage, receiving error, damage, shrinkage) and log damaged/defective stock under [OPS-SOP-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-007-quality-and-corrective-action.md) | operations-coordinator | A1 | Root-cause & write-off request |
 | 8 | Approve stock adjustments and any damaged/obsolete write-off (human decision; co-approved by `finance-manager` above the write-off threshold in `OPS-4`) | head-of-operations | A0 | Signed-off adjustment approval |
-| 9 | Post the approved adjustment entry in the stock ledger (never delete historical records) and send the write-off summary to `finance-manager` | operations-coordinator | A0 | Ledger reconciled |
+| 9 | Post the approved adjustment entry in the stock ledger (never delete historical records) and send the approved write-off summary to `finance-manager` for the month-end close ([FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md)) | operations-coordinator | A0 | Ledger reconciled |
 
 ## Decision rules
 - **Never order automatically:** crossing a reorder point creates a draft purchase request for [OPS-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md); a human approves spend and places the order.

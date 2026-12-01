@@ -16,7 +16,7 @@
 - **Customer lifecycle stage mapping (in our CRM / CS tool):** (how your tool's stage names map to `1 Handoff received`, `2 Onboarding`, `3 Active`, `4 Renewal window`, `5 At risk / Save`, `Renewed / Churned`)
 - **Onboarding milestones and first-value milestone per offer:** (observable customer result and target days from handoff, e.g., under 14 days for standard SMB setups, under 30 days for guided implementations)
 - **Health score weights:** (starter defaults in CS-SOP-006: Usage 35%, Support 20%, Sentiment & outcomes 20%, Payment 15%, Stakeholders 10%)
-- **Hard Red override windows and silence cap:** (starter defaults: near-zero usage over 30 days, stalled onboarding 14+ business days, open P1/P2 escalation, executive complaint, undisputed invoice 30+ days past due, lost champion or cancellation signal forces Red; no contact within the account's check-in cadence [default 60 days] caps missing usage/sentiment at 50 Amber)
+- **Hard Red override windows and silence cap:** (starter defaults: near-zero usage over 30 days, stalled onboarding 14+ business days, open P1/P2 escalation, executive complaint, invoice 30+ days past due, lost champion or cancellation signal forces Red; no contact within the account's check-in cadence [default 60 days] caps missing usage/sentiment at 50 Amber)
 - **Check-in and QBR cadence by segment:** (e.g., quarterly live review for managed accounts, semiannual or pooled check-in for SMB)
 
 ## CS-4 Renewals, refunds, credits and save offers

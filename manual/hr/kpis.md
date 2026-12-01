@@ -200,7 +200,7 @@ Share of departing employees whose IT access was confirmed revoked on or before 
 - **Owner:** [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist)
 - **Data source:** Offboarding checklists and IT access-revocation confirmations
 - **Starter target:** Starting point of 100% for same-day access revocation
-- **Pitfalls:** Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on, and track post-exit courier hardware recovery (within 5 business days) separately so delayed shipping does not blur same-day access cutoff.
+- **Pitfalls:** Check actual IT confirmation timestamps, especially for shared SaaS tools outside single sign-on, and track post-exit courier hardware recovery (within 5 business days is a starting point; set your own target) separately so delayed shipping does not blur same-day access cutoff.
 - **Used in:** [HR-SOP-008](sops/HR-SOP-008-offboarding.md)
 
 <a id="hr-kpi-014"></a>

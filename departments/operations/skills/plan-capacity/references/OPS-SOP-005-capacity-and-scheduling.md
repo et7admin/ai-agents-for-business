@@ -48,7 +48,7 @@ Every Monday morning ahead of the weekly operations review, and within one busin
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Calculate available delivery hours per person, role or crew for the next 4–8 weeks: contracted hours minus leave, public holidays and mandatory training (matching [OPS-KPI-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/kpis.md#ops-kpi-006); the 75–85% target band reserves the remaining 15–25% for admin, meetings and contingency) | operations-coordinator | A0 | Available hours table |
+| 1 | Calculate available delivery hours per person, role or crew for the next 4–8 weeks: contracted hours minus leave, public holidays, mandatory training and any fixed non-delivery management split recorded in `OPS-3` (matching [OPS-KPI-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/kpis.md#ops-kpi-006); the 75–85% target band reserves the remaining 15–25% for admin, meetings and contingency) | operations-coordinator | A0 | Available hours table |
 | 2 | Layer committed work (Stage 2–4 projects, recurring service jobs, maintenance windows) and tentative demand (late-stage sales pipeline, weighted or flagged separately) | operations-coordinator | A1 | Rolling capacity view |
 | 3 | Flag overloads (anyone booked above the sustainable cap), skill/certification mismatches, missing travel/setup buffers for field jobs, and idle pockets | operations-coordinator | A0 | Conflict & gap list |
 | 4 | Propose trade-offs with project managers: rebalance across qualified staff, re-sequence internal tasks, or adjust non-critical internal milestones | project-manager | A1 | Rebalanced draft schedule |

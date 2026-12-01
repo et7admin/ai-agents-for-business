@@ -33,7 +33,7 @@ Carries out **OPS-SOP-009 Process improvement and SOP change requests**: [refere
    - **Skill, guardrail & KPI sync:** note whether any linked `SKILL.md`, role-agent file, `roles-and-raci.md` row or `kpis.yaml` entry needs a matching edit, checking that skills at `A2/A3` include the standard `**Approvals:**` bullet and skills handling documents/contracts/invoices/medical notes include `**Sensitive documents:**`.
    - **Permanent IDs:** if retiring an SOP, set `status: retired`—never delete or reuse its ID.
 3. **Select the version bump and approvers:**
-   - **Patch** (`x.y.Z`): wording/typos/examples only → SOP `owner` (the owning department head).
+   - **Patch** (`x.y.Z`): wording/typos/examples only → SOP `owner` (usually the department head).
    - **Minor** (`x.Y.0`): step, decision-rule, checklist, input/output or KPI change → SOP `owner` (+ `accountable` role and consulted departments).
    - **Major** (`X.0.0`): approval limit, RACI `accountable` role, autonomy change or retirement → SOP `owner` + `owner-ceo` (+ `legal-counsel` if compliance-related).
 4. **Draft exact redlines** (before → after blocks for the SOP and any affected `SKILL.md` / RACI / KPI) plus a 3-bullet rollout announcement for everyone in the SOP's RACI and publishing instructions (manual-only wiki/drive users sync their SOP, RACI/KPI pages and chat-pack knowledge files; git/plugin maintainers run `npm run check`).

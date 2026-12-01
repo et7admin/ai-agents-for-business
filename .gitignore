@@ -9,7 +9,8 @@ Thumbs.db
 business-context.md
 !templates/business-context.md
 business-context.local.md
-business-context.restricted.md
 *.restricted.md
 !templates/*.restricted.md
 !templates/**/*.restricted.md
+# keep the exact working name ignored even under templates/
+business-context.restricted.md

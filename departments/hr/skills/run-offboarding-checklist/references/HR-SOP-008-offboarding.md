@@ -84,7 +84,7 @@ Involuntary terminations, redundancies and severance agreements carry significan
 | Resignation letter alleges harassment, discrimination, unsafe conditions or constructive dismissal | Set `Legal or investigation hold: yes` and treat immediately as a mandatory escalation ([HR-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-005-policies-and-employee-questions.md)) alongside offboarding—routing only to the pre-named independent contact (`HR-2`), never to the person implicated, if `owner-ceo` or `head-of-people` is named | head-of-people, legal-counsel (or independent contact in HR-2) |
 | Jurisdiction requires same-day or 72-hour final pay | Trigger an immediate off-cycle payroll request with Finance | payroll-administrator, finance-manager |
 | Departing employee holds sole admin access to critical accounts or domains | Transfer ownership with IT *before* disabling the account | head-of-it |
-| Hardware is not returned within 5 business days of last day | Follow up in writing; escalate to HR and Legal before any fee action | head-of-people, legal-counsel |
+| Hardware is not returned within 5 business days of last day (starting point; set your own) | Follow up in writing; escalate to HR and Legal before any fee action | head-of-people, legal-counsel |
 
 ## Records
 Resignation or separation notice, completed offboarding checklist, `Legal or investigation hold` decision, IT revocation confirmation, equipment return receipt, final-pay instruction and exit interview notes in restricted HR storage, kept for the statutory post-employment retention period (or until any legal hold is lifted by `legal-counsel`).

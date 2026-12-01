@@ -683,7 +683,7 @@ Run transaction matching every **Monday** (before [FIN-SOP-002](https://github.c
 |---|---|---|
 | Unauthorized withdrawal, unknown ACH/direct debit or fraudulent card charge | Freeze card / call bank fraud desk immediately; preserve statement evidence | finance-manager, owner-ceo |
 | Customer pays an amount that doesn't match any open invoice | Record receipt as unapplied cash on the customer account and ask AR to clarify (if an overpayment refund is needed, follow [FIN-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-001-customer-invoicing.md) step 11) | accounts-receivable-specialist |
-| Payment processor holds a reserve or posts a chargeback | Separate held reserve on the balance sheet; alert Customer Success on the chargeback | finance-manager |
+| Payment processor holds a reserve or posts a chargeback | Separate held reserve on the balance sheet; alert Customer Success on the chargeback, tell them the response due date the payment processor has set, and ask for the [CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md) evidence pack before that date | finance-manager |
 | Prior closed period balance changed after lock | Stop; investigate audit log immediately to see what unlocked or altered prior entries | finance-manager |
 
 ### Records

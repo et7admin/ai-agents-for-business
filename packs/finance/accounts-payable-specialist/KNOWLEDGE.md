@@ -209,7 +209,7 @@ Buying approval limits (`Tier 1–3`) live in [OPS-SOP-001](https://github.com/e
 
 | Bill amount / type (matching `OPS-SOP-001` spend tiers) | Post-delivery bill sign-off | Payment release in bank |
 |---|---|---|
-| Within approved PO or contract up to *Tier 2* (*Limit 1*) | Budget owner (`line-manager` or `head-of-operations`) confirming receipt | `finance-manager` or `owner-ceo` (never anyone who entered/changed that supplier's bank details or prepared the bill) |
+| Within approved PO or contract up to *Tier 2* (*Limit 1*) | Budget owner (`line-manager` or `head-of-operations`) confirming receipt | `owner-ceo`, or `finance-manager` where the owner holds that role (never anyone who entered/changed that supplier's bank details or prepared the bill) |
 | Above *Tier 2* up to *Tier 3* (*Limit 2*), or unbudgeted spend | Budget owner **plus** `finance-manager` | `owner-ceo` (or bank dual approval) |
 | Above *Tier 3* (*Limit 2*), or new multi-year commitment | `owner-ceo` | Dual bank authorization where available |
 

@@ -4,7 +4,6 @@
 ## OPS-1 Purchasing and spend limits
 - **Purchasing spend tiers (per OPS-SOP-001, full initial contract term):** Tier 1 ceiling (1 written price; `line-manager` or `head-of-operations`): ______ · Tier 2 ceiling (2 quotes; `head-of-operations`): ______ · Tier 3 ceiling (3 quotes; `head-of-operations` + `finance-manager`): ______ *(above Tier 3 requires `owner-ceo` + business case; if you keep exact limits private, store them in `business-context.restricted.md` under Finance)*
 - **Standing PO exemptions and low-value card rules:** (for example rent, utilities and taxes under approved contracts; card receipt cap within Tier 1)
-- **Default supplier payment terms we request:** (starter: Net 30)
 
 ## OPS-2 Approved suppliers and renewals
 - **Approved supplier register location:** (tool, sheet or folder; supplier bank details live in Finance only, never here)

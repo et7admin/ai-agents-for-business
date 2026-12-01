@@ -18,7 +18,7 @@ Role IDs come from the [roles directory](../00-company-foundations/roles-directo
 | SOP | head-of-operations | project-manager | operations-coordinator | procurement-specialist | employee | line-manager | head-of-sales | account-executive | head-of-marketing | head-of-customer-success | customer-success-manager | onboarding-specialist | finance-manager | accounts-payable-specialist | head-of-it | head-of-people | legal-counsel | owner-ceo |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [001 Purchase requests & ordering](sops/OPS-SOP-001-purchase-requests-and-ordering.md) | **A** |  | C | **R** | C | C |  |  |  |  |  |  | C | I | C |  |  | C |
-| [002 Supplier onboarding & review](sops/OPS-SOP-002-supplier-onboarding-and-review.md) | **A** |  |  | **R** |  |  |  |  |  |  |  |  | C | I | C | C | C | I |
+| [002 Supplier onboarding & review](sops/OPS-SOP-002-supplier-onboarding-and-review.md) | **A** |  |  | **R** |  |  |  |  |  |  |  |  | C | **R** | C | C | C | I |
 | [003 Project intake & kickoff](sops/OPS-SOP-003-project-intake-and-kickoff.md) | **A** | **R** | C |  |  |  |  | C |  |  | C | C | I |  |  |  |  |  |
 | [004 Project status, change & closure](sops/OPS-SOP-004-project-status-change-and-closure.md) | **A** | **R** | I |  |  |  |  | C |  |  | C |  | C |  |  |  |  | I |
 | [005 Capacity & scheduling](sops/OPS-SOP-005-capacity-and-scheduling.md) | **A** | C | **R** | C |  | C |  | I |  |  | I |  | I |  |  |  |  |  |
@@ -32,7 +32,7 @@ Notes on consulted roles:
 - On **SOP 002**, `head-of-people` (with `legal-counsel`) is consulted before engaging any individual or single-person contractor; `head-of-it` is consulted when a supplier provides software or handles company or customer data ([IT-SOP-008](../it/sops/IT-SOP-008-new-software-and-vendor-review.md)); `legal-counsel` reviews contracts and data-processing terms; Finance (`finance-manager` / `accounts-payable-specialist`) verifies and sets up supplier bank details under [FIN-SOP-003](../finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md).
 - On **SOP 003**, `onboarding-specialist` and `customer-success-manager` receive Operations' delivery plan and milestone dates to lead the single customer-facing kickoff under [CS-SOP-005](../customer-success/sops/CS-SOP-005-new-customer-onboarding.md).
 - On **SOP 007** and **SOP 008**, `head-of-people` and `legal-counsel` are consulted on workplace injuries, serious hazards and regulatory reporting questions, and `head-of-it` is consulted on suspected personal-data or security incidents.
-- On **SOP 009**, `head-of-operations` is accountable for running the company-wide change process, while each department head (`head-of-sales`, `head-of-marketing`, `head-of-customer-success`, `head-of-people`, `head-of-it`, `finance-manager`) is consulted and signs off as accountable `owner` for any change to their own department's SOPs; `owner-ceo` co-approves changes that raise `max_autonomy` or alter company-wide governance.
+- On **SOP 009**, `head-of-operations` is accountable for running the company-wide change process, while each department head (`head-of-sales`, `head-of-marketing`, `head-of-customer-success`, `head-of-people`, `head-of-it`, `finance-manager`) is consulted, and the named `owner` of each SOP (usually that department head) approves changes to it; `owner-ceo` co-approves changes that raise `max_autonomy` or alter company-wide governance.
 
 ## How roles collapse in a small business
 

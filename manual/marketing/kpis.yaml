@@ -45,7 +45,7 @@ kpis:
     name: Marketing-influenced pipeline
     category: lagging
     definition: Total value of opportunities reaching Stage 2 Discovery or later in the period where at least one buyer contact had a meaningful marketing interaction within the lookback window before Stage 2 entry.
-    formula: sum(opportunity amount) for opportunities reaching Stage 2+ in the period with at least one logged marketing campaign response within 90 days (or your median sales cycle) prior to Stage 2 entry
+    formula: sum(opportunity amount) for opportunities reaching Stage 2+ in the period with at least one logged marketing campaign response within the lookback window (starting point of 90 days, or your median sales cycle if you know it) prior to Stage 2 entry
     unit: currency
     direction: higher
     frequency: monthly

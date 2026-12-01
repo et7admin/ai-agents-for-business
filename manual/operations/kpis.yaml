@@ -71,7 +71,7 @@ kpis:
     name: Delivery capacity utilization
     category: efficiency
     definition: Share of available delivery hours spent on scheduled customer or approved project delivery work.
-    formula: scheduled or logged delivery hours ÷ available delivery hours (excluding leave, public holidays and company training) × 100
+    formula: scheduled or logged delivery hours ÷ available delivery hours (excluding leave, public holidays, company training and any fixed non-delivery management split) × 100
     unit: percent
     direction: target
     frequency: weekly

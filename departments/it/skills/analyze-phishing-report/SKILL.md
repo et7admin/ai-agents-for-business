@@ -33,7 +33,7 @@ Carries out **IT-SOP-007 Phishing reports and security awareness**: [references/
 3. **Classify verdict (SOP step 3, A1):** `Confirmed malicious / BEC` · `Spam / unwanted marketing` · `Authorized simulation` · `Likely legitimate (verify out-of-band if sensitive)` · `Inconclusive — escalate to security-lead`.
 4. **Draft admin remediation (`A0` human-executed, SOP step 4):** for malicious messages, list the exact defanged sender/domain/URL/subject indicators for `systems-administrator` to search across all mailboxes, purge, and block.
 5. **Draft reporter reply and optional staff warning (SOP steps 5–6, A2 on approval):** thank them without blame, state the plain-English verdict and clear next action. Sending the reporter reply or chat warning is **A2** after explicit approval.
-6. **For awareness / simulation requests (SOP steps 7–9):** draft starter/annual training assignments (step 7, A1), track `IT-KPI-015` completion and send overdue reminders (step 8, A2 on approval), or draft an ethical simulation proposal (no layoff/pay/health/crisis lures) with an explicit gate requiring **written approval from `head-of-it` and `owner-ceo`** before any simulation runs (steps 9–10, `A0`).
+6. **For awareness / simulation requests (SOP steps 7–9):** draft starter/annual training assignments (step 7, A1), track `IT-KPI-015` completion and send overdue reminders (step 8, A2 on approval), or draft an ethical simulation proposal (no layoff/pay/health/crisis lures) with an explicit gate requiring **written approval from `head-of-it` and `owner-ceo`** before any simulation runs (step 9, `A0`; a human runs step 10).
 
 ## Output format
 

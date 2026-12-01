@@ -64,7 +64,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 2. If it's missing, ask for only these, in one message: *who you sell to, what disqualifies a lead, and what you sell*. Proceed with what you get, and say which parts of the grade are uncertain as a result.
 
 ## Inputs
-- The lead: name, company, email or phone, source, and their message in their own words.
+- The lead: name, company, email or phone, source, and their message in their own words. A scored engagement MQL from marketing may have only a handoff note with an activity summary and topic theme, and no message.
 - CRM history for the company and contact, if a CRM connector is available.
 
 ## Steps
@@ -74,7 +74,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 2. **Research fit.** Compare industry, size, geography and the contact's role with the ICP. Use the enrichment connector or public sources (the company's website). Note what you couldn't verify.
 3. **Grade it.** Rate fit (strong / partial / none) and need (clear / unclear), and map them to A–D using the matrix in the SOP. Give one sentence of evidence for each rating.
 4. **Choose the route** with the SOP's decision rules.
-5. **Draft the first response.** Answer what they actually asked, in the business's tone, under about 120 words:
+5. **Draft the first response.** Answer what they actually asked, in the business's tone, under about 120 words. If the lead is a scored engagement MQL with no inquiry text, open around the problem or topic theme in the marketing handoff note. Never mention page-view counts or tracking behavior, and don't assume they asked a question:
    - A: offer two or three specific meeting times (from the calendar connector if available) or a booking link.
    - B: one or two qualifying questions plus a meeting offer.
    - C: a genuinely useful reply or resource, no meeting push; return to marketing nurture only where valid marketing consent or lawful basis exists.
@@ -188,7 +188,7 @@ Carries out steps 5–9 of **SAL-SOP-002 Prospect research and outbound outreach
 ## Steps
 1. **Check you may contact them:**
    - **Cold outbound (`SAL-SOP-002`):** confirm they are not a customer, have no open opportunity, are not opted out or on a do-not-contact list, and are not a C-level contact without `sales-manager` approval. Check the recipient's country: if unknown, apply the strictest consent rule in section 9; in the UK, treat sole traders, some partnerships and personal email addresses as individuals needing consent (if unsure, treat as an individual). Before any phone call, remind the seller to scrub the number against applicable do-not-call registries (such as the US National Do Not Call Registry or UK TPS/CTPS) and internal suppression, and call manually within permitted local hours (between 8 a.m. and 9 p.m. recipient local time, or stricter local rules). SMS/texts and autodialed, prerecorded or AI-voice calls are out of scope unless section 9 records the required prior express written or specific consent confirmed with `legal-counsel`. If any check fails, stop and say why.
-   - **Open-deal follow-up:** when the opportunity's `account-executive` asks to follow up or re-engage an active deal, skip the open-opportunity and cold C-level blocks, verify the contact has not opted out, ground the message in the deal's call notes and agreed next step, and omit cold-sequence framing.
+   - **Open-deal follow-up:** when the opportunity's `account-executive` asks to follow up or re-engage an active deal, skip only the open-opportunity exclusion. The C-level rule still applies to any executive the seller has not already been in contact with on this opportunity. Verify the contact has not opted out, ground the message in the deal's call notes and agreed next step, and omit cold-sequence framing.
 2. **Write to the message rules:** relevance in the first line, one problem, one proof point, one small ask, usually under 120 words, honest subject line, the business's tone.
 3. **For a sequence,** each touch adds something new: an insight, a case study, a different angle, a direct question. End with a polite close-the-loop message. Give the day number and channel for each.
 4. **For replies,** classify the response first:
@@ -346,7 +346,7 @@ A weekly outbound planning block, plus any trigger event at a target account.
 
 ### Compliance basics
 Outreach law depends on where the *recipient* is located (check the individual's location, not only company headquarters):
-- **United States:** Commercial email under CAN-SPAM requires accurate headers and subject lines, a physical postal address (`business-context.md`, section 1) and a working opt-out honored promptly (within 10 business days at latest). Scrub marketing call and text lists against the National Do Not Call Registry, applicable state registries and your internal list. Place telemarketing calls only between 8 a.m. and 9 p.m. in the recipient's local time (some states are stricter; check state rules). Under the TCPA, autodialed or prerecorded (including AI-voice) marketing calls and texts to mobile numbers generally need prior express written consent (check state rules).
+- **United States:** Commercial email under CAN-SPAM requires accurate headers and subject lines, a physical postal address (`business-context.md`, section 1) and a working opt-out honored promptly. Scrub marketing call and text lists against the National Do Not Call Registry, applicable state registries and your internal list. Place telemarketing calls only between 8 a.m. and 9 p.m. in the recipient's local time (some states are stricter; check state rules). Under the TCPA, autodialed or prerecorded (including AI-voice) marketing calls and texts to mobile numbers generally need prior express written consent (check state rules).
 - **Canada (CASL):** Commercial electronic messages generally require express consent, or time-limited implied consent, plus sender identification and an unsubscribe mechanism; the sender must be able to prove consent.
 - **UK and EU (GDPR and PECR / ePrivacy):** In the UK, individuals—including sole traders and some partnerships—need consent (or the existing-customer soft opt-in) for marketing email and SMS. Companies can be emailed without prior consent, but still need identification and an opt-out; if unsure whether a recipient or a personal email address is corporate, treat them as an individual. For UK live marketing calls, screen against both the TPS and CTPS plus your internal suppression list; automated marketing calls need specific consent. Across the EU, check local rules. Under GDPR Article 14, if personal data was not collected directly from the person, tell them who you are, why you hold the data and their rights within a reasonable period, and at the latest within one month, or at first contact if earlier.
 

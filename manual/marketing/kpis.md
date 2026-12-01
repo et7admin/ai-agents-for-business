@@ -69,7 +69,7 @@ Total value of new opportunities reaching Stage 2 Discovery or later whose prima
 
 Total value of opportunities reaching Stage 2 Discovery or later in the period where at least one buyer contact had a meaningful marketing interaction within the lookback window before Stage 2 entry.
 
-- **Formula:** sum(opportunity amount) for opportunities reaching Stage 2+ in the period with at least one logged marketing campaign response within 90 days (or your median sales cycle) prior to Stage 2 entry
+- **Formula:** sum(opportunity amount) for opportunities reaching Stage 2+ in the period with at least one logged marketing campaign response within the lookback window (starting point of 90 days, or your median sales cycle if you know it) prior to Stage 2 entry
 - **Unit:** currency · **Better when:** higher · **Review:** monthly
 - **Owner:** [`marketing-operations`](../00-company-foundations/roles-directory.md#marketing-operations)
 - **Data source:** CRM campaign member responses and opportunity contact roles

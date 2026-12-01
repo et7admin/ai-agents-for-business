@@ -20,7 +20,7 @@ A small, stateless MCP server in `servers/skills-mcp/` that serves every departm
 Status of the extension (checked 2026-11-24): public beta in Claude and Claude Code. On by default for Pro, Max and Ultra; Team needs an admin to enable it; Enterprise is coming soon. SDK and other-client support is still in progress, so the plugin, skill folders and chat packs remain the main ways to install.
 
 ## Phase 3: Core departments and cross-department hardening ✅ v0.2 done (2026-12-01)
-Built from the Sales reference against the [authoring guide](docs/authoring-guide.md), then audited across eight domain and safety panels with independent file-by-file verification and primary-source fact-checking (see [CHANGELOG.md](CHANGELOG.md)).
+Built from the Sales reference against the [authoring guide](docs/authoring-guide.md), then audited across eight domain and safety panels with independent file-by-file verification and primary-source fact-checking where possible (see [CHANGELOG.md](CHANGELOG.md)).
 
 | Department | Prefix | SOPs | Highlights |
 |---|---|---|---|

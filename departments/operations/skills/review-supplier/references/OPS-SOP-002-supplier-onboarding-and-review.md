@@ -6,10 +6,10 @@ version: 0.2.0
 status: active
 owner: head-of-operations
 raci:
-  responsible: [procurement-specialist]
+  responsible: [procurement-specialist, accounts-payable-specialist]
   accountable: head-of-operations
   consulted: [head-of-people, legal-counsel, finance-manager, head-of-it]
-  informed: [accounts-payable-specialist, owner-ceo]
+  informed: [owner-ceo]
 trigger: A purchase request names a new supplier, an existing supplier moves into a higher risk tier, a periodic review is due, or a contract approaches its renewal notice window.
 frequency: per new supplier, quarterly for critical suppliers, 60–90 days before the contract notice deadline
 inputs:
@@ -66,7 +66,7 @@ These **supplier risk tiers** set operational due diligence and scorecard freque
 | 5 | Route any supplier contract, non-standard terms, auto-renewal clause or data-processing agreement to `legal-counsel` | legal-counsel | A0 | Legal review and approved terms |
 | 6 | Approve the supplier for onboarding and have an authorized signatory sign the contract if applicable (hard stop) | head-of-operations | A0 | Supplier approval; signed contract |
 | 7 | Create the operational supplier record (`OPS-2`: contacts, tier, approved scope, contract end date, notice deadline)—leaving bank details blank | procurement-specialist | A1 | Supplier register entry |
-| 8 | Hand the approved supplier record (without bank details) to Finance so bank details are confirmed by phoning a number from an independent source and entered under [FIN-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) separation of duties | finance-manager | A0 | Verified payment setup in Finance |
+| 8 | Hand the approved supplier record (without bank details) to Finance, where bank details are confirmed by phoning a number from an **independent source** (never a number, email or link from the request itself, the invoice, an email signature, or a contract or deal thread that arrived with the request), reviewed in writing by a second person (`finance-manager` or `owner-ceo`), and then entered, under [FIN-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) steps 3-4 and its separation of duties | accounts-payable-specialist | A0 | Verified payment setup in Finance |
 
 **Performance review, renewal and exit**
 

@@ -26,7 +26,7 @@ Carries out **IT-SOP-006 Security incident response**: [references/IT-SOP-006-se
 ## Steps
 1. **Check channel safety, immediate containment and evidence rules first (SOP steps 1–4).**
    - If email, chat or SSO may be compromised (or an insider/MSP admin is suspected), instruct responders immediately to move coordination to the pre-agreed out-of-band channel (`IT-4`) and restrict incident record visibility (SOP steps 1–2).
-   - Recommend **non-destructive containment right away** (EDR network isolation, disabling compromised accounts, revoking active sessions/OAuth tokens, remote lock — **not wipe** — on a lost device) in parallel with volatile evidence capture, and warn strictly: **do NOT wipe, factory-reset, reimage, reboot volatile memory or delete attacker rules/logs** before `security-lead` confirms evidence has been preserved (SOP steps 3–4).
+   - Recommend **non-destructive containment right away** (EDR network isolation, disabling compromised accounts, revoking active sessions and OAuth tokens (after recording the OAuth grant and forwarding-rule lists), remote lock — **not wipe** — on a lost device) in parallel with volatile evidence capture, and warn strictly: **do NOT wipe, factory-reset, reimage, reboot volatile memory or delete attacker rules/logs** before `security-lead` confirms evidence has been preserved (SOP steps 3–4).
 2. **Propose severity S1–S4 (SOP step 2, A1)** using the SOP table, stating the known blast radius vs unconfirmed hypotheses.
 3. **Build the chronological timeline** (all timestamps in a single stated time zone or UTC, noting actor + source): detection/report time, triage time, containment start/finish (**IT-KPI-012**), eradication and recovery.
 4. **Draft the phase checklists for human execution (`A0`):**

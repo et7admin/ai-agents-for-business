@@ -35,7 +35,7 @@
 | Mark Stage Hired and send approved finalist updates (HR-SOP-003 step 11) | A1 | A2 | head-of-people |
 | Create HR pre-start record, checklist, welcome email and IT starter request (HR-SOP-004 steps 1–3) | A1 | A2 | hr-generalist |
 | Send routine cited handbook replies and publish approved handbook announcements (HR-SOP-005 steps 5, 9) | A1 | A2 | head-of-people |
-| Update routine PTO balances, "Out of office" calendar blocks and return status (HR-SOP-007 steps 4, 10) | A1 | A2 | hr-generalist |
+| Update routine PTO balances and "Out of office" calendar blocks (HR-SOP-007 step 4) | A1 | A2 | hr-generalist |
 | Send IT leaver schedule, transition notices, asset-return instructions and exit-interview invites (HR-SOP-008 steps 4, 6, 8, 9) | A1 | A2 | head-of-people |
 
 ## HR-R Restricted fields (do NOT paste here)

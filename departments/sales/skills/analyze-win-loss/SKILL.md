@@ -22,6 +22,7 @@ Carries out steps 1–2 and 4–6 of **SAL-SOP-008 Win/loss review**: [reference
 ## Inputs
 - Deals closed won and lost in the period with stage history and loss reasons (from the CRM connector or CSV).
 - Call summaries, proposals, negotiation logs, seller self-reviews and any buyer interview notes.
+- When available, the monthly churn-reason themes from Customer Success (CS-SOP-008), to read alongside the win/loss themes.
 
 ## Steps
 1. **Select** the deals meeting the threshold, and list the ones skipped and why.

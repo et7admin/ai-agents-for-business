@@ -53,7 +53,7 @@ Signed paperwork is received. Complete the handoff within **one business day** (
 | 3 | Build the handoff package using the checklist below | account-executive | A1 | Handoff package |
 | 4 | Send billing details and the signed contract to finance: legal entity, billing address and contact, currency, line items and discounts, billing schedule, payment terms, tax and PO details | account-executive | A2 | Billing request sent |
 | 5 | Send the handoff package to Customer Success (`onboarding-specialist` or `customer-success-manager`) and, when project or delivery work is involved, Operations (`project-manager`), and hold a 30-minute internal handoff meeting | account-executive | A0 | Handoff delivered; questions answered |
-| 6 | Customer Success (and Operations when delivery work is involved) confirms it has everything it needs before customer kickoff outreach | customer-success-manager | A0 | Confirmation recorded |
+| 6 | Customer Success (`onboarding-specialist` or `customer-success-manager`; and Operations when delivery work is involved) confirms it has everything it needs before customer kickoff outreach | customer-success-manager | A0 | Confirmation recorded |
 | 7 | After confirmation, introduce the customer by email to the Customer Success lead running their kickoff, restating their goals | account-executive | A2 | Introduction sent |
 | 8 | Thank the customer and explain what happens next (one kickoff invitation from Customer Success) and when | account-executive | A2 | Welcome sent |
 | 9 | Record the handoff completion date | account-executive | A3 | Completion logged |

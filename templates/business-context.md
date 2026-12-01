@@ -141,6 +141,8 @@ Who holds each role (in a small business, one person usually holds several). Rol
 | Payroll |  |  |
 | Accounting |  |  |
 | Banking |  |  |
+| Payments / billing |  |  |
+| Expenses / cards |  |  |
 | Identity / admin console |  |  |
 | Device management |  |  |
 | Password manager |  |  |

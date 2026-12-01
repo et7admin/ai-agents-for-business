@@ -16,6 +16,7 @@ inputs:
   - Closed opportunities from the period with stage history and loss reasons
   - Call summaries, proposals, emails and negotiation logs
   - Seller self-reviews and any buyer interviews
+  - Monthly churn-reason themes from Customer Success (CS-SOP-008)
   - Review threshold and stated win/loss beliefs (business-context.md, section 4 and SAL-3)
 outputs:
   - A short review for each selected deal
@@ -23,7 +24,7 @@ outputs:
   - Agreed actions for sales, marketing, product and delivery
 kpis: [SAL-KPI-015, SAL-KPI-004, SAL-KPI-013]
 skills: [analyze-win-loss]
-related_sops: [SAL-SOP-005, SAL-SOP-007, SAL-SOP-003, MKT-SOP-003, OPS-SOP-009]
+related_sops: [SAL-SOP-005, SAL-SOP-007, SAL-SOP-003, MKT-SOP-003, OPS-SOP-009, CS-SOP-008]
 max_autonomy: A1
 review_cycle: semiannual
 last_reviewed: 2026-12-01
@@ -37,7 +38,7 @@ last_reviewed: 2026-12-01
 Learn systematically why the business wins and loses, and turn the patterns into changes to messaging, qualification, pricing, product and these SOPs. The goal is learning, not blame.
 
 ## Scope
-**In:** closed-won and closed-lost deals above the review threshold; buyer interviews.
+**In:** closed-won and closed-lost deals above the review threshold; buyer interviews; and the monthly post-sale churn-reason themes from Customer Success ([CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md)), read alongside the win/loss themes.
 **Out:** individual performance management (one-to-ones), early disqualifications at Stage 1 (reviewed in aggregate through SAL-KPI-002).
 
 ## Trigger

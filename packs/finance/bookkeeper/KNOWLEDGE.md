@@ -477,7 +477,7 @@ Run transaction matching every **Monday** (before [FIN-SOP-002](https://github.c
 |---|---|---|
 | Unauthorized withdrawal, unknown ACH/direct debit or fraudulent card charge | Freeze card / call bank fraud desk immediately; preserve statement evidence | finance-manager, owner-ceo |
 | Customer pays an amount that doesn't match any open invoice | Record receipt as unapplied cash on the customer account and ask AR to clarify (if an overpayment refund is needed, follow [FIN-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-001-customer-invoicing.md) step 11) | accounts-receivable-specialist |
-| Payment processor holds a reserve or posts a chargeback | Separate held reserve on the balance sheet; alert Customer Success on the chargeback | finance-manager |
+| Payment processor holds a reserve or posts a chargeback | Separate held reserve on the balance sheet; alert Customer Success on the chargeback, tell them the response due date the payment processor has set, and ask for the [CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md) evidence pack before that date | finance-manager |
 | Prior closed period balance changed after lock | Stop; investigate audit log immediately to see what unlocked or altered prior entries | finance-manager |
 
 ### Records
@@ -615,6 +615,7 @@ Set exact currency thresholds in `business-context.md` (`FIN-2`, or `business-co
 - **Handoff conflicts with the signed contract:** the signed contract wins. Flag the discrepancy to `account-executive` and `finance-manager`.
 - **Never delete or edit a sent invoice:** if a sent invoice is wrong, reverse or adjust it with an approved credit note and issue a clean invoice so the audit trail stays intact.
 - **Customer refunds and overpayments:** release cash refunds only after the original payment has settled irreversibly (blocking reversed-payment or stolen-card overpayment fraud) and after checking the payment processor to confirm no chargeback or dispute is open on the charge (preventing a double loss). Refund strictly to the original card or originating bank account ([CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md)); if that account is genuinely closed, verify any replacement bank account under [FIN-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md)'s independent phone-callback and separation-of-duties rules.
+- **Same-day billing holds from Customer Success:** when [CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md) alerts Finance to a cancellation notice near a recurring billing date, hold that customer's next billing run the same day and count the customer's received timestamp as the notice date. Release the hold only on `finance-manager` approval.
 - **Deferred revenue:** when billing upfront for multi-month service on accrual accounting, flag the deferred-revenue period for [FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md).
 
 ### Quality checks
@@ -745,7 +746,7 @@ Buying approval limits (`Tier 1–3`) live in [OPS-SOP-001](https://github.com/e
 
 | Bill amount / type (matching `OPS-SOP-001` spend tiers) | Post-delivery bill sign-off | Payment release in bank |
 |---|---|---|
-| Within approved PO or contract up to *Tier 2* (*Limit 1*) | Budget owner (`line-manager` or `head-of-operations`) confirming receipt | `finance-manager` or `owner-ceo` (never anyone who entered/changed that supplier's bank details or prepared the bill) |
+| Within approved PO or contract up to *Tier 2* (*Limit 1*) | Budget owner (`line-manager` or `head-of-operations`) confirming receipt | `owner-ceo`, or `finance-manager` where the owner holds that role (never anyone who entered/changed that supplier's bank details or prepared the bill) |
 | Above *Tier 2* up to *Tier 3* (*Limit 2*), or unbudgeted spend | Budget owner **plus** `finance-manager` | `owner-ceo` (or bank dual approval) |
 | Above *Tier 3* (*Limit 2*), or new multi-year commitment | `owner-ceo` | Dual bank authorization where available |
 

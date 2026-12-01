@@ -20,7 +20,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 2. If it's missing, ask for only these, in one message: *who you sell to, what disqualifies a lead, and what you sell*. Proceed with what you get, and say which parts of the grade are uncertain as a result.
 
 ## Inputs
-- The lead: name, company, email or phone, source, and their message in their own words.
+- The lead: name, company, email or phone, source, and their message in their own words. A scored engagement MQL from marketing may have only a handoff note with an activity summary and topic theme, and no message.
 - CRM history for the company and contact, if a CRM connector is available.
 
 ## Steps
@@ -30,7 +30,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 2. **Research fit.** Compare industry, size, geography and the contact's role with the ICP. Use the enrichment connector or public sources (the company's website). Note what you couldn't verify.
 3. **Grade it.** Rate fit (strong / partial / none) and need (clear / unclear), and map them to A–D using the matrix in the SOP. Give one sentence of evidence for each rating.
 4. **Choose the route** with the SOP's decision rules.
-5. **Draft the first response.** Answer what they actually asked, in the business's tone, under about 120 words:
+5. **Draft the first response.** Answer what they actually asked, in the business's tone, under about 120 words. If the lead is a scored engagement MQL with no inquiry text, open around the problem or topic theme in the marketing handoff note. Never mention page-view counts or tracking behavior, and don't assume they asked a question:
    - A: offer two or three specific meeting times (from the calendar connector if available) or a booking link.
    - B: one or two qualifying questions plus a meeting offer.
    - C: a genuinely useful reply or resource, no meeting push; return to marketing nurture only where valid marketing consent or lawful basis exists.

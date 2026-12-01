@@ -352,8 +352,8 @@ Carries out steps 2, 4–6, 8 and 10 (and drafts return-to-work agendas for step
    - compare against accrued/available balance and handbook notice rules,
    - check overlapping team absences and list any coverage conflicts for the human `line-manager` to decide.
 3. **Draft notifications & coverage handoff (A1):** draft the approval/follow-up reply for the manager, a neutral calendar block titled **`Out of office`** (never write "Sick", "Doctor" or personal reasons on shared calendars), and—for leave longer than 3 days—a short handoff template (open tasks, backup owner, urgent contact).
-4. **Payroll input & return-to-work prep (A1):** if any leave days affect pay (e.g. approved unpaid days or HR-confirmed statutory pay tiers), draft a clean payroll input line for `payroll-administrator` containing **dates and pay tier only, zero medical details**. For employees returning from extended leave, draft a supportive live return-to-work check-in agenda for `line-manager` (step 9, A0) and an HRIS `Active` status / payroll resumption check for `hr-generalist` (step 10).
-5. **Act only at the allowed level (A2):** after a human approves the leave decision (or HR confirms return readiness), update the HR system balance or `Active` status, place the `"Out of office"` calendar block or send the confirmation email (A2) **only on explicit approval of that action**.
+4. **Payroll input & return-to-work prep (A1):** if any leave days affect pay (e.g. approved unpaid days or HR-confirmed statutory pay tiers), draft a clean payroll input line for `payroll-administrator` containing **dates and pay tier only, zero medical details**. For employees returning from extended leave, draft a supportive live return-to-work check-in agenda for `line-manager` (step 9, A0) and a draft HRIS `Active` status and payroll resumption note for `hr-generalist` (step 10, A1).
+5. **Act only at the allowed level (A2):** after a human approves the leave decision (or HR confirms return readiness), update the HR system balance, place the `"Out of office"` calendar block or send the confirmation email (A2) **only on explicit approval of that action**.
 
 ## Output format
 
@@ -798,7 +798,7 @@ An `employee` submits a leave request, reports an unplanned absence, mentions a 
 | 7 | Confirm statutory eligibility, notice/certification rules and job-protection rights (consulting `legal-counsel` as needed), set status to `On leave` for extended leave, and confirm terms in writing | head-of-people | A0 | Written leave confirmation |
 | 8 | Send pay-affecting dates and pay tier (e.g. full pay, statutory pay, unpaid) to `payroll-administrator` for [HR-SOP-009](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-009-payroll-change-preparation.md), with zero medical details | hr-generalist | A1 | Payroll leave input |
 | 9 | On return from extended or repeated absence, hold a supportive live return-to-work check-in: welcome back and confirm day-to-day workload and any HR-agreed phased return or adjustments | line-manager | A0 | Return-to-work check-in held |
-| 10 | Confirm any fitness-for-work or accommodation terms in restricted HR files (`HR-R`), restore `Active` status in the HR system, and notify `payroll-administrator` if pay resumes or changes | hr-generalist | A2 | `Active` status restored; payroll updated |
+| 10 | Record any HR-confirmed fitness-for-work or accommodation terms in restricted HR files (`HR-R`), draft the `Active` status restoration in the HR system, and draft the notice to `payroll-administrator` if pay resumes or changes | hr-generalist | A1 | `Active` status and payroll notice drafted |
 
 ### Leave routing matrix
 | Leave category | Who handles | What appears on team calendar |
@@ -836,7 +836,7 @@ Statutory leave and accommodation laws, such as the US Family and Medical Leave 
 Leave dates, type category, balance adjustments and pay-tier instructions in the HR system; any medical certificates or statutory forms stored strictly in restricted HR medical files separate from general personnel records, retained per local law.
 
 ### Agent notes
-[`process-leave-request`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/process-leave-request/SKILL.md) screens for immediate safety or self-harm crises first, classifies the leave type, flags any statutory/medical/protected leave (step 6, A0) for `hr-generalist` / `head-of-people` without recording medical details, checks accrued balance and coverage for routine PTO (step 2, A1), drafts coverage handoff notes, non-medical payroll inputs and return-to-work agendas (steps 5 and 8, A1), and applies approved HRIS/calendar updates, `Active` return status or confirmation messages only after explicit approval (steps 4 and 10, A2). Approving or denying leave (step 3), determining statutory eligibility (step 7) and holding live return check-ins (step 9) remain human actions.
+[`process-leave-request`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/process-leave-request/SKILL.md) screens for immediate safety or self-harm crises first, classifies the leave type, flags any statutory/medical/protected leave (step 6, A0) for `hr-generalist` / `head-of-people` without recording medical details, checks accrued balance and coverage for routine PTO (step 2, A1), drafts coverage handoff notes, non-medical payroll inputs and return-to-work agendas (steps 5 and 8, A1), and applies approved HRIS/calendar updates or confirmation messages only after explicit approval (step 4, A2), and drafts the `Active` status restoration and payroll notice (step 10, A1). Approving or denying leave (step 3), determining statutory eligibility (step 7) and holding live return check-ins (step 9) remain human actions.
 
 ## HR-SOP-008 Employee offboarding
 
@@ -890,7 +890,7 @@ Involuntary terminations, redundancies and severance agreements carry significan
 | Resignation letter alleges harassment, discrimination, unsafe conditions or constructive dismissal | Set `Legal or investigation hold: yes` and treat immediately as a mandatory escalation ([HR-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-005-policies-and-employee-questions.md)) alongside offboarding—routing only to the pre-named independent contact (`HR-2`), never to the person implicated, if `owner-ceo` or `head-of-people` is named | head-of-people, legal-counsel (or independent contact in HR-2) |
 | Jurisdiction requires same-day or 72-hour final pay | Trigger an immediate off-cycle payroll request with Finance | payroll-administrator, finance-manager |
 | Departing employee holds sole admin access to critical accounts or domains | Transfer ownership with IT *before* disabling the account | head-of-it |
-| Hardware is not returned within 5 business days of last day | Follow up in writing; escalate to HR and Legal before any fee action | head-of-people, legal-counsel |
+| Hardware is not returned within 5 business days of last day (starting point; set your own) | Follow up in writing; escalate to HR and Legal before any fee action | head-of-people, legal-counsel |
 
 ### Records
 Resignation or separation notice, completed offboarding checklist, `Legal or investigation hold` decision, IT revocation confirmation, equipment return receipt, final-pay instruction and exit interview notes in restricted HR storage, kept for the statutory post-employment retention period (or until any legal hold is lifted by `legal-counsel`).

@@ -554,7 +554,7 @@ console.log(`\nChecked ${roleIds.size} roles · ${counts.join(' · ')} · ${mdFi
 if (PENDING_DEPARTMENT_FIXES && gatedCountsByCheck.size > 0) {
   const byCheck = [...gatedCountsByCheck.entries()].map(([k, v]) => `${k}: ${v}`).join(', ');
   const byDept = [...gatedCountsByDept.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}: ${v}`).join(', ');
-  console.log(`Pending department fixes (PENDING_DEPARTMENT_FIXES = true) — by check: ${byCheck} · by department: ${byDept}`);
+  console.log(`Pending department fixes (PENDING_DEPARTMENT_FIXES = ${PENDING_DEPARTMENT_FIXES}) — by check: ${byCheck} · by department: ${byDept}`);
 }
 if (errors.length) {
   console.error(`\n✖ ${errors.length} error(s), ${warnings.length} warning(s)`);

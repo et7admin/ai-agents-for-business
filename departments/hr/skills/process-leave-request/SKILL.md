@@ -33,8 +33,8 @@ Carries out steps 2, 4–6, 8 and 10 (and drafts return-to-work agendas for step
    - compare against accrued/available balance and handbook notice rules,
    - check overlapping team absences and list any coverage conflicts for the human `line-manager` to decide.
 3. **Draft notifications & coverage handoff (A1):** draft the approval/follow-up reply for the manager, a neutral calendar block titled **`Out of office`** (never write "Sick", "Doctor" or personal reasons on shared calendars), and—for leave longer than 3 days—a short handoff template (open tasks, backup owner, urgent contact).
-4. **Payroll input & return-to-work prep (A1):** if any leave days affect pay (e.g. approved unpaid days or HR-confirmed statutory pay tiers), draft a clean payroll input line for `payroll-administrator` containing **dates and pay tier only, zero medical details**. For employees returning from extended leave, draft a supportive live return-to-work check-in agenda for `line-manager` (step 9, A0) and an HRIS `Active` status / payroll resumption check for `hr-generalist` (step 10).
-5. **Act only at the allowed level (A2):** after a human approves the leave decision (or HR confirms return readiness), update the HR system balance or `Active` status, place the `"Out of office"` calendar block or send the confirmation email (A2) **only on explicit approval of that action**.
+4. **Payroll input & return-to-work prep (A1):** if any leave days affect pay (e.g. approved unpaid days or HR-confirmed statutory pay tiers), draft a clean payroll input line for `payroll-administrator` containing **dates and pay tier only, zero medical details**. For employees returning from extended leave, draft a supportive live return-to-work check-in agenda for `line-manager` (step 9, A0) and a draft HRIS `Active` status and payroll resumption note for `hr-generalist` (step 10, A1).
+5. **Act only at the allowed level (A2):** after a human approves the leave decision (or HR confirms return readiness), update the HR system balance, place the `"Out of office"` calendar block or send the confirmation email (A2) **only on explicit approval of that action**.
 
 ## Output format
 
