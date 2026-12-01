@@ -16,18 +16,18 @@ Role IDs come from the [roles directory](../00-company-foundations/roles-directo
 
 **R** responsible (does the work) · **A** accountable (one per SOP; signs off) · **C** consulted (gives input before) · **I** informed (told after).
 
-| SOP | head-of-customer-success | support-lead | support-agent | customer-success-manager | onboarding-specialist | account-executive | sales-manager | finance-manager | head-of-operations | head-of-it | legal-counsel | head-of-sales | head-of-marketing | owner-ceo |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [001 Ticket intake & triage](sops/CS-SOP-001-ticket-intake-and-triage.md) | I | **A** | **R** | I |  |  |  |  |  | C | C |  |  |  |
-| [002 Ticket resolution & quality](sops/CS-SOP-002-ticket-resolution-and-response-quality.md) |  | **A** | **R** | I |  |  |  |  | C | C |  |  |  |  |
-| [003 Escalation & incidents](sops/CS-SOP-003-escalation-and-incident-communication.md) | **A** | **R** | C | I |  |  |  |  | C | C | C |  |  | I |
-| [004 Knowledge base maintenance](sops/CS-SOP-004-knowledge-base-maintenance.md) | I | **A / R** | **R** | I | C |  |  |  | C | C |  |  |  |  |
-| [005 New customer onboarding](sops/CS-SOP-005-new-customer-onboarding.md) | **A** | I |  | **R** | **R** | C |  | I | C | C |  |  |  |  |
-| [006 Customer health & check-ins](sops/CS-SOP-006-customer-health-and-check-ins.md) | **A** | C |  | **R** |  | I |  | C | C |  |  |  | I | I |
-| [007 Renewals & expansion](sops/CS-SOP-007-renewals-and-expansion.md) | **A** |  |  | **R** |  | C | C | C | I |  | C |  |  | C |
-| [008 Cancellations, refunds & churn save](sops/CS-SOP-008-cancellations-refunds-and-churn-save.md) | **A** | C |  | **R** |  |  |  | C | I | C | C | I |  | C |
+| SOP | head-of-customer-success | support-lead | support-agent | customer-success-manager | onboarding-specialist | account-executive | sales-manager | finance-manager | head-of-operations | project-manager | head-of-it | legal-counsel | head-of-sales | head-of-marketing | owner-ceo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [001 Ticket intake & triage](sops/CS-SOP-001-ticket-intake-and-triage.md) | I | **A** | **R** | I |  |  |  |  |  |  | C | C |  |  |  |
+| [002 Ticket resolution & quality](sops/CS-SOP-002-ticket-resolution-and-response-quality.md) |  | **A** | **R** | I |  |  |  |  | C |  | C |  |  |  |  |
+| [003 Escalation & incidents](sops/CS-SOP-003-escalation-and-incident-communication.md) | **A** | **R** | C | I |  |  |  |  | C |  | C | C |  |  | I |
+| [004 Knowledge base maintenance](sops/CS-SOP-004-knowledge-base-maintenance.md) | I | **A / R** | **R** | I | C |  |  |  | C |  | C |  |  |  |  |
+| [005 New customer onboarding](sops/CS-SOP-005-new-customer-onboarding.md) | **A** | I |  | **R** | **R** | C |  | I | C | C | C |  |  |  |  |
+| [006 Customer health & check-ins](sops/CS-SOP-006-customer-health-and-check-ins.md) | **A** | C |  | **R** |  | I |  | C | C |  |  |  |  | I | I |
+| [007 Renewals & expansion](sops/CS-SOP-007-renewals-and-expansion.md) | **A** |  |  | **R** |  | C | C | C | I |  |  | C |  |  | C |
+| [008 Cancellations, refunds & churn save](sops/CS-SOP-008-cancellations-refunds-and-churn-save.md) | **A** | C |  | **R** |  |  |  | C | I |  | C | C | I |  | C |
 
-Consulted roles outside the department are pulled in when the ticket or account triggers them: `head-of-it` for security alerts, bugs and offboarding data deletion; `head-of-operations` for service-delivery defects; `legal-counsel` for legal threats, regulator inquiries, contract redlines and privacy requests; `finance-manager` for payment status, non-standard terms and processing approved refunds or credits; `owner-ceo` for concessions or refunds above delegated limits.
+Consulted roles outside the department are pulled in when the ticket or account triggers them: `head-of-it` for security alerts, bugs and offboarding/DSAR data deletion; `head-of-operations` and `project-manager` for delivery planning inputs to customer kickoffs and service-delivery defects; `legal-counsel` for legal threats, regulator inquiries, contract redlines and contested or exempt privacy requests; `finance-manager` for payment status, non-standard terms and approving/processing refunds or credits; `owner-ceo` for concessions or refunds above delegated limits.
 
 ## How roles collapse in a small business
 
@@ -43,6 +43,6 @@ One person often wears three or four of these hats. Keep the RACI anyway: it tel
 ## Separation of duties
 
 - The person who **answers or resolves** a ticket does not **grade their own tickets** in weekly QA (`support-lead` or a peer reviews them; in a solo business, review a weekly sample with fresh eyes against the rubric).
-- The person who **conducts a churn-save or complaint conversation** does not **approve or execute a refund, credit or out-of-policy discount** above their written limit in `business-context.md`. Preparing the request and processing money in the billing system are separate steps (`finance-manager` or `owner-ceo` processes refunds).
+- The person who **conducts a churn-save or complaint conversation** does not **approve or execute a refund, credit or out-of-policy discount**. `head-of-customer-success` endorses commercial merits when required; `finance-manager` (up to the delegated limit in `business-context.md` CS-4 and section 8) or `owner-ceo` approves per [FIN-SOP-001](../finance/sops/FIN-SOP-001-customer-invoicing.md), and Finance executes in the billing tool after confirming no open chargeback exists. If an exception refund ever goes to a new or changed bank account, whoever enters or changes those bank details in the accounting or banking system must not approve or release the payment (in a business too small to separate them, the owner reviews every bank-detail change and approves the payment, with bank dual approval switched on where available).
 - **Identity verification** precedes any account change or data disclosure, and **access or security changes** require verified authorization plus human execution.
 - Agents never approve refunds, credits, discounts, contract changes or irreversible deletions. Approval is always a human action (see [governance](../00-company-foundations/governance-and-autonomy.md)).

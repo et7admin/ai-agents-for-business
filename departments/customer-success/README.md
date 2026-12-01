@@ -14,7 +14,7 @@ The agent side of the [Customer Support & Success manual](../../manual/customer-
 
 | Skill | SOP | Max autonomy | What it does |
 |---|---|---|---|
-| [`triage-ticket`](skills/triage-ticket/SKILL.md) | CS-SOP-001 | A3 | Checks identity requirements, duplicates and fraud signals; classifies category, scores P1–P4 priority and drafts routing + first response |
+| [`triage-ticket`](skills/triage-ticket/SKILL.md) | CS-SOP-001 | A2 | Checks identity requirements, duplicates and fraud signals; classifies category, scores P1–P4 priority and drafts routing + first response |
 | [`draft-support-reply`](skills/draft-support-reply/SKILL.md) | CS-SOP-002 | A3 | Troubleshoots against the knowledge base, drafts clear customer replies and internal notes, checks closing criteria and supports weekly QA |
 | [`escalate-issue`](skills/escalate-issue/SKILL.md) | CS-SOP-003 | A2 | Builds structured escalation briefs, runs timed major-incident customer updates and drafts blameless post-incident reviews |
 | [`write-kb-article`](skills/write-kb-article/SKILL.md) | CS-SOP-004 | A2 | Spots ticket gaps, checks for duplicates, drafts PII-free help articles and audits saved-reply macros |
@@ -23,7 +23,7 @@ The agent side of the [Customer Support & Success manual](../../manual/customer-
 | [`prep-renewal`](skills/prep-renewal/SKILL.md) | CS-SOP-007 | A2 | Works the 90/60/30-day renewal calendar, builds value summaries and within-policy renewal proposals, flags exceptions and briefs Sales on expansions |
 | [`handle-cancellation-request`](skills/handle-cancellation-request/SKILL.md) | CS-SOP-008 | A2 | Verifies cancellation authority, diagnoses churn drivers, prepares policy save options or clean offboarding, and builds human refund approval packets |
 
-"Max autonomy" is the highest level any step in the skill may ever reach. Every skill runs at **A1** (it drafts, you review and act) unless your `business-context.md` explicitly raises specific steps. Refunds, credits, out-of-policy pricing, contract signatures, access resets, legal responses and permanent deletions are always human actions. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
+"Max autonomy" is the highest level any step in the skill may ever reach. Every skill runs at **A1** (it drafts, you review and act) unless your `business-context.md` (section 8 and CS-A) explicitly raises specific steps. Refunds, credits, out-of-policy pricing, contract signatures, access resets, legal responses and permanent deletions are always human actions. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
 
 ## Install
 
@@ -39,7 +39,7 @@ claude plugin install business-customer-success@ai-agents-for-business
 
 ## Connectors
 
-The plugin ships **without** connectors switched on, because every business chooses its own helpdesk, CRM, knowledge base and billing tools. [`mcp.example.json`](mcp.example.json) lists verified remote MCP servers in Agent Plugins format. Copy only the servers you use into `mcp.json` (Agent Plugins tools) or your client's MCP settings, and connect billing tools with **read-only** permissions. (Claude Code uses `"type": "http"` where this file says `"streamable-http"`.) Full details and safety notes are in [tools-and-mcp.md](../../manual/customer-success/tools-and-mcp.md).
+The plugin ships **without** connectors switched on, because every business chooses its own helpdesk, CRM, knowledge base and billing tools. [`mcp.example.json`](mcp.example.json) lists verified remote MCP servers in Agent Plugins format. Copy only the servers you use into `mcp.json` (Agent Plugins tools) or your client's MCP settings, connect billing tools with **read-only** permissions, and never enable billing (`stripe`, `intuit-quickbooks`, `xero`) or e-signature (`docusign`) connectors for frontline `support-agent` sessions. (Claude Code uses `"type": "http"` where this file says `"streamable-http"`.) Full details and safety notes are in [tools-and-mcp.md](../../manual/customer-success/tools-and-mcp.md).
 
 ## Files
 

@@ -27,11 +27,11 @@
 
 Time from a customer ticket arriving to the first meaningful human (or approved agent) reply.
 
-- **Formula:** median(first substantive reply timestamp − ticket created timestamp) in business minutes, reported by priority (P1–P4)
+- **Formula:** median(first substantive reply timestamp − ticket created timestamp) in business minutes (or wall-clock minutes when 24/7 P1 coverage is promised), reported by priority (P1–P4)
 - **Unit:** minutes · **Better when:** lower · **Review:** weekly
 - **Owner:** [`support-lead`](../00-company-foundations/roles-directory.md#support-lead)
 - **Data source:** Helpdesk ticket created and first public agent reply timestamps
-- **Starter target:** Starting point to calibrate against your baseline — P1 under 15 minutes, P2 under 60 minutes, P3 under 240 business minutes (4 hours), P4 within 1 business day
+- **Starter target:** Starting point to calibrate against your baseline — P1 under 15 business minutes (30–60 business minutes for 1–15 person teams without dedicated on-call; wall-clock only if 24/7 P1 is promised), P2 under 60 business minutes, P3 under 240 business minutes (4 hours), P4 within 1 business day
 - **Pitfalls:** Auto-acknowledgement receipts do not count as a first response. Always slice by priority so fast P4 replies do not hide slow P1 responses.
 - **Used in:** [CS-SOP-001](sops/CS-SOP-001-ticket-intake-and-triage.md), [CS-SOP-003](sops/CS-SOP-003-escalation-and-incident-communication.md)
 
@@ -41,11 +41,11 @@ Time from a customer ticket arriving to the first meaningful human (or approved 
 
 Active business time taken to resolve a ticket from creation to a verified resolution.
 
-- **Formula:** median(resolved timestamp − ticket created timestamp − time in "Waiting on customer") in business hours, by priority
+- **Formula:** median(resolved timestamp − ticket created timestamp − time in "Waiting on customer") in business hours (or wall-clock hours when 24/7 P1 coverage is promised), by priority
 - **Unit:** hours · **Better when:** lower · **Review:** weekly
 - **Owner:** [`support-lead`](../00-company-foundations/roles-directory.md#support-lead)
 - **Data source:** Helpdesk ticket status history and timestamps
-- **Starter target:** Starting point to calibrate — P1 under 4 hours, P2 under 8 business hours, P3 under 24 business hours, P4 under 40 business hours
+- **Starter target:** Starting point to calibrate — P1 under 4 business hours (wall-clock if 24/7 P1 is promised), P2 under 8 business hours, P3 under 24 business hours, P4 under 40 business hours
 - **Pitfalls:** Parking tickets in "Waiting on customer" without asking a clear question artificially pauses the timer. Audit status transitions during weekly QA.
 - **Used in:** [CS-SOP-001](sops/CS-SOP-001-ticket-intake-and-triage.md), [CS-SOP-002](sops/CS-SOP-002-ticket-resolution-and-response-quality.md), [CS-SOP-003](sops/CS-SOP-003-escalation-and-incident-communication.md), [CS-SOP-004](sops/CS-SOP-004-knowledge-base-maintenance.md)
 
@@ -53,14 +53,14 @@ Active business time taken to resolve a ticket from creation to a verified resol
 
 ### CS-KPI-003 SLA compliance rate
 
-Share of resolved tickets that met both the first-response target and the resolution target for their assigned priority.
+Share of tickets resolved in the period (plus any still-open tickets that breached an SLA target in the period) that met both the first-response target and the resolution target for their assigned priority.
 
-- **Formula:** resolved tickets meeting both FRT and TTR targets ÷ total resolved tickets in the period × 100
+- **Formula:** resolved tickets in the period meeting both FRT and TTR targets ÷ (total resolved tickets in the period + currently open tickets that breached FRT or TTR in the period) × 100
 - **Unit:** percent · **Better when:** higher · **Review:** weekly
 - **Owner:** [`support-lead`](../00-company-foundations/roles-directory.md#support-lead)
 - **Data source:** Helpdesk SLA policy logs by ticket priority
 - **Starter target:** Starting point to calibrate — 90% or higher overall, and 95% or higher on P1 and P2 tickets
-- **Pitfalls:** Reclassifying urgent tickets to a lower priority right before a deadline games the number. Review priority downgrades in weekly QA.
+- **Pitfalls:** Reclassifying urgent tickets to a lower priority right before a deadline games the number, and dividing only by resolved tickets hides overdue open backlog. Review priority downgrades and open breached tickets in weekly QA.
 - **Used in:** [CS-SOP-001](sops/CS-SOP-001-ticket-intake-and-triage.md), [CS-SOP-003](sops/CS-SOP-003-escalation-and-incident-communication.md)
 
 <a id="cs-kpi-004"></a>
@@ -143,7 +143,7 @@ Calendar days from the closed-won Sales handoff to the customer achieving their 
 - **Unit:** days · **Better when:** lower · **Review:** monthly
 - **Owner:** [`onboarding-specialist`](../00-company-foundations/roles-directory.md#onboarding-specialist)
 - **Data source:** CRM or onboarding tracker dates from SAL-SOP-006 and CS-SOP-005
-- **Starter target:** Starting point to calibrate — under 14 days for standard self-serve or SMB setups, or under 30 days for guided implementations; define per offer in business-context.md
+- **Starter target:** Starting point to calibrate — under 14 days for standard self-serve or SMB setups, or under 30 days for guided implementations; define per offer in business-context.md (CS-3)
 - **Pitfalls:** Defining "first value" as an internal task ("account created" or "kickoff held") rather than a real customer outcome masks stalled adoption.
 - **Used in:** [CS-SOP-005](sops/CS-SOP-005-new-customer-onboarding.md)
 
@@ -207,9 +207,9 @@ Percentage of recurring revenue retained from an existing customer cohort after 
 
 ### CS-KPI-014 Cancellation save rate
 
-Share of cancellation requests where the customer accepts a policy-compliant save option and remains an active paying customer 60 days later.
+Share of addressable cancellation requests from a cohort (excluding business closures and acquisitions) where the customer accepted a policy-compliant save option and remains an active paying customer 60 days later.
 
-- **Formula:** cancellation-request accounts active and paying 60 days after save agreement ÷ total cancellation requests worked × 100
+- **Formula:** addressable cancellation-request accounts from the cohort 60–90 days ago that accepted a save option and remain active and paying at day 60 ÷ total addressable cancellation requests (excluding business closures and acquisitions) in that same cohort × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`customer-success-manager`](../00-company-foundations/roles-directory.md#customer-success-manager)
 - **Data source:** Cancellation and save log from CS-SOP-008 reconciled with billing status at day 60
