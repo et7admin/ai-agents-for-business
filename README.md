@@ -1,106 +1,111 @@
 # AI Agents for Business
 
-**An open-source business operations manual, plus the AI agents that run it.**
+**A plain-English operations manual for small and mid-sized businesses, paired with AI skills that follow those written procedures step by step.**
 
-Each department has written procedures: roles, responsibilities, SOPs, workflows, KPIs, tools and connectors. Each department also ships as a portable agent plugin whose skills carry out those procedures step by step, and the human approval steps are built in. You can use the manual without any AI, or you can use the agents knowing exactly which written procedure they follow.
+If you run a business of 1 to 200 people, this repository gives you two things that work together or on their own:
+- **A written operations manual** for seven core departments—clear procedures (SOPs), who owns each step (RACI), handoffs between teams, and spreadsheet-ready KPIs. You can use the manual without any AI at all.
+- **On-demand AI skills and role assistants** built directly from those procedures. They run **interactively when you ask them** inside your chat app or AI tool (for example, *"draft a quote from these discovery notes"* or *"check this supplier bill against the PO"*). They are **not** unattended 24/7 background bots watching your inbox or bank account on their own.
 
-> **Status:** v0.1. Seven core departments are in: **60 SOPs, 101 KPIs, 66 skills and 23 role agents**. The specific legal statements flagged while drafting (52) were fact-checked against primary sources, and 16 were corrected. This is still general guidance: check SOPs that touch law with a professional in your jurisdiction. See the [roadmap](ROADMAP.md).
+**Draft by default, human on every high-stakes step.** Every skill starts at **A1 (draft only)**: the agent prepares the email, checklist, report or form update, and a person reviews and sends or applies it. Eight **hard stops** are never automated under any setting: signing contracts, moving money, pricing outside policy, people decisions (hiring, firing, pay, ratings), legal or regulatory commitments, irreversible deletion, changing access or security settings, and first contact with executives, press, investors or regulators. See [governance and autonomy](manual/00-company-foundations/governance-and-autonomy.md).
+
+> **Status:** v0.2. Seven core departments are live: **60 SOPs, 101 KPIs, 66 skills and 23 role agents**. An eight-panel domain and safety audit with independent file-by-file verification and primary-source fact-checking of flagged legal and technical claims was completed for v0.2 (see [CHANGELOG.md](CHANGELOG.md)). Live MCP endpoints are drawn from documented vendor configs and have not been end-to-end integration-tested across every tenant, and nothing here is legal, tax or employment advice—have a qualified professional in your jurisdiction review regulated procedures before adopting them. See the [roadmap](ROADMAP.md).
 
 ---
 
 ## Why this exists
 
-Most "AI agents for business" collections are lists of prompts. They tell a model to *act like* a sales rep. They don't say what the sales process is, who owns each step, what must be approved, or how success is measured.
+Most "AI agents for business" collections are lists of prompts. They tell a model to *act like* a sales rep or an HR manager, without saying what the process is, who approves exceptions, where one department hands work to the next, or how results are measured.
 
-This repo starts from how a well-run business actually operates:
+This repo starts from how a well-run small business actually operates:
 
 | Layer | What it gives you | Where it lives |
 |---|---|---|
 | **Operations manual** | Department charters, roles and RACI, numbered SOPs, workflows, KPIs, tool stacks | [`manual/`](manual/) |
-| **Agent plugins** | Skills that carry out each SOP, role agents that coordinate them, connector configs | [`departments/`](departments/) |
+| **Agent plugins** | Skills mapped to exact SOP steps, role agents that coordinate them, optional connector configs | [`departments/`](departments/) |
+| **Chat-app packs** | Ready-to-paste role instructions and knowledge bundles for non-technical chat tools | [`packs/`](packs/) |
+| **Governance** | Autonomy levels (`A0`–`A3`), eight hard stops, kill switch, [agent-incident playbook](manual/00-company-foundations/agent-incidents.md) | [`manual/00-company-foundations/`](manual/00-company-foundations/) |
 | **Vertical overlays** | Industry-specific SOPs, compliance rules and KPIs layered on top of the departments | [`verticals/`](verticals/) *(planned)* |
-| **Governance** | Autonomy levels (what an agent may do on its own and what needs a human), hard stops, audit rules | [`manual/00-company-foundations/`](manual/00-company-foundations/) |
 
-Every skill names the SOP it carries out, and every SOP step is tagged with the most an agent may do at that step. That link is what makes the agents trustworthy enough to use in a real business.
+Every skill names the exact SOP steps it carries out (`metadata.sop_steps`), and its autonomy ceiling cannot exceed those steps.
 
-**Tool skills vs. process skills.** Software vendors now ship skills inside their own connectors that teach an agent *how to use their tool* (how to update a deal in a given CRM, say). This repo ships the layer above: *how to run the department*, meaning which deals to work on, what must be approved, and what good looks like. The two work together. Our skills name capabilities ("the CRM") and leave tool mechanics to the vendor's skills and connectors.
+**Tool skills vs. process skills.** Software vendors ship skills inside their connectors that teach an agent *how to click or call their product*. This repo ships the layer above: *how to run the department*—which work comes first, what checks prevent fraud or mistakes, and who signs off. Our skills name capabilities ("the CRM", "the accounting system") so they work whether you use HubSpot, Xero, Microsoft 365 or a spreadsheet.
 
 ## Departments
 
 | Department | Manual | Agent plugin | SOPs | Skills | Agents | Status |
 |---|---|---|---|---|---|---|
-| Company foundations | [manual](manual/00-company-foundations/) | — | — | — | — | ✅ v0.1 |
-| Sales | [manual](manual/sales/) | [`business-sales`](departments/sales/) | 8 | 10 | 4 | ✅ v0.1 (reference) |
-| Marketing | [manual](manual/marketing/) | [`business-marketing`](departments/marketing/) | 8 | 9 | 3 | ✅ v0.1 |
-| Customer Support & Success | [manual](manual/customer-success/) | [`business-customer-success`](departments/customer-success/) | 8 | 8 | 3 | ✅ v0.1 |
-| HR / People | [manual](manual/hr/) | [`business-hr`](departments/hr/) | 9 | 10 | 3 | ✅ v0.1 |
-| IT | [manual](manual/it/) | [`business-it`](departments/it/) | 9 | 10 | 3 | ✅ v0.1 |
-| Finance & Accounting | [manual](manual/finance/) | [`business-finance`](departments/finance/) | 9 | 9 | 4 | ✅ v0.1 |
-| Operations | [manual](manual/operations/) | [`business-operations`](departments/operations/) | 9 | 10 | 3 | ✅ v0.1 |
+| Company foundations | [manual](manual/00-company-foundations/) | — | — | — | — | ✅ v0.2 |
+| Sales | [manual](manual/sales/) | [`business-sales`](departments/sales/) | 8 | 10 | 4 | ✅ v0.2 (reference) |
+| Marketing | [manual](manual/marketing/) | [`business-marketing`](departments/marketing/) | 8 | 9 | 3 | ✅ v0.2 |
+| Customer Support & Success | [manual](manual/customer-success/) | [`business-customer-success`](departments/customer-success/) | 8 | 8 | 3 | ✅ v0.2 |
+| HR / People | [manual](manual/hr/) | [`business-hr`](departments/hr/) | 9 | 10 | 3 | ✅ v0.2 |
+| IT | [manual](manual/it/) | [`business-it`](departments/it/) | 9 | 10 | 3 | ✅ v0.2 |
+| Finance & Accounting | [manual](manual/finance/) | [`business-finance`](departments/finance/) | 9 | 9 | 4 | ✅ v0.2 |
+| Operations | [manual](manual/operations/) | [`business-operations`](departments/operations/) | 9 | 10 | 3 | ✅ v0.2 |
 | Legal & Compliance, Procurement, Product, Executive | — | — | — | — | — | Later |
 
-Departments link to each other where the work hands over. For example, Sales' closed-deal handoff feeds Customer Success onboarding, Operations project kickoff and Finance invoicing, and HR offboarding triggers IT access removal. Each SOP lists these in its `related_sops`.
+Departments connect where work crosses teams: Sales' closed-deal handoff feeds Customer Success onboarding, Operations delivery planning and Finance invoicing; Operations purchase requests flow through IT security review (for software or data) to supplier setup and Finance bill matching; and HR joiner, mover and leaver notices drive IT access changes.
 
-## Three ways to use it
+## Three ways to use it today
 
-**1. As a manual (no AI needed).** Copy the SOPs, RACI charts and KPI definitions into your own wiki or handbook and adapt them. Start with [company foundations](manual/00-company-foundations/), then the department you need.
+**1. As a plain operations manual (no AI or code needed).** Read the procedures right here on GitHub, or click **Code → Download ZIP** and copy the SOPs, RACI charts and KPI tables into your company wiki or handbook. Start with [company foundations](manual/00-company-foundations/), then pick the department that hurts most today.
 
-**2. In an AI agent tool** (Claude Code, Codex, Cursor, GitHub Copilot, VS Code and others that support [Agent Skills](https://agentskills.io) and [Agent Plugins](https://agent-plugins.org)).
+**2. In a chat app — no code needed** (Claude Projects, ChatGPT custom GPTs, Microsoft Copilot agents). Open [`packs/`](packs/) and choose a role folder: paste `INSTRUCTIONS.md` into the project or GPT instructions, and upload `KNOWLEDGE.md` plus your filled-in `business-context.md` as knowledge files.
+
+**3. In an AI agent tool** (Claude Code, Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI and others supporting [Agent Skills](https://agentskills.io) and [Agent Plugins](https://agent-plugins.org)).
 
 Claude Code:
 
 ```bash
 claude plugin marketplace add et7admin/ai-agents-for-business
 claude plugin install business-sales@ai-agents-for-business
-# and any of: business-marketing, business-customer-success, business-hr,
-#             business-it, business-finance, business-operations
+# plus any of: business-marketing, business-customer-success, business-hr,
+#              business-it, business-finance, business-operations
 ```
 
-Other tools: copy `departments/<department>/skills/` into the skills folder your tool reads (for example `.agents/skills/` or `.claude/skills/`). See [getting started](docs/getting-started.md).
+Other tools: copy `departments/<department>/skills/` into your tool's skills folder (such as `.agents/skills/` or `.claude/skills/`). Full macOS/Linux and Windows PowerShell commands are in [getting started](docs/getting-started.md).
 
-**3. In a chat app** (Claude Projects, ChatGPT custom GPTs, Microsoft Copilot agents). Each role agent is also built as a pack in [`packs/`](packs/): paste `INSTRUCTIONS.md` into the project or GPT instructions, and upload `KNOWLEDGE.md` plus your business context file as knowledge.
-
-**4. Coming: as one connector URL.** MCP servers can now serve skills directly ([Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview)). We plan a server that publishes every department's skills, so a business adds one connector and gets updates automatically. See the [roadmap](ROADMAP.md#phase-2-skills-over-mcp-server).
+**Coming next — one connector URL:** MCP servers can publish skills directly ([Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview)). Phase 2 on the [roadmap](ROADMAP.md#phase-2-skills-over-mcp-server) adds a read-only server so teams can subscribe to skills from a single URL.
 
 ### Tell the agents about your business
 
-Copy [`templates/business-context.md`](templates/business-context.md), fill it in (what you sell, who you sell to, pricing rules, tone, tools, approval limits) and keep it where your agents can read it. Every skill reads it first, so the same agents fit a 3-person agency and a 300-person distributor.
+Copy [`templates/business-context.md`](templates/business-context.md) to a private file named `business-context.md` outside any public repo, fill in what you sell, your roles, tools and approval limits, and paste in the `templates/business-context/<dept>.md` sections you use. Keep confidential details (pay bands, break-glass accounts, bank details and cash floors) in a separate role-restricted `business-context.restricted.md`—never in shared chat projects. Every skill reads `business-context.md` first, so the same procedures fit a 3-person agency and a 150-person distributor.
 
 ## Design principles
 
-1. **Manual first.** Agents carry out documented procedures. They don't make up a process.
-2. **Humans approve what matters.** Every SOP step has an autonomy level, from `A0` (observe only) to `A3` (act within set limits). Some actions are never automated: signing contracts, moving money, changing prices outside policy. See [governance](manual/00-company-foundations/governance-and-autonomy.md).
-3. **Vendor-neutral.** Written once in open formats (Agent Skills `SKILL.md` and Agent Plugins `plugin.json`/`mcp.json`), then built for specific tools. Skills refer to *capabilities* such as "CRM" or "email", not to products, so they work with HubSpot, Salesforce, Pipedrive or a spreadsheet.
-4. **Works without connectors.** Each skill runs with whatever the user can paste or upload. Connectors (MCP servers) make it faster, not possible.
-5. **Measurable.** Every SOP links to KPIs with formulas, data sources and owners.
+1. **Manual first.** Agents carry out documented procedures. They don't invent a process on the fly.
+2. **Humans approve what matters.** Every SOP step has an autonomy ceiling (`A0`–`A3`), starting at `A1` by default, with connector confirmations for `A2`, rate caps and system-log review for `A3`, a kill switch, and eight non-negotiable [hard stops](manual/00-company-foundations/governance-and-autonomy.md#hard-stops).
+3. **Vendor-neutral.** Written once in open formats (Agent Skills `SKILL.md` and Agent Plugins `plugin.json`/`mcp.example.json`), then built for specific tools.
+4. **Works without connectors.** Every skill works from pasted text or uploaded files when no MCP connector is attached.
+5. **Measurable.** Every SOP links to KPIs with spreadsheet-ready formulas, data sources, starter-target caveats and anti-gaming notes.
 
 ## Repository layout
 
 ```
 manual/                     Business operations manual (plain Markdown)
-  00-company-foundations/   Governance, autonomy levels, roles directory, numbering
-  sales/                    Charter, roles & RACI, SOPs, workflows, KPIs, tools & MCP
+  00-company-foundations/   Governance, agent incidents, roles directory, operating rhythm
+  <dept>/                   Charter, roles & RACI, SOPs, workflows, KPIs, tools & MCP
 departments/                One Agent Plugin per department
-  sales/
+  <dept>/
     plugin.json             Agent Plugins 1.0 manifest
     mcp.example.json        Connector options to copy (none are switched on by default)
-    skills/<skill>/SKILL.md Agent Skills, each tied to an SOP
+    skills/<skill>/SKILL.md Agent Skills, each mapped to SOP steps
     agents/<role>.md        Role agents that coordinate the skills
     .claude-plugin/         Generated Claude Code adapter (do not edit)
 packs/                      Generated copy-paste packs for chat apps (do not edit)
-templates/                  Templates for SOPs, KPIs, skills, agents, business context
-schemas/                    JSON Schemas for SOP, KPI, skill and agent metadata
-scripts/                    validate.mjs, build.mjs
+templates/                  Templates for SOPs, KPIs, skills, agents and business context
+schemas/                    Closed JSON Schemas for SOP, KPI, role, skill and agent files
+scripts/                    validate.mjs, build.mjs, lib.mjs
 docs/                       Architecture, getting started, authoring guide
 ```
 
 ## Contributing
 
-Contributions are welcome, especially from people who have run these functions in a real business. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/authoring-guide.md](docs/authoring-guide.md). Every pull request is checked with `npm run validate`.
+Contributions are welcome, especially from people who have run these functions in a real business. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/authoring-guide.md](docs/authoring-guide.md). Every pull request runs `npm run check`.
 
 ## Disclaimer
 
-This repo gives general operational guidance, not legal, tax, financial or employment advice. Check SOPs that touch regulated areas (employment law, privacy, payments, contracts) with a qualified professional in your jurisdiction before you adopt them. You are responsible for what your agents do. Start at low autonomy levels and raise them only when the results earn it.
+This repo gives general operational guidance, not legal, tax, financial or employment advice. Check SOPs that touch regulated areas (employment law, privacy, marketing consent, workplace safety, payments, contracts) with a qualified professional in your jurisdiction before you adopt them. You are responsible for what your agents do. Start at `A1` and raise autonomy only when the results earn it.
 
 ## License
 

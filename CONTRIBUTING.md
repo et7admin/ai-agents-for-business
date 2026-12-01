@@ -9,33 +9,33 @@ Thanks for helping. The most valuable contributions come from people who have ac
 - **Add or improve a skill** that carries out an existing SOP.
 - **Build a new department** from the Sales reference (open an issue first so work isn't duplicated).
 - **Propose a vertical overlay** for your industry.
-- **Report a problem:** an agent instruction that's unsafe, vague or wrong.
+- **Report a problem:** an agent instruction that's unsafe, vague or wrong (for security or prompt-injection vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening a public issue).
 
 ## Ground rules
 
 1. **Manual first.** A new skill must carry out an SOP. If the SOP doesn't exist, write it first, in the same pull request.
-2. **Every SOP step has an autonomy level** (`A0`–`A3`) and none exceeds the SOP's `max_autonomy`. See [governance](manual/00-company-foundations/governance-and-autonomy.md).
-3. **Never automate a hard stop** (signing, moving money, pricing outside policy, hiring or firing decisions, legal commitments).
-4. **Vendor-neutral.** Skills name capabilities ("CRM", "email", "calendar"), not products. Product-specific tips go in a department's `tools-and-mcp.md`.
-5. **Works without connectors.** Each skill must describe what to do when no connector is available (ask the user to paste or upload).
-6. **No real data.** No real customer names, emails, phone numbers or deal figures in examples. Use clearly fictional ones.
-7. **No invented statistics.** Starter KPI targets are labeled as starting points to calibrate, not as industry benchmarks, unless a source is cited.
-8. **Don't edit generated files:** `departments/*/.claude-plugin/`, `departments/*/skills/*/references/`, `.claude-plugin/marketplace.json`, `packs/`, `manual/*/kpis.md` and `manual/00-company-foundations/roles-directory.md`. Run `npm run build` instead.
+2. **Step-level autonomy parity.** Every SOP step has an autonomy level (`A0`–`A3`) at or below `max_autonomy`. Every skill declares `metadata.sop_steps` (for example `"FIN-SOP-003: 1-5, 7"`), sets `metadata.autonomy` to the highest autonomy among those listed steps, and never offers higher autonomy in prose than the SOP step allows. See [governance](manual/00-company-foundations/governance-and-autonomy.md).
+3. **Never automate a hard stop** (signing or accepting terms, moving money, pricing outside policy, people decisions, legal/regulatory statements, irreversible deletion, changing access/security settings, or speaking in a new executive/press/investor/regulator channel). See [hard stops](manual/00-company-foundations/governance-and-autonomy.md#hard-stops).
+4. **RACI parity.** Every role in an SOP's step table must appear in its frontmatter `raci`, and `manual/<dept>/roles-and-raci.md` must match each SOP's frontmatter `raci` (`**A**`, `**R**`, `**A / R**`, `C`, `I`).
+5. **Business context and restricted data.** Core company fields live in `templates/business-context.md` (sections `1`–`10`) and department fields live in `templates/business-context/<dept>.md` (`<CODE>-N` and `<CODE>-A`). Confidential fields go under `<CODE>-R` for `business-context.restricted.md`—never in the shared file. Skills with `documents` capability must include the standard `**Sensitive documents:**` guardrail, and skills at `A2`/`A3` must include the standard `**Approvals:**` guardrail.
+6. **Vendor-neutral.** Skills name capabilities ("the CRM", "the accounting system"), not products. Product-specific tips go in a department's `tools-and-mcp.md`.
+7. **Works without connectors.** Each skill must describe what to do when no connector is available (ask the user to paste or upload).
+8. **No real data or invented statistics.** Use fictional examples only (`Northwind Supply`, `Jordan Lee`). Starter KPI targets are labeled as starting points to calibrate, not industry benchmarks, unless a primary source is cited.
+9. **Closed schemas and generated files.** All schemas enforce `additionalProperties: false`. Never hand-edit generated files: `departments/*/.claude-plugin/`, `departments/*/skills/*/references/`, `.claude-plugin/marketplace.json`, `packs/`, `manual/*/kpis.md` and `manual/00-company-foundations/roles-directory.md`. Run `npm run check` instead.
 
 ## Workflow
 
 ```bash
 npm install
-npm run validate   # schemas, ID references, autonomy rules, links
-npm run build      # regenerate adapters, packs and KPI tables
+npm run check      # runs `npm run build` and `npm run validate`
 ```
 
 Open a pull request with:
 - what you changed and why,
-- which SOPs, skills and KPIs it touches,
+- which SOPs, skills, RACI rows, business-context sections and KPIs it touches,
 - for new or changed SOPs, a short note on where the practice comes from (your experience, a cited source).
 
-CI runs `npm run validate` and checks that `npm run build` leaves no uncommitted changes.
+CI runs `npm run build`, checks that generated files have no uncommitted diffs, and runs `npm run validate`.
 
 See the [authoring guide](docs/authoring-guide.md) for file formats, IDs and writing style.
 

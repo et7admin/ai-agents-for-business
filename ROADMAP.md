@@ -19,8 +19,8 @@ A small, stateless MCP server in `servers/skills-mcp/` that serves every departm
 
 Status of the extension (checked 2026-11-24): public beta in Claude and Claude Code. On by default for Pro, Max and Ultra; Team needs an admin to enable it; Enterprise is coming soon. SDK and other-client support is still in progress, so the plugin, skill folders and chat packs remain the main ways to install.
 
-## Phase 3: Core departments ✅ v0.1 done (2026-11-25)
-Built from the Sales reference against the [authoring guide](docs/authoring-guide.md). Each department was drafted in its own branch. A reviewer then checked its scope, safety rules and validation, and fact-checked every specific legal statement the drafts flagged against primary sources (52 checked, 16 corrected, none wrong).
+## Phase 3: Core departments and cross-department hardening ✅ v0.2 done (2026-12-01)
+Built from the Sales reference against the [authoring guide](docs/authoring-guide.md), then audited across eight domain and safety panels with independent file-by-file verification and primary-source fact-checking (see [CHANGELOG.md](CHANGELOG.md)).
 
 | Department | Prefix | SOPs | Highlights |
 |---|---|---|---|
@@ -31,13 +31,16 @@ Built from the Sales reference against the [authoring guide](docs/authoring-guid
 | [Finance & Accounting](manual/finance/) | `FIN` | 9 | Invoicing, collections, bills and payment runs (bank-change fraud controls), expenses, reconciliation, close, budget, 13-week cash, tax calendar |
 | [Operations](manual/operations/) | `OPS` | 9 | Purchasing, suppliers, project intake and change control, capacity, inventory, quality, facilities and safety, SOP change requests |
 
+Closed in v0.2:
+- [x] Core + per-department sections in [`templates/business-context.md`](templates/business-context.md) and `templates/business-context/<dept>.md`, with confidential fields separated into `business-context.restricted.md`
+- [x] Cross-department daily, weekly, monthly, quarterly and annual rows in the [operating rhythm](manual/00-company-foundations/operating-rhythm.md)
+- [x] Agent-governance hardening (system-log audit rule, tool scoping, A3 rate caps, kill switch and [agent incidents](manual/00-company-foundations/agent-incidents.md)), step-level validator checks, issue templates, `CODEOWNERS` and `CHANGELOG.md`
+
 Next for these departments:
-- [ ] Department sections in `templates/business-context.md` (finance approval thresholds, HR jurisdictions, IT provider and identity-verification method, marketing lead stages)
-- [ ] Cross-department rows in the [operating rhythm](manual/00-company-foundations/operating-rhythm.md) (month-end close, health reviews, access reviews)
-- [ ] Field testing with real small businesses and an issue template for practitioner feedback
+- [ ] Field testing with real small businesses and iterating from practitioner feedback
 
 ## Phase 4: Remaining departments
-Legal & Compliance (`LEG`), Procurement (`PRC`), Product (`PRD`), Executive / Strategy (`EXE`).
+Legal & Compliance (`LEG`), Procurement (`PRC` — extending Operations' everyday purchasing and vendor onboarding in `OPS-SOP-001` and `OPS-SOP-002` with strategic sourcing, RFPs and contract lifecycle workflows for larger buyers), Product (`PRD`), Executive / Strategy (`EXE`).
 
 ## Phase 5: Vertical overlays
 Overlays add or override SOPs, compliance rules, KPIs and tools for an industry without forking the departments. Candidates, ranked by demand and how much regulation they carry:
@@ -54,7 +57,8 @@ Overlays add or override SOPs, compliance rules, KPIs and tools for an industry 
 - Agencies and professional services
 
 ## Phase 6: Distribution
-- Documentation site
-- Versioned releases and changelog
-- Listings in plugin marketplaces and skill directories
-- Example runtime: one end-to-end coded agent in `examples/` for teams that want to self-host
+- [x] Changelog (`CHANGELOG.md`)
+- [ ] Tagged releases and automated release notes
+- [ ] Documentation site
+- [ ] Listings in plugin marketplaces and skill directories
+- [ ] Example runtime: one end-to-end coded agent in `examples/` for teams that want to self-host

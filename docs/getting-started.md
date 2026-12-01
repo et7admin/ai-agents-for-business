@@ -2,59 +2,69 @@
 
 ## Step 1: Write your business context (10–20 minutes)
 
-Copy [`templates/business-context.md`](../templates/business-context.md) to a file named `business-context.md` and fill it in. Leave anything you don't know blank, and the agents will ask. Keep it private: it describes your business, and it never belongs in a public repo.
+1. Copy [`templates/business-context.md`](../templates/business-context.md) to a new file named **`business-context.md`**, and paste in the department files you use from `templates/business-context/<dept>.md` under section `10. Department settings`.
+2. Leave anything you don't know blank—agents will ask only when a task needs it.
+3. **Keep it private.** Store your filled-in `business-context.md` **outside any cloned copy of this repository** (for example in your own private company folder or working directory). As a safety net, `.gitignore` also ignores `business-context.md`, `business-context.local.md` and `business-context.restricted.md` if you ever place one inside a local clone.
+4. **Separate restricted details.** Confidential settings marked `<CODE>-R` in department templates (such as HR pay bands and individual pay, IT break-glass accounts, and Finance bank details or cash floors) belong in a separate **`business-context.restricted.md`** that only the named roles can open—never in the shared `business-context.md`, and **never** uploaded to a shared chat project or custom GPT.
 
 ## Step 2: Pick how you'll run the agents
 
-### Option A: Claude Code
+### Option A: Chat apps — no code needed (Claude Projects, ChatGPT, Microsoft Copilot)
+
+1. Download this repository (click **Code → Download ZIP** on GitHub, or browse online) and open [`packs/`](../packs/), then pick a department and role folder—for example [`packs/sales/account-executive/`](../packs/sales/account-executive/).
+2. Paste `INSTRUCTIONS.md` into the project / custom GPT / agent **instructions** (every pack is under 8,000 characters and includes all skill triggers and all eight company hard stops).
+3. Upload `KNOWLEDGE.md` and your filled-in `business-context.md` (plus any price list or handbook) as **knowledge files**. **Never** upload `business-context.restricted.md` to a shared project or custom GPT.
+
+### Option B: Claude Code
 
 ```bash
 claude plugin marketplace add et7admin/ai-agents-for-business
 claude plugin install business-sales@ai-agents-for-business
 ```
 
-Install only the departments you run: `business-marketing`, `business-customer-success`, `business-hr`, `business-it`, `business-finance` and `business-operations` are installed the same way.
+Install only the departments you run: `business-marketing`, `business-customer-success`, `business-hr`, `business-it`, `business-finance` and `business-operations` install the same way.
 
-Put `business-context.md` in your working folder. Skills load when they're relevant ("qualify this lead…", "prep me for my discovery call with…"), and role agents such as `account-executive` are available as subagents.
+Put `business-context.md` in your private working folder. Skills load on demand when you ask ("qualify this lead…", "prep me for my discovery call with…"), and role agents such as `account-executive` are available as subagents.
 
-### Option B: Other agent tools (Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI…)
+### Option C: Other agent tools (Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI…)
 
-These tools read Agent Skills from a skills folder. The exact folder depends on the tool (for example `.agents/skills/`, `.claude/skills/` or a user-level folder). Check your tool's docs.
+These tools read Agent Skills from a skills folder (such as `.agents/skills/`, `.claude/skills/` or a user-level skills directory—check your tool's docs). Download the ZIP from GitHub or clone the repo, then copy the skills you want:
 
+macOS / Linux:
 ```bash
 git clone https://github.com/et7admin/ai-agents-for-business
 cp -r ai-agents-for-business/departments/sales/skills/* <your-project>/.agents/skills/
 ```
 
+Windows (PowerShell):
+```powershell
+git clone https://github.com/et7admin/ai-agents-for-business
+Copy-Item -Recurse ai-agents-for-business\departments\sales\skills\* <your-project>\.agents\skills\
+```
+
 Tools that support Agent Plugins 1.0 can load `departments/sales/` directly as a plugin.
-
-### Option C: Chat apps (Claude Projects, ChatGPT, Microsoft Copilot)
-
-1. Open [`packs/sales/`](../packs/sales/) and pick a role folder, for example `account-executive/`.
-2. Paste `INSTRUCTIONS.md` into the project / GPT / agent **instructions** (it's under 8,000 characters).
-3. Upload `KNOWLEDGE.md` and your `business-context.md` (plus any price list or playbook) as **knowledge files**.
-
-Each pack is self-contained: the instructions define the role and its rules, and the knowledge file holds the skills and the full SOPs they follow.
 
 ## Step 3: Connect your tools (optional)
 
-Connectors let agents read and update your CRM, email and calendar directly. Each department lists the options in its `tools-and-mcp.md` (for Sales: [`manual/sales/tools-and-mcp.md`](../manual/sales/tools-and-mcp.md)). Copy the entries you use from [`departments/sales/mcp.example.json`](../departments/sales/mcp.example.json) into your tool's MCP settings and sign in.
+Connectors let agents read and update your CRM, email, helpdesk or accounting system directly. Without connectors everything still works: the agent asks you to paste or upload what it needs and returns clean text or tables to copy back.
 
-Without connectors everything still works: the agent asks you to paste or upload what it needs.
+Each department lists its options in `tools-and-mcp.md` (for Sales: [`manual/sales/tools-and-mcp.md`](../manual/sales/tools-and-mcp.md)). Copy only the servers your business actually uses from `departments/<dept>/mcp.example.json` into your tool's MCP config and sign in.
 
-Connect only what a role needs. Each department's `mcp.example.json` lists many options, and you should copy only the tools your business actually uses. Clients that support **tool search** load connector tools only when they're needed, so several connectors don't crowd the agent's context. Fewer connections are still safer.
+> **Claude Code `.mcp.json` note:** the `mcp.example.json` files follow the Agent Plugins 1.0 schema and set `"type": "streamable-http"` on remote servers. In Claude Code's `.mcp.json`, set `"type": "http"` for remote HTTP MCP servers (Claude Code also accepts `"streamable-http"` as an alias, whereas a URL entry with no `"type"` field is treated as `stdio` and skipped).
 
-**Approvals still apply.** Many connectors now show their own confirmation before an action ("send this email to 1 recipient?"). Answer it yourself. It counts as the approval for that one action, and never set anything up to answer it automatically. See [how approvals are collected](../manual/00-company-foundations/governance-and-autonomy.md#how-approvals-are-collected).
+Connect only what a role needs, and use per-skill tool scoping (`allowed-tools` or your platform's connector permissions) where supported so draft-only skills cannot call write tools.
+
+**Approvals still apply.** Many connectors show their own confirmation before an action ("send this email to 1 recipient?"). Answer it yourself—never set up a hook or setting to auto-confirm it. See [how approvals are collected](../manual/00-company-foundations/governance-and-autonomy.md#how-approvals-are-collected).
 
 ## Step 4: Start at low autonomy
 
-Run every skill at `A1` (the agent drafts, you send) for the first few weeks. Raise a step to `A2` or `A3` only when its output has been consistently right. See [governance and autonomy](../manual/00-company-foundations/governance-and-autonomy.md).
+Every skill starts at **`A1` (the agent drafts, you review and act)**. Keep new skills at `A1` for the first few weeks. Raise a step one level at a time only when its output has been consistently right, and record a per-hour/day rate cap whenever a step is raised to `A3`. See [governance and autonomy](../manual/00-company-foundations/governance-and-autonomy.md) and [agent incidents](../manual/00-company-foundations/agent-incidents.md).
 
 ## Rolling out to a team
 
-1. **One business context, owned by one person.** Keep the shared `business-context.md` in a place the team can read and only its owner can edit. Approval limits and autonomy settings live there.
-2. **Give each person the departments they work in.** A seller installs `business-sales`, a bookkeeper `business-finance`. The role agents match the roles in each department's RACI chart.
-3. **Let an admin authorize connectors once** where your AI tool supports it (some offer admin-managed sign-in for connectors, so people connect automatically). Each person then uses the access their own account already has, with no shared logins.
-4. **Least privilege.** Agents act with the permissions of the account they're connected through. Don't connect through admin or super-user accounts for everyday work. That matters most for IT, Finance and HR.
-5. **Review monthly at first.** Look at a sample of drafts and actions at A2 and A3 against the SOP's quality checks, and lower autonomy at once if something reached a customer, employee or supplier incorrectly.
+1. **One shared context, separate restricted files.** Keep the shared `business-context.md` somewhere the team can read and only its owner can edit, outside any public repo. Store confidential `<CODE>-R` parameters in `business-context.restricted.md` with access restricted to the named roles (`owner-ceo`, `head-of-people`, `head-of-it`, `finance-manager`).
+2. **Give each person the departments they work in.** A seller installs `business-sales`, a bookkeeper `business-finance`. Role agents match the roles in each department's RACI chart.
+3. **Let an admin authorize connectors once** where your AI platform supports it, so each person connects with their own individual account—never a shared login.
+4. **Least privilege.** Agents act with the permissions of the connected account. Never connect everyday agents through super-admin accounts, especially in IT, Finance and HR.
+5. **Audit from system logs and know your kill switch.** Review a sample of A2/A3 actions in your CRM, sent-mail or admin audit logs (not just the agent's own chat summary). If an agent acts wrongly, pull the [kill switch](../manual/00-company-foundations/governance-and-autonomy.md#stop-all-agents-kill-switch) and follow [agent incidents](../manual/00-company-foundations/agent-incidents.md).
 6. **Coming:** a single connector URL that serves every department's skills and keeps them up to date (see the [roadmap](../ROADMAP.md#phase-2-skills-over-mcp-server)).

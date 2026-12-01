@@ -3,6 +3,7 @@
   "$id": "https://github.com/et7admin/ai-agents-for-business/schemas/skill.schema.json",
   "title": "SKILL.md frontmatter (Agent Skills spec + this repo's metadata keys)",
   "type": "object",
+  "additionalProperties": false,
   "required": ["name", "description", "metadata"],
   "properties": {
     "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
@@ -12,10 +13,15 @@
     "allowed-tools": { "type": "string" },
     "metadata": {
       "type": "object",
-      "additionalProperties": { "type": "string" },
+      "additionalProperties": false,
       "required": ["sop", "department", "autonomy", "version"],
       "properties": {
         "sop": { "type": "string", "pattern": "^[A-Z]{2,3}-SOP-[0-9]{3}(, *[A-Z]{2,3}-SOP-[0-9]{3})*$" },
+        "sop_steps": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,3}-SOP-[0-9]{3}: *[0-9]+( *- *[0-9]+)?( *, *[0-9]+( *- *[0-9]+)?)*( *; *[A-Z]{2,3}-SOP-[0-9]{3}: *[0-9]+( *- *[0-9]+)?( *, *[0-9]+( *- *[0-9]+)?)*)*$",
+          "description": "Procedure steps this skill carries out or drafts for, e.g. 'FIN-SOP-003: 1-5, 7; FIN-SOP-005: 2'."
+        },
         "department": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "autonomy": { "enum": ["A0", "A1", "A2", "A3"] },
         "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },

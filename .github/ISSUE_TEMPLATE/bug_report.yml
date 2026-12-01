@@ -1,0 +1,46 @@
+name: Bug or accuracy report
+description: Report a broken link, build/validator defect, factual/legal inaccuracy or unsafe procedure/skill wording (use private Security Advisories for exploitable prompt-injection issues).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security note:** If this issue involves an exploitable prompt-injection path, an unsafe connector endpoint or leaked personal data, please report it privately via **Security → Report a vulnerability** instead of opening a public issue.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Company foundations / governance
+        - Sales (SAL)
+        - Marketing (MKT)
+        - Customer Support & Success (CS)
+        - HR / People (HR)
+        - IT (IT)
+        - Finance & Accounting (FIN)
+        - Operations (OPS)
+        - Templates / business-context
+        - Scripts / schemas / chat packs
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: Affected file(s)
+      placeholder: e.g. manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the line or describe the behavior, and explain why it causes a problem in practice.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: How should the procedure, skill, KPI or script work instead? Cite a primary source if proposing a legal or standards correction.
