@@ -40,12 +40,12 @@ Share of completed projects that achieved written customer or sponsor acceptance
 
 ### OPS-KPI-002 Time to kickoff
 
-Business days from closed-won handoff (or internal project approval) to holding the kickoff meeting.
+Business days from closed-won handoff (or internal project approval) to holding the customer kickoff (CS-SOP-005) or internal sponsor kickoff (OPS-SOP-003).
 
 - **Formula:** median(kickoff held date − handoff confirmed date) in business days for projects started in the period
 - **Unit:** days · **Better when:** lower · **Review:** monthly
 - **Owner:** [`project-manager`](../00-company-foundations/roles-directory.md#project-manager)
-- **Data source:** Handoff completion timestamps (SAL-SOP-006) and project tracker kickoff dates
+- **Data source:** Handoff completion timestamps (SAL-SOP-006) and kickoff dates (CS-SOP-005 / OPS-SOP-003)
 - **Starter target:** Starting point of 5 business days or fewer for standard services projects; calibrate to your delivery model
 - **Pitfalls:** Separate customer-caused scheduling delays (for example customer holidays) from internal capacity delays so you fix the right bottleneck.
 - **Used in:** [OPS-SOP-003](sops/OPS-SOP-003-project-intake-and-kickoff.md), [OPS-SOP-005](sops/OPS-SOP-005-capacity-and-scheduling.md)
@@ -152,14 +152,14 @@ Share of supplier orders or subcontractor milestones delivered on the agreed dat
 
 ### OPS-KPI-010 Stock-out rate
 
-For businesses that hold stock, the share of active stocked items that reached zero available stock during the period.
+For businesses that hold stock, the share of active stocked items that reached zero available stock on hand (on hand minus reserved, excluding unreceived open purchase orders) during the period.
 
-- **Formula:** active stocked SKUs hitting zero available stock in the period ÷ total active stocked SKUs × 100
+- **Formula:** active stocked SKUs hitting zero or negative available stock (on hand − reserved ≤ 0, excluding unreceived POs) in the period ÷ total active stocked SKUs × 100
 - **Unit:** percent · **Better when:** lower · **Review:** monthly
 - **Owner:** [`operations-coordinator`](../00-company-foundations/roles-directory.md#operations-coordinator)
 - **Data source:** Inventory system or stock ledger (OPS-SOP-006)
 - **Starter target:** Starting point under 2% for critical (Class A) items; skip if the business holds no stock
-- **Pitfalls:** Over-ordering hides stock-outs while tying up cash and creating dead stock. Review alongside obsolete stock and write-offs.
+- **Pitfalls:** Counting open unreceived POs as available stock hides empty shelves, while over-ordering ties up cash. Review alongside obsolete stock and write-offs.
 - **Used in:** [OPS-SOP-006](sops/OPS-SOP-006-inventory-and-reordering.md)
 
 <a id="ops-kpi-011"></a>
@@ -180,9 +180,9 @@ For businesses that hold stock, the share of cycle-counted items whose physical 
 
 ### OPS-KPI-012 First-time quality pass rate
 
-Share of project deliverables, service jobs or incoming goods that pass their quality checkpoint on the first review without rework.
+Share of project deliverables and service jobs that pass their pre-delivery quality checkpoint on the first review without rework (incoming supplier quality is tracked separately in OPS-KPI-009).
 
-- **Formula:** items passing quality check on first review ÷ total items checked in the period × 100
+- **Formula:** deliverables or service jobs passing pre-delivery quality check on first review ÷ total deliverables or service jobs checked in the period × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`head-of-operations`](../00-company-foundations/roles-directory.md#head-of-operations)
 - **Data source:** Quality checklists and non-conformance log (OPS-SOP-007)
@@ -214,7 +214,7 @@ Share of facilities, workplace and maintenance requests resolved within the targ
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`operations-coordinator`](../00-company-foundations/roles-directory.md#operations-coordinator)
 - **Data source:** Internal request log or ticketing tool (OPS-SOP-008)
-- **Starter target:** Starting point of 90% or more across P1–P3 requests
+- **Starter target:** Starting point of 100% same-day containment and escalation on P1 safety/urgent items, and 90% or more on P2–P3 requests (report P1 separately so routine tickets never hide a safety miss)
 - **Pitfalls:** Marking tickets resolved when a contractor is merely booked inflates the score. Close only when the requester or site check confirms completion.
 - **Used in:** [OPS-SOP-008](sops/OPS-SOP-008-facilities-and-internal-requests.md)
 

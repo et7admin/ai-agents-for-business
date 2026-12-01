@@ -16,7 +16,7 @@ The agent side of the [Operations manual](../../manual/operations/). Every skill
 |---|---|---|---|
 | [`prepare-purchase-request`](skills/prepare-purchase-request/SKILL.md) | OPS-SOP-001 | A2 | Checks budget and quote thresholds, compares supplier quotes, drafts approval requests, POs and AP handoffs |
 | [`review-supplier`](skills/review-supplier/SKILL.md) | OPS-SOP-002 | A1 | Tiers supplier risk, builds due diligence packs, flags contract/security/bank-fraud risks and scores renewals |
-| [`kick-off-project`](skills/kick-off-project/SKILL.md) | OPS-SOP-003 | A2 | Checks closed-won handoffs for gaps, builds project milestones and RAID logs, drafts kickoff agendas and summaries |
+| [`kick-off-project`](skills/kick-off-project/SKILL.md) | OPS-SOP-003 | A2 | Checks closed-won handoffs for gaps, builds delivery milestones and RAID logs, and prepares the delivery brief for the CS kickoff (`CS-SOP-005`) |
 | [`report-project-status`](skills/report-project-status/SKILL.md) | OPS-SOP-004 | A3 | Calculates burn vs baseline, suggests RAG status with evidence, updates RAID logs and drafts weekly or closure reports |
 | [`assess-change-request`](skills/assess-change-request/SKILL.md) | OPS-SOP-004 | A1 | Evaluates scope, timeline or deliverable asks against the baseline, quantifies impact and routes commercial changes to sales |
 | [`plan-capacity`](skills/plan-capacity/SKILL.md) | OPS-SOP-005 | A2 | Builds a 4–8 week capacity and utilization view, flags overloads and travel/skill conflicts, proposes rebalancing |
@@ -25,7 +25,7 @@ The agent side of the [Operations manual](../../manual/operations/). Every skill
 | [`handle-facilities-request`](skills/handle-facilities-request/SKILL.md) | OPS-SOP-008 | A3 | Screens for immediate danger first, triages workplace/maintenance requests and routes factual safety reports |
 | [`propose-sop-change`](skills/propose-sop-change/SKILL.md) | OPS-SOP-009 | A1 | Checks change evidence and hard-stop/RACI traceability, picks Patch/Minor/Major version bump and drafts SOP redlines |
 
-"Max autonomy" is the ceiling the skill may ever reach. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` raises specific steps—and hard stops (approving spend, placing orders, signing supplier contracts, committing customer scope/dates/price, approving write-offs, regulatory safety filings) always remain human. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
+"Max autonomy" is the ceiling the skill may ever reach. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` (`OPS-A`) raises specific steps—and hard stops (approving spend, placing orders, signing supplier contracts, committing customer scope/dates/price, approving write-offs, regulatory safety filings) always remain human. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
 
 ## Install
 

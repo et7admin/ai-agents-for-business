@@ -28,7 +28,7 @@ Skills in this department refer to **capabilities** (project tracker, procuremen
 | Procurement & spend requests | Spreadsheet PO log + accounting tool | Ramp, QuickBooks/Xero POs, Procurify | Procurify, Coupa, Zip, ERP purchasing |
 | Accounting (Finance-owned; Ops reads budgets/POs) | QuickBooks Online, Xero, Zoho Books, MYOB | QuickBooks Online, Xero, Zoho Books | NetSuite, Sage Intacct, Dynamics 365 |
 | Inventory *(if holding stock)* | Spreadsheet stock ledger, Shopify, Square | Shopify, Cin7, Katana, Zoho Inventory | NetSuite, Fishbowl, Cin7 |
-| Internal requests & maintenance | Shared inbox or Trello/Notion/Asana board | Jira Service Management, Zoho Desk, Linear, Monday | Jira Service Management, ServiceNow, Freshservice, CMMS tools |
+| Internal requests & maintenance | Shared inbox or Trello/Notion/Asana board *(routine P2–P3 only; keep injury/safety records in restricted storage)* | Jira Service Management, Zoho Desk, Linear, Monday | Jira Service Management, ServiceNow, Freshservice, CMMS tools |
 | Documents, wiki & e-signature | Google Drive, Microsoft 365, Notion, DocuSign | Notion, Confluence, Google Drive, SharePoint, DocuSign | SharePoint, Confluence, Box, DocuSign |
 
 ## Remote MCP servers

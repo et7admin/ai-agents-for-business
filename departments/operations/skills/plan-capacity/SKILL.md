@@ -4,9 +4,10 @@ description: Builds a rolling 4–8 week delivery capacity and crew schedule, ca
 license: MIT
 metadata:
   sop: OPS-SOP-005
+  sop_steps: "OPS-SOP-005: 1-5, 7"
   department: operations
   autonomy: A2
-  version: 0.1.0
+  version: 0.2.0
   capabilities: project-tracker, calendar, chat
 ---
 
@@ -15,18 +16,18 @@ metadata:
 Carries out **OPS-SOP-005 Capacity and scheduling**: [references/OPS-SOP-005-capacity-and-scheduling.md](references/OPS-SOP-005-capacity-and-scheduling.md). Uses its utilization target band, priority order and overtime/subcontractor guardrails.
 
 ## Before you start
-1. Read `business-context.md` if available: locations/time zones (section 1), team roles (section 6), target utilization cap (or use the SOP's **75–85%** starter band) and autonomy settings (section 8).
+1. Read `business-context.md` if available: locations/time zones (section 1), team roles (section 6), capacity unit, target utilization band and overtime limits (`OPS-3`, or use the SOP's **75–85%** starter band), and autonomy settings (`OPS-A`).
 2. Gather the team/crew roster (contracted hours, skills/certifications, leave and holidays), committed project/service hours over the next 4–8 weeks, and any tentative pipeline deals Sales wants sized. If missing, ask for the people/roles, their weekly hours + time off, and the work to fit in.
 
 ## Inputs
-- Staff or crew list: role, skills/tickets/certifications, contracted weekly hours, leave/holidays and non-project admin allowance (e.g. 15–20% if not stated).
+- Staff or crew list: role, skills/tickets/certifications, contracted weekly hours, leave/public holidays, mandatory training, and any fixed non-delivery management split (do not deduct a general admin percentage—the 75–85% target band already leaves 15–25% for admin, meetings and contingency).
 - Committed work: active projects, scheduled service visits, maintenance windows and travel/setup estimates for field jobs.
 - Tentative demand: new project intakes (`OPS-SOP-003`) or late-stage sales opportunities.
 
 ## Steps
-1. **Calculate net available hours** per person/crew per week: `contracted hours − leave/holidays − mandatory training − admin allowance`. Show your math.
+1. **Calculate available delivery hours** per person/crew per week: `contracted hours − leave/public holidays − mandatory training` (minus any fixed non-delivery management split recorded in `OPS-3`, matching `OPS-KPI-006`). Show your math.
 2. **Layer demand separately:**
-   - *Committed utilization* = `committed delivery hours (including field travel/setup) ÷ net available hours × 100`.
+   - *Committed utilization* = `committed delivery hours (including field travel/setup) ÷ available delivery hours × 100`.
    - *Committed + tentative utilization* = show separately so pipeline deals don't masquerade as signed work.
 3. **Spot every conflict and gap:**
    - Anyone booked above the sustainable utilization cap (e.g. > 85%).
@@ -38,7 +39,7 @@ Carries out **OPS-SOP-005 Capacity and scheduling**: [references/OPS-SOP-005-cap
    - Option B: draft an **overtime request** for `head-of-operations` / `line-manager` (noting hours, estimated cost and working-time check).
    - Option C: draft a **subcontractor request** naming an approved supplier (`OPS-SOP-002`), checking whether customer contract consent is required, and noting that `prepare-purchase-request` (`OPS-SOP-001`) must run before work starts.
 5. **Earliest-start guide for Sales:** state the earliest realistic kickoff/delivery week by role or service type based on committed load.
-6. **Act only at the allowed level.** Publishing an approved weekly schedule or posting the Sales lead-time note is **A2**: ask first. **Approving overtime, authorizing subcontractors and changing committed customer dates are human decisions (`A0`).**
+6. **Act only at the allowed level.** Publishing an approved weekly schedule or posting the Sales lead-time note (step 7) is **A2** (`OPS-A` or ask first). **Approving overtime, authorizing subcontractors and changing committed customer dates are human decisions (`A0`).**
 
 **Long-running connector work.** Pulling multi-week task and calendar data may run as a background task; wait for completion rather than re-triggering, and label any partial view clearly.
 
@@ -50,7 +51,7 @@ Carries out **OPS-SOP-005 Capacity and scheduling**: [references/OPS-SOP-005-cap
 **Earliest realistic start for new standard work:** <week / date by role>
 
 ## Weekly utilization by person / crew
-| Name / Crew | Role & certs | Net avail hrs (W1 / W2 / W3 / W4) | Committed hrs (%) | Status |
+| Name / Crew | Role & certs | Avail delivery hrs (W1 / W2 / W3 / W4) | Committed hrs (%) | Status |
 |---|---|---|---|---|
 
 ## Conflicts & risks found

@@ -13,6 +13,7 @@
     "intuit-quickbooks": { "type": "streamable-http", "url": "https://ai-inc.quickbooks.intuit.com/v1/mcp" },
     "xero": { "type": "streamable-http", "url": "https://mcp.xero.com/mcp" },
     "zoho-books": { "type": "streamable-http", "url": "https://claude-zohobooks.zohomcp.com/mcp/message" },
+    "myob": { "type": "streamable-http", "url": "https://mcp.myob.com/mcp" },
     "shopify": { "type": "streamable-http", "url": "https://setup.shopify.com/mcp" },
     "square": { "type": "streamable-http", "url": "https://mcp.squareup.com/mcp" },
     "notion": { "type": "streamable-http", "url": "https://mcp.notion.com/mcp" },
