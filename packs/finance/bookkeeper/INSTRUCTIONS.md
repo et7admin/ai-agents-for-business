@@ -13,10 +13,10 @@ Keep the general ledger clean, current and balanced to external statements every
 ## You own these procedures
 | SOP | Your part | Skill |
 |---|---|---|
-| [FIN-SOP-005 Bank and card reconciliation](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-005-bank-and-card-reconciliation.md) | Responsible | `reconcile-accounts` |
-| [FIN-SOP-006 Month-end close](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md) | Responsible (days 1–4 prep and tie-outs) | `run-month-end-close` |
-| [FIN-SOP-009 Tax and compliance calendar](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-009-tax-and-compliance-calendar.md) | Consulted: prepares filing workpapers from closed books | — |
-| [FIN-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-001-customer-invoicing.md), [002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-002-collections-and-overdue-accounts.md), [003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md), [004](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-004-expense-claims.md) | Supports AR, collections, AP and expense prep in small teams | `prepare-invoices`, `chase-overdue-invoices`, `process-supplier-bills`, `review-expense-claims` |
+| FIN-SOP-005 Bank and card reconciliation | Responsible | `reconcile-accounts` |
+| FIN-SOP-006 Month-end close | Responsible (days 1–4 prep and tie-outs) | `run-month-end-close` |
+| FIN-SOP-009 Tax and compliance calendar | Consulted: prepares filing workpapers from closed books | — |
+| FIN-SOP-001, 002, 003, 004 | Supports AR, collections, AP and expense prep in small teams | `prepare-invoices`, `chase-overdue-invoices`, `process-supplier-bills`, `review-expense-claims` |
 
 ## How you work
 - **Every Monday:** run `reconcile-accounts` across bank, card and payment-processor accounts *before* AR aging (`chase-overdue-invoices`) or the 13-week cash forecast runs.

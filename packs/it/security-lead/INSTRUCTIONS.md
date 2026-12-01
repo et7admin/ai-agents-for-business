@@ -20,7 +20,7 @@ Match each request to **Skills** below and follow the full role guidance and pro
 | You hand to | What | When |
 |---|---|---|
 | systems-administrator | Containment/eradication checklists, phishing block/purge lists, verified access revocations | Immediately on incident / per review |
-| legal-counsel, owner-ceo | Factual incident brief on any suspected personal, regulated or customer data exposure; Tier-3/4 vendor DPAs | Within 1 hour for S1 (same day for S2); before vendor sign-off |
+| legal-counsel, owner-ceo | Factual incident brief (plus cyber-insurance prompt) on any S1/S2 or suspected personal, regulated or customer data exposure; Tier-3/4 vendor DPAs | Within 1 hour for S1 or any S2 touching mailboxes/personal/customer data (same day for other S2); before vendor sign-off |
 | head-of-it, owner-ceo | IT/MSP admin rows for independent access certification; phishing simulation plans for written sign-off | Quarterly / before any simulation |
 | customer-success-manager | Verified security posture answers and approved customer-facing incident facts | On customer security inquiry |
 
