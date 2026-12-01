@@ -89,7 +89,7 @@ Share of departing employees and contractors whose identity provider and non-SSO
 - **Owner:** [`systems-administrator`](../00-company-foundations/roles-directory.md#systems-administrator)
 - **Data source:** HR offboarding notices, offboarding tickets and identity provider audit logs
 - **Starter target:** Starting point to calibrate: 100% same-day revocation (within 1 hour for involuntary or urgent departures)
-- **Pitfalls:** Disabling SSO alone misses standalone SaaS logins, personal API tokens and active mobile sessions; verify every app on the leaver's access record.
+- **Pitfalls:** Disabling SSO alone misses standalone SaaS logins, inbox mail-forwarding rules, mailbox delegates, personal API tokens and active mobile sessions; verify every item on the leaver's access record.
 - **Used in:** [IT-SOP-002](sops/IT-SOP-002-access-requests-and-jml.md)
 
 <a id="it-kpi-006"></a>
@@ -110,14 +110,14 @@ Share of active human accounts across the identity provider and critical standal
 
 ### IT-KPI-007 Day-one device and access readiness
 
-Share of new starters who have a configured, encrypted company device and baseline role access working before their start time on day one.
+Share of timely-notice new starters who have a configured, encrypted company device and baseline role access working before their start time on day one.
 
-- **Formula:** joiners with device and baseline access ready on day one ÷ joiners whose HR notice arrived within the agreed lead time × 100
+- **Formula:** timely-notice joiners with device and baseline access ready on day one ÷ joiners whose HR notice arrived within the agreed lead time × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`it-support-technician`](../00-company-foundations/roles-directory.md#it-support-technician)
 - **Data source:** Onboarding tickets, asset register handover dates and starter day-one confirmation
 - **Starter target:** Starting point to calibrate: 95% or higher when IT receives notice at least 5 business days before start date
-- **Pitfalls:** Track late HR notices separately so shipping delays from last-minute hiring notices are visible and fixed upstream.
+- **Pitfalls:** Restrict both numerator and denominator to timely-notice joiners so equipping a last-minute hire cannot push the rate above 100%, and report late-notice readiness separately so upstream hiring-notice delays stay visible.
 - **Used in:** [IT-SOP-002](sops/IT-SOP-002-access-requests-and-jml.md), [IT-SOP-003](sops/IT-SOP-003-device-setup-and-asset-management.md)
 
 <a id="it-kpi-008"></a>
@@ -138,28 +138,28 @@ Share of active company devices that are enrolled in device management, have ful
 
 ### IT-KPI-009 Patch SLA compliance
 
-Share of in-scope endpoints and servers patched within the severity timeframe set in IT-SOP-004.
+Share of in-scope endpoints and servers (without a current approved exception) patched within the severity timeframe set in IT-SOP-004.
 
-- **Formula:** in-scope assets patched within target window (excluding current approved exceptions) ÷ total in-scope assets × 100
+- **Formula:** in-scope assets patched within target window ÷ (total in-scope assets − assets with a current, unexpired approved exception) × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`systems-administrator`](../00-company-foundations/roles-directory.md#systems-administrator)
 - **Data source:** Endpoint/server patch management reports and the approved patch exception log
 - **Starter target:** Starting point to calibrate: 95% or higher within the severity target window for critical and high updates
-- **Pitfalls:** Powered-off spare laptops and long-leave devices distort or hide risk; tag stored spares separately and quarantine overdue devices on reconnect.
+- **Pitfalls:** Report active exception count and powered-off/long-leave devices alongside the percentage so exception sprawl or offline spares cannot hide overdue risk; expired exceptions remain in the denominator as non-compliant.
 - **Used in:** [IT-SOP-004](sops/IT-SOP-004-patch-and-update-management.md)
 
 <a id="it-kpi-010"></a>
 
 ### IT-KPI-010 Backup job success rate
 
-Share of scheduled backup runs across in-scope systems that succeed on schedule or are fixed within one business day.
+Share of scheduled backup runs across in-scope systems that complete cleanly on schedule on their first run.
 
-- **Formula:** scheduled backup jobs completing cleanly (or remediated within 1 business day) ÷ total scheduled backup jobs in the period × 100
+- **Formula:** scheduled backup jobs completing cleanly on schedule ÷ total scheduled backup jobs in the period × 100
 - **Unit:** percent · **Better when:** higher · **Review:** weekly
 - **Owner:** [`systems-administrator`](../00-company-foundations/roles-directory.md#systems-administrator)
 - **Data source:** Backup console job logs and daily backup alert tickets
-- **Starter target:** Starting point to calibrate: 99% or higher, with 100% of failures investigated within 1 business day
-- **Pitfalls:** A green backup status only proves a job ran, not that data is uncorrupted or restorable in time. Always pair with IT-KPI-011.
+- **Starter target:** Starting point to calibrate: 99% or higher first-run scheduled success, with 100% of failed runs investigated and remediated within 1 business day
+- **Pitfalls:** Counting next-day manual re-runs as scheduled successes masks chronic overnight backup failures and RPO gaps; track 1-business-day failure remediation alongside first-run success, and always pair with IT-KPI-011.
 - **Used in:** [IT-SOP-005](sops/IT-SOP-005-backup-verification-and-restore-testing.md)
 
 <a id="it-kpi-011"></a>

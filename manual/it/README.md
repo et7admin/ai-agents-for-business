@@ -26,13 +26,13 @@ Many small businesses outsource day-to-day IT to a **managed service provider (M
 |---|---|---|
 | **Service desk & devices** ([IT-SOP-001](sops/IT-SOP-001-service-desk-requests-and-incidents.md), [003](sops/IT-SOP-003-device-setup-and-asset-management.md)) | Acts as `it-support-technician`: works the queue, builds and ships laptops, maintains the asset register | Approves hardware spend; confirms a fix actually restored work |
 | **Systems, identity, patching & backups** ([IT-SOP-002](sops/IT-SOP-002-access-requests-and-jml.md), [004](sops/IT-SOP-004-patch-and-update-management.md), [005](sops/IT-SOP-005-backup-verification-and-restore-testing.md)) | Acts as `systems-administrator`: configures SSO, applies approved access changes, deploys patches, runs restore tests | Line managers approve access; `owner-ceo` agrees recovery targets (RPO/RTO); the business owns its primary domain, cloud billing and at least one break-glass admin account |
-| **Security, vendors & reviews** ([IT-SOP-006](sops/IT-SOP-006-security-incident-response.md)–[009](sops/IT-SOP-009-quarterly-access-review.md)) | May provide `security-lead` (virtual CISO) triage, containment execution and technical vendor checks | An internal person holds `head-of-it` accountability, certifies MSP admin accounts in quarterly reviews, signs vendor contracts, and decides with `legal-counsel` on any breach notice |
+| **Security, vendors & reviews** ([IT-SOP-006](sops/IT-SOP-006-security-incident-response.md)–[009](sops/IT-SOP-009-quarterly-access-review.md)) | May provide `security-lead` (virtual CISO) triage, containment execution and technical vendor checks | The owner or an office/operations manager holds `head-of-it` accountability (the MSP does the work but never approves or certifies its own access), certifies MSP admin accounts and delegated-admin links in quarterly reviews, signs vendor contracts, and decides with `legal-counsel` on any breach notice |
 
-Never let an MSP register your company domain, identity tenant or backup account solely in the MSP's own name, and review every MSP admin account each quarter under [IT-SOP-009](sops/IT-SOP-009-quarterly-access-review.md).
+Never let an MSP register your company domain, identity tenant or backup account solely in the MSP's own name, and review every MSP admin account and delegated-admin relationship each quarter under [IT-SOP-009](sops/IT-SOP-009-quarterly-access-review.md).
 
 ## Standard ticket statuses and priority levels
 
-Use these statuses across your ticketing tool (map local status names in `business-context.md`, section 7). A ticket moves forward only when its exit criteria are met.
+Use these statuses across your ticketing tool (map local status names in `business-context.md`, `IT-1`). A ticket moves forward only when its exit criteria are met.
 
 | Status | Meaning | Exit criteria (all required) |
 |---|---|---|
@@ -75,8 +75,8 @@ End-to-end flow: [workflows.md](workflows.md). Who does what: [roles-and-raci.md
 ## Interfaces with other departments
 | With | IT receives | IT gives |
 |---|---|---|
-| HR / People | Joiner, mover and leaver notices with start/change/end dates and role; active staff roster for access reviews | Day-one accounts and devices; confirmed same-day leaver revocation; security training completion data |
-| Operations / Procurement | Approved purchase orders, supplier quotes, shipping confirmations and office/equipment schedules | Standard hardware specs, approved SaaS vendor status, renewal usage data and asset disposal records |
+| HR / People | Joiner, mover and leaver notices (including mover access to add/remove and the leaver `"Legal or investigation hold: yes / no"` flag); active staff roster for access reviews | Day-one accounts and devices; confirmed mover access updates and same-day leaver revocation; security training completion data |
+| Operations / Procurement | Purchase requests requiring software/data security clearance ([OPS-SOP-001](../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md)), supplier onboarding/renewal triggers ([OPS-SOP-002](../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)) and hardware shipping confirmations | Standard hardware specs, software/SaaS security clearance (`Cleared` / `Cleared with conditions` / `Not cleared`), pre-renewal seat usage data and asset disposal records |
 | Finance | Software card/invoice spend reports (for shadow-IT checks) and budget approvals | Seat usage before renewals, approved license changes, asset register updates for fixed-asset accounting |
 | Legal | Contract and Data Processing Addendum (DPA) reviews; legal direction on incidents, breach notifications and data-subject requests | Vendor security assessments, technical incident timelines, preserved evidence and access-audit packs |
 | Customer Success | Customer-reported security concerns, suspicious emails spoofing the business, and customer security questionnaires | Verified technical responses, security posture facts (encryption, backups, MFA, access reviews) and incident status approved for sharing |

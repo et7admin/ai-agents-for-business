@@ -2,21 +2,21 @@
 id: IT-SOP-007
 title: Phishing reports and security awareness
 department: it
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: security-lead
 raci:
-  responsible: [it-support-technician, security-lead]
+  responsible: [it-support-technician, security-lead, systems-administrator]
   accountable: head-of-it
-  consulted: [systems-administrator, hr-generalist]
-  informed: [employee, owner-ceo]
+  consulted: [hr-generalist]
+  informed: [employee, finance-manager, owner-ceo]
 trigger: An employee reports a suspicious email, text, chat message or phone call; onboarding a new starter; annual training cycle; or a scheduled phishing simulation approved by leadership.
 frequency: per report, onboarding + annual training, quarterly or semiannual simulation
 inputs:
   - User-submitted phishing report (raw email headers, sender details, screenshot or message text)
-  - Mail-gateway / SSO logs (if someone may have clicked)
+  - Mail-gateway / SSO logs (if someone may have clicked) and company domains (business-context.md, IT-2)
   - Active staff roster from HR for training coverage
-  - Written leadership approval before any simulated phishing exercise
+  - Written leadership approval before any simulated phishing exercise (business-context.md, IT-4)
 outputs:
   - Safe classification verdict (Malicious, Spam, Simulation, Legitimate)
   - Mail-wide sender/domain/URL block and message purge (or escalation to IT-SOP-006 if clicked)
@@ -27,7 +27,7 @@ skills: [analyze-phishing-report]
 related_sops: [IT-SOP-001, IT-SOP-006]
 max_autonomy: A2
 review_cycle: semiannual
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # IT-SOP-007 Phishing reports and security awareness
@@ -51,7 +51,7 @@ Make every employee a fast, confident sensor against phishing, business email co
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | Check immediately whether the reporter (or anyone else) clicked a link, scanned a QR code, opened an attachment, replied, approved an MFA push or entered credentials; if **yes**, escalate at once to [IT-SOP-006](IT-SOP-006-security-incident-response.md) | it-support-technician | A0 | Exposure check |
-| 2 | Inspect the sample **safely**: read raw headers (`Authentication-Results`: SPF, DKIM, DMARC; `From` vs `Return-Path`/`Reply-To`), lookalike domains, defanged URLs (`hxxps://`) and social-engineering cues without clicking links or opening files | it-support-technician | A0 | Safe indicator analysis |
+| 2 | Inspect the sample **safely**: read raw headers (`Authentication-Results`: SPF, DKIM, DMARC; `From` vs `Return-Path`/`Reply-To`), lookalike domains, defanged URLs (`hxxps://`) with any query-string tokens or session IDs redacted, and social-engineering cues without clicking links or opening files | it-support-technician | A0 | Safe indicator analysis |
 | 3 | Classify the report as **Confirmed malicious / BEC**, **Spam / unwanted marketing**, **Authorized simulation**, or **Legitimate** (escalate ambiguous samples to `security-lead`) | it-support-technician | A1 | Verdict recorded |
 | 4 | For confirmed malicious messages, search mail logs for other recipients, purge matching copies from inboxes and block the sender/domain/URL in the mail filter | systems-administrator | A0 | Purge & block applied (human hard stop) |
 | 5 | Reply to the reporter thanking them, stating the plain-English verdict and what to do next (delete, ignore, or safe to proceed if legitimate verified) | it-support-technician | A2 | Reporter feedback sent |
@@ -67,7 +67,7 @@ Make every employee a fast, confident sensor against phishing, business email co
 | 10 | Run the approved simulation, give immediate supportive micro-coaching to anyone who clicks, and review aggregate report/click trends without naming individuals publicly | security-lead | A0 | Simulation summary |
 
 ## Safe analysis checklist (never click!)
-- **Never click, curl or preview live links** from a suspicious message on a corporate network or inside an agent session. Defang URLs (`https://evil.example` → `hxxps://evil[.]example`) in tickets and notes.
+- **Never click, curl or preview live links** from a suspicious message on a corporate network or inside an agent session. Defang URLs (`https://evil.example` → `hxxps://evil[.]example`) and **redact any tokens, password-reset parameters, OAuth callbacks or session IDs** (`hxxps://app[.]example/reset?[REDACTED]`) before saving or sharing them in tickets or chat warnings.
 - **Header mismatches:** display name says CEO (`owner-ceo`), `From` is a free webmail address or lookalike domain (`n0rthwind-supply.com`), or `Reply-To` points elsewhere.
 - **Authentication failures:** SPF `fail`/`softfail`, DKIM `fail`/`none`, DMARC `fail` — though note that attackers also send from newly registered domains or compromised legitimate vendor tenants where SPF/DKIM pass!
 - **High-risk BEC pretexts:** urgent wire/invoice bank-detail changes (always alert Finance!), gift-card requests, payroll direct-deposit changes (always alert HR!), fake shared-document login pages, and unexpected MFA reset prompts.
@@ -80,7 +80,7 @@ Make every employee a fast, confident sensor against phishing, business email co
 
 ## Quality checks
 - [ ] Exposure check (did anyone click or enter data?) happened first on every report.
-- [ ] All URLs and domains in ticket notes were defanged so nobody clicks them by accident.
+- [ ] All URLs and domains in ticket notes and warnings were defanged, and any query-string tokens or session IDs were redacted so nobody clicks a malicious link or reuses a live capability URL.
 - [ ] Every reporter received a courteous verdict reply within one business day.
 - [ ] Matching malicious messages were swept from other employees' mailboxes.
 - [ ] Any phishing simulation had prior written sign-off from `head-of-it` and `owner-ceo`.

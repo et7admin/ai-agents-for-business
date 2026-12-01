@@ -11,7 +11,7 @@ flowchart TD
   T -- "Access request or HR joiner/mover/leaver" --> JML["Access & JML<br/>IT-SOP-002"]
   JML -- "Needs laptop or return" --> DEV["Device setup & asset register<br/>IT-SOP-003"]
   T -- "New software or SaaS request" --> SAAS["Software & vendor review<br/>IT-SOP-008"]
-  SAAS -- "Approved by IT, Legal & Finance" --> JML
+  SAAS -- "IT cleared + OPS-SOP-001/002 approved" --> JML
   T -- "Break/fix or how-to" --> SD["Troubleshoot & resolve<br/>IT-SOP-001"]
   SD -- "P1 outage" --> MAJ["Major incident bridge<br/>head-of-it + status updates"]
   MAJ --> SD

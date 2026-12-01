@@ -2,7 +2,7 @@
 id: IT-SOP-005
 title: Backup verification and restore testing
 department: it
-version: 0.1.0
+version: 0.2.0
 status: active
 owner: head-of-it
 raci:
@@ -13,7 +13,7 @@ raci:
 trigger: Daily automated backup job alerts, weekly backup review, quarterly restore-test schedule, or onboarding a new critical business system.
 frequency: daily alert check, weekly summary, quarterly restore test
 inputs:
-  - Critical systems register with agreed recovery objectives (RPO and RTO)
+  - Critical systems register with agreed recovery objectives (RPO and RTO) in business-context.md (IT-3)
   - Automated backup job logs and storage health alerts
   - Backup encryption, retention and access-isolation configuration
 outputs:
@@ -26,7 +26,7 @@ skills: [check-backups]
 related_sops: [IT-SOP-004, IT-SOP-006]
 max_autonomy: A2
 review_cycle: semiannual
-last_reviewed: 2026-11-25
+last_reviewed: 2026-12-01
 ---
 
 # IT-SOP-005 Backup verification and restore testing
@@ -71,10 +71,10 @@ Design backups around the **3-2-1 backup principle**:
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 7 | Select the quarter's test targets (all Tier-1 critical systems each quarter, rotating Tier-2 systems so every system is tested at least annually) and write the isolated test plan | systems-administrator | A1 | Restore test plan |
-| 8 | Execute the restore into an **isolated test environment** (never over live production), timing the end-to-end recovery from start to usable application/data | systems-administrator | A0 | Isolated restore run (human hard stop) |
-| 9 | Verify data integrity and completeness with a sample check, and compare measured recovery time and data timestamp against agreed RTO and RPO | systems-administrator | A0 | Pass/fail evidence |
-| 10 | Destroy the temporary test copy securely after verification, log the test report ([IT-KPI-011](../kpis.md#it-kpi-011)), and open remediation actions for any RPO/RTO miss | head-of-it | A1 | Signed restore test report |
+| 7 | Select the quarter's test targets (`Priority-A` mission-critical systems rotated so every `Priority-A` system is tested at least semiannually, and `Priority-B` important systems rotated so every system is tested at least annually) and write the isolated test plan | systems-administrator | A1 | Restore test plan |
+| 8 | Execute the restore into a **network-fenced test environment** (never over live production, with outbound email/SMTP, webhooks, third-party sync and background jobs blocked and test-data access restricted to the administrator), timing the end-to-end recovery from start to usable application/data | systems-administrator | A0 | Isolated restore run (human hard stop) |
+| 9 | Verify data integrity and completeness with a sample check, compare measured recovery time and data timestamp against agreed RTO and RPO, and destroy the temporary test copy securely | systems-administrator | A0 | Pass/fail evidence & sandbox wiped |
+| 10 | Record the signed restore-test report ([IT-KPI-011](../kpis.md#it-kpi-011)) and open remediation actions for any RPO/RTO miss | head-of-it | A1 | Signed restore test report |
 
 ## Decision rules
 - **Restoring data over a live system, deleting backup sets or shortening retention is a [hard stop](../../00-company-foundations/governance-and-autonomy.md#hard-stops):** a human administrator executes it after verifying target paths and approvals.
@@ -86,7 +86,7 @@ Design backups around the **3-2-1 backup principle**:
 ## Quality checks
 - [ ] Every critical system has an `owner-ceo`-approved RPO and RTO on record.
 - [ ] At least one backup copy is offsite and protected against deletion by standard production admin credentials.
-- [ ] Backup encryption keys/passphrases are stored in the company's break-glass vault, separate from the server being backed up.
+- [ ] Backup encryption keys/passphrases are stored in the company's break-glass vault (custody location recorded in `business-context.restricted.md`, `IT-R`, never the passphrases themselves), separate from the server being backed up.
 - [ ] Every failed backup job had a ticket opened and resolved within one business day ([IT-KPI-010](../kpis.md#it-kpi-010)).
 - [ ] Quarterly restore tests measured real wall-clock recovery time in an isolated environment ([IT-KPI-011](../kpis.md#it-kpi-011)).
 
