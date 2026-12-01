@@ -60,7 +60,7 @@ Average number of days it takes to collect credit revenue after invoicing (DSO).
 - **Owner:** [`finance-manager`](../00-company-foundations/roles-directory.md#finance-manager)
 - **Data source:** Accounting system aged receivables report and credit revenue ledger
 - **Starter target:** Within 5–10 days above your standard payment terms (for example, 35–40 days on Net 30) as a starting point to calibrate
-- **Pitfalls:** Exclude cash-at-checkout sales from the denominator, and watch for heavy end-of-month billing spikes that temporarily push DSO up even when customers pay on time.
+- **Pitfalls:** Exclude cash-at-checkout sales from the denominator, keep tax treatment consistent between numerator and denominator (accounts receivable includes VAT, GST or sales tax while revenue is net of tax, which inflates DSO unless credit sales are grossed up for tax or tax is excluded), and watch for heavy end-of-month billing spikes that temporarily push DSO up even when customers pay on time.
 - **Used in:** [FIN-SOP-002](sops/FIN-SOP-002-collections-and-overdue-accounts.md), [FIN-SOP-008](sops/FIN-SOP-008-cash-flow-forecast.md)
 
 <a id="fin-kpi-004"></a>
@@ -181,12 +181,12 @@ Percentage difference between actual monthly operating expenses and the approved
 
 How close the ending cash balance projected 4 weeks earlier was to the actual reconciled ending cash balance.
 
-- **Formula:** (1 − |actual ending cash − ending cash forecast 4 weeks earlier| ÷ actual ending cash) × 100
+- **Formula:** (1 − |actual ending cash − ending cash forecast 4 weeks earlier| ÷ |actual ending cash|) × 100 (when ending cash is zero, negative or swept near zero, compute accuracy separately on 4-week total cash receipts and disbursements)
 - **Unit:** percent · **Better when:** higher · **Review:** weekly
 - **Owner:** [`finance-manager`](../00-company-foundations/roles-directory.md#finance-manager)
 - **Data source:** Archived weekly 13-week cash forecast snapshots (FIN-SOP-008) and reconciled bank balances
 - **Starter target:** 90% or higher (within ±10%) as a starting point to calibrate
-- **Pitfalls:** If a business holds a very small cash balance relative to weekly inflows and outflows, also check forecast accuracy separately on total receipts and total disbursements.
+- **Pitfalls:** Dividing by ending cash turns negative or blows up when a business sweeps cash, uses an overdraft, or lands near zero right after payroll; in those cases track accuracy separately on 4-week gross receipts and gross disbursements.
 - **Used in:** [FIN-SOP-008](sops/FIN-SOP-008-cash-flow-forecast.md)
 
 <a id="fin-kpi-013"></a>
@@ -199,8 +199,8 @@ Number of calendar days the business can cover its projected operating cash outf
 - **Unit:** days · **Better when:** higher · **Review:** weekly
 - **Owner:** [`finance-manager`](../00-company-foundations/roles-directory.md#finance-manager)
 - **Data source:** Reconciled unrestricted bank balances and the 13-week cash forecast (FIN-SOP-008)
-- **Starter target:** Set your minimum reserve floor in business-context.md (60–90 days of operating outflows is a common starting point to calibrate for your billing cycle)
-- **Pitfalls:** Exclude restricted deposits, tax trust funds, and undrawn credit lines from unrestricted cash; report available credit facilities on a separate line.
+- **Starter target:** Set your minimum reserve floor in business-context.restricted.md under FIN-R (60–90 days of operating outflows is a common starting point to calibrate for your billing cycle)
+- **Pitfalls:** Exclude restricted deposits, ring-fenced tax-trust funds, and undrawn credit lines from unrestricted cash (report available credit facilities on a separate line), and exclude debt principal repayments and one-off capital spend from operating cash outflows.
 - **Used in:** [FIN-SOP-008](sops/FIN-SOP-008-cash-flow-forecast.md)
 
 <a id="fin-kpi-014"></a>

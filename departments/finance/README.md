@@ -8,7 +8,7 @@ The agent side of the [Finance & Accounting manual](../../manual/finance/). Ever
 |---|---|---|
 | [`accounts-receivable-specialist`](agents/accounts-receivable-specialist.md) | Customer billing, recurring invoice checks, credit-note requests, aging and overdue reminders | `prepare-invoices`, `chase-overdue-invoices` |
 | [`accounts-payable-specialist`](agents/accounts-payable-specialist.md) | Supplier bill matching, BEC fraud flags, payment-run drafts and employee expense checks | `process-supplier-bills`, `review-expense-claims` |
-| [`bookkeeper`](agents/bookkeeper.md) | Weekly bank/card reconciliations, close schedules, accruals and day-to-day AR/AP prep | `reconcile-accounts`, `run-month-end-close`, `prepare-invoices`, `process-supplier-bills`, `review-expense-claims` |
+| [`bookkeeper`](agents/bookkeeper.md) | Weekly bank/card reconciliations, close schedules, accruals and day-to-day AR/AP prep | `reconcile-accounts`, `run-month-end-close`, `prepare-invoices`, `chase-overdue-invoices`, `process-supplier-bills`, `review-expense-claims` |
 | [`finance-manager`](agents/finance-manager.md) | Close review and management pack, budget vs actuals, 13-week cash forecast and compliance calendar | `run-month-end-close`, `analyze-budget-variance`, `forecast-cash-flow`, `maintain-tax-calendar`, `reconcile-accounts` |
 
 ## Skills
@@ -25,7 +25,7 @@ The agent side of the [Finance & Accounting manual](../../manual/finance/). Ever
 | [`forecast-cash-flow`](skills/forecast-cash-flow/SKILL.md) | FIN-SOP-008 | A1 | Builds the rolling 13-week direct cash forecast, checks prior-week accuracy and raises Green/Amber/Red cash alerts |
 | [`maintain-tax-calendar`](skills/maintain-tax-calendar/SKILL.md) | FIN-SOP-009 | A1 | Tracks 60-day compliance countdowns with the external accountant, builds workpaper checklists and flags scam notices |
 
-"Max autonomy" is the ceiling the SOP allows. Every skill runs at **A1** (it prepares and drafts; a human reviews and acts) unless your `business-context.md` explicitly raises a specific step. Moving money, approving bills or credits, changing bank details, voiding entries and filing tax returns are permanent human-only actions. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
+"Max autonomy" is the ceiling the SOP allows. Every skill runs at **A1** (it prepares and drafts; a human reviews and acts) unless your `business-context.md` (`FIN-A`) explicitly raises a specific step. Moving money, approving bills or credits, changing bank details, voiding entries and filing tax returns are permanent human-only actions. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
 
 ## Install
 

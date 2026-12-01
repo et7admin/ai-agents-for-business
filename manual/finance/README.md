@@ -3,7 +3,7 @@
 **Purpose:** bill accurately, collect cash on time, pay legitimate obligations safely, keep the books reconciled and decision-ready, and give leadership clear visibility into cash runway, budget performance and compliance obligations.
 
 ## Scope
-**In:** customer invoicing and credit notes, accounts receivable collections, supplier bill verification and payment-run preparation, employee expense claims and company card checks, bank and clearing reconciliations, month-end close and management reporting, annual budgeting and monthly variance review, rolling 13-week cash flow forecasting, and maintaining the tax and compliance calendar with the external accountant.
+**In:** customer invoicing, credit notes and verified refund execution, accounts receivable collections, supplier bill verification and payment-run preparation, employee expense claims and company card checks, bank and clearing reconciliations, month-end close and management reporting, annual budgeting and monthly variance review, rolling 13-week cash flow forecasting, and maintaining the tax and compliance calendar with the external accountant.
 
 **Out:** setting product list prices or commercial strategy (owner-ceo), negotiating sales deals (Sales), purchasing negotiations and vendor selection (Operations / Procurement), running payroll calculations or compensation decisions (HR / People), provisioning finance software access or MFA (IT), legal contract drafting (Legal), and giving formal tax, audit, legal or investment advice (external-accountant / legal-counsel).
 
@@ -21,7 +21,7 @@ All KPIs: [kpis.md](kpis.md).
 
 ## Standard transaction and period statuses
 
-Map your accounting system's statuses to these in `business-context.md` (section 7). A record moves forward only when its **exit criteria** are met.
+Map your accounting system's statuses to these in `business-context.md` (`FIN-1`). A record moves forward only when its **exit criteria** are met.
 
 ### Customer invoice statuses
 | Status | Meaning | Exit criteria (all required) |
@@ -38,7 +38,7 @@ Map your accounting system's statuses to these in `business-context.md` (section
 |---|---|---|
 | **Captured** | Bill received and logged | Checked for duplicates and verified supplier record ([FIN-SOP-003](sops/FIN-SOP-003-supplier-bills-and-payment-runs.md)) |
 | **Matched** | Passed PO, receipt and bank-detail checks | Routed to the budget or amount approver |
-| **On hold** | Price/quantity mismatch, missing PO, or unverified bank change | Exception resolved, or phone verification completed on a known number |
+| **On hold** | Price/quantity mismatch, missing PO, or unverified bank change | Exception resolved, or phone verification completed on an independently sourced number |
 | **Approved** | Human approver signed off the bill | Eligible for the next scheduled payment run |
 | **Scheduled** | Included in a draft payment batch | Authorized human releases funds in the bank portal |
 | **Paid** | Funds released and remittance sent | Matched to bank statement ([FIN-SOP-005](sops/FIN-SOP-005-bank-and-card-reconciliation.md)) |

@@ -4,9 +4,10 @@ description: Tracks the rolling 12-month tax and statutory compliance calendar m
 license: MIT
 metadata:
   sop: FIN-SOP-009
+  sop_steps: "FIN-SOP-009: 1-4, 8"
   department: finance
   autonomy: A1
-  version: 0.1.0
+  version: 0.2.0
   capabilities: calendar, documents, payroll, email
 ---
 
@@ -15,8 +16,8 @@ metadata:
 Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009-tax-and-compliance-calendar.md](references/FIN-SOP-009-tax-and-compliance-calendar.md). Deadlines and rules vary by country, state/province and entity — always anchor dates to confirmation from the `external-accountant`.
 
 ## Before you start
-1. Read `business-context.md` for legal entity, locations, who serves as `external-accountant` and `owner-ceo`, and compliance notes (sections 1, 6 and 9).
-2. Read the business's existing compliance calendar. If none exists yet, do **not** invent statutory due dates: generate a structured onboarding checklist of obligation categories for the user to confirm with their `external-accountant`.
+1. Read `business-context.md` for legal entity, locations, who serves as `external-accountant` and `owner-ceo`, compliance notes, tax registrations and countdown lead times (sections 1, 6 and 9, plus `FIN-2` and `FIN-4`).
+2. Read the business's existing compliance calendar. If `business-context.md` or the calendar is missing, ask for the business's country/state locations and `external-accountant` contact, and do **not** invent statutory due dates: generate a structured onboarding checklist of obligation categories for the user to confirm with their `external-accountant`.
 
 ## Inputs
 - Current 12-month compliance calendar (obligation, jurisdiction, frequency, confirmed due date, payment date, preparer, signer, status).
@@ -30,7 +31,7 @@ Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009
 4. **Spot registration triggers & scam notices.**
    - If the business mentions hiring, opening an office or selling into a new state/country, draft a question to the `external-accountant` to check registration/nexus before starting.
    - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to verify directly with the `external-accountant` or official government portal before paying anything.
-5. **Draft the external-accountant message** attaching the workpaper list and open questions.
+5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release).
 
 ## Output format
 

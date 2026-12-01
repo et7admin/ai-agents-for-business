@@ -16,7 +16,7 @@ flowchart TD
 
   subgraph P2P["Procure to pay & expenses"]
     BILL["Supplier bill arrives"] --> MATCH["3-way match & fraud check<br/>FIN-SOP-003"]
-    MATCH -- "bank change?" --> CALL["Phone callback on<br/>known number (human)"]
+    MATCH -- "bank change?" --> CALL["Phone callback on<br/>independent number (human)"]
     CALL --> APPB["Bill approval by limit<br/>(human)"]
     MATCH -- "matched" --> APPB
     EXP["Expense claim / card spend<br/>FIN-SOP-004"] --> POL["Receipt & policy check"]
@@ -64,7 +64,7 @@ flowchart LR
 These decisions and actions are never delegated to an agent, whatever `business-context.md` says (see [hard stops](../00-company-foundations/governance-and-autonomy.md#hard-stops)):
 
 - **Releasing any payment, transfer, refund or reimbursement** in a bank portal, card platform or payment processor,
-- **Verifying supplier or employee bank-detail changes** by calling a known phone number on record, and editing bank details in the master file,
+- **Verifying supplier or employee bank-detail changes** by calling an independently sourced or previously recorded phone number, and editing bank details in the master file,
 - **Approving supplier bills, expense claims, credit notes, payment plans, service holds or bad-debt write-offs**,
 - **Voiding or deleting posted ledger transactions**, or reopening a locked accounting period,
 - **Signing off the month-end close, annual budget or reforecast**,
