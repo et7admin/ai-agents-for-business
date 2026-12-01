@@ -7,7 +7,7 @@
 | ID | KPI | Category | Unit | Better when | Frequency | Owner |
 |---|---|---|---|---|---|---|
 | [MKT-KPI-001](#mkt-kpi-001) | Marketing qualified leads (MQLs) | leading | count | higher | weekly | `demand-generation-manager` |
-| [MKT-KPI-002](#mkt-kpi-002) | MQL-to-SQL acceptance rate | quality | percent | higher | monthly | `head-of-marketing` |
+| [MKT-KPI-002](#mkt-kpi-002) | MQL-to-SAL acceptance rate | quality | percent | higher | monthly | `head-of-marketing` |
 | [MKT-KPI-003](#mkt-kpi-003) | Marketing-sourced pipeline | lagging | currency | higher | monthly | `head-of-marketing` |
 | [MKT-KPI-004](#mkt-kpi-004) | Marketing-influenced pipeline | lagging | currency | higher | monthly | `marketing-operations` |
 | [MKT-KPI-005](#mkt-kpi-005) | Cost per qualified opportunity | efficiency | currency | lower | monthly | `demand-generation-manager` |
@@ -37,9 +37,9 @@ Contacts that met the agreed fit and engagement threshold (or submitted a direct
 
 <a id="mkt-kpi-002"></a>
 
-### MKT-KPI-002 MQL-to-SQL acceptance rate
+### MKT-KPI-002 MQL-to-SAL acceptance rate
 
-Share of marketing qualified leads handed to sales that sales accepts as Grade A or B and converts to a Stage 1 Qualified opportunity under SAL-SOP-001.
+Share of marketing qualified leads handed to sales that reach Sales Accepted (SAL, Grade A or B with a Stage 1 Qualified opportunity created) under SAL-SOP-001.
 
 - **Formula:** MQLs converted to Stage 1 Qualified opportunities ÷ total MQLs handed to sales in the period × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
@@ -67,9 +67,9 @@ Total value of new opportunities reaching Stage 2 Discovery or later whose prima
 
 ### MKT-KPI-004 Marketing-influenced pipeline
 
-Total value of Stage 2+ opportunities where at least one buyer contact had a meaningful marketing interaction before the opportunity closed.
+Total value of opportunities reaching Stage 2 Discovery or later in the period where at least one buyer contact had a meaningful marketing interaction within the lookback window before Stage 2 entry.
 
-- **Formula:** sum(opportunity amount) for Stage 2+ opportunities in the period with at least one logged marketing campaign response prior to close
+- **Formula:** sum(opportunity amount) for opportunities reaching Stage 2+ in the period with at least one logged marketing campaign response within 90 days (or your median sales cycle) prior to Stage 2 entry
 - **Unit:** currency · **Better when:** higher · **Review:** monthly
 - **Owner:** [`marketing-operations`](../00-company-foundations/roles-directory.md#marketing-operations)
 - **Data source:** CRM campaign member responses and opportunity contact roles
@@ -86,7 +86,7 @@ Marketing program and media spend required to generate one marketing-sourced Sta
 - **Unit:** currency · **Better when:** lower · **Review:** monthly
 - **Owner:** [`demand-generation-manager`](../00-company-foundations/roles-directory.md#demand-generation-manager)
 - **Data source:** Finance spend ledger or ad platform invoices and CRM opportunities
-- **Starter target:** Calibrate from your average deal size (SAL-KPI-005) and win rate (SAL-KPI-004) so acquisition cost stays inside the payback goal set with finance
+- **Starter target:** Calibrate from your average deal size (SAL-KPI-005), Stage-1-to-Stage-2 progression rate (Stage 2+ entries ÷ Stage 1 created) and Stage 2+ win rate (SAL-KPI-004) so acquisition cost stays inside the payback goal set with finance
 - **Pitfalls:** Spend today often creates opportunities next month. Report rolling 90-day figures alongside monthly numbers and state whether agency fees are included.
 - **Used in:** [MKT-SOP-001](sops/MKT-SOP-001-quarterly-marketing-plan.md), [MKT-SOP-002](sops/MKT-SOP-002-campaign-planning-and-launch.md), [MKT-SOP-008](sops/MKT-SOP-008-marketing-performance-reporting.md)
 
@@ -100,9 +100,9 @@ Time from a contact meeting the MQL trigger to the lead being de-duplicated, enr
 - **Unit:** minutes · **Better when:** lower · **Review:** weekly
 - **Owner:** [`marketing-operations`](../00-company-foundations/roles-directory.md#marketing-operations)
 - **Data source:** Marketing automation and CRM routing logs (MKT-SOP-005)
-- **Starter target:** Aim for under 15 minutes on automated web-form routing and under 60 minutes in business hours when human review is needed, then calibrate
+- **Starter target:** Aim for under 15 minutes on deterministic web-form routing rules and under 60 minutes in business hours when human or A2 review is needed, then calibrate
 - **Pitfalls:** Slow routing eats the seller's speed-to-lead window (SAL-KPI-001). Monitor sync errors daily rather than discovering broken forms at month-end.
-- **Used in:** [MKT-SOP-005](sops/MKT-SOP-005-lead-management-and-handoff.md)
+- **Used in:** [MKT-SOP-005](sops/MKT-SOP-005-lead-management-and-handoff.md), [MKT-SOP-008](sops/MKT-SOP-008-marketing-performance-reporting.md)
 
 <a id="mkt-kpi-007"></a>
 
@@ -144,7 +144,7 @@ Share of delivered marketing emails that resulted in an opt-out or spam complain
 - **Data source:** Email marketing platform delivery reports (MKT-SOP-004)
 - **Starter target:** Establish your 90-day median per send type and pause any segment or sequence that spikes noticeably above baseline or nears your ESP's complaint limit
 - **Pitfalls:** Making unsubscribe links hard to find reduces unsubscribes by driving up spam complaints, which harms domain reputation far worse.
-- **Used in:** [MKT-SOP-004](sops/MKT-SOP-004-email-and-list-management.md)
+- **Used in:** [MKT-SOP-004](sops/MKT-SOP-004-email-and-list-management.md), [MKT-SOP-008](sops/MKT-SOP-008-marketing-performance-reporting.md)
 
 <a id="mkt-kpi-010"></a>
 
@@ -158,7 +158,7 @@ Share of sent marketing emails permanently rejected because the address or domai
 - **Data source:** Email marketing platform bounce logs (MKT-SOP-004)
 - **Starter target:** Keep near zero on warm lists by auto-suppressing hard bounces; pause any new or re-engaged segment that rises noticeably above baseline
 - **Pitfalls:** Sending to unverified event lists or contacts untouched for a year causes bounce spikes that get your domain blocked for sales email too.
-- **Used in:** [MKT-SOP-004](sops/MKT-SOP-004-email-and-list-management.md)
+- **Used in:** [MKT-SOP-004](sops/MKT-SOP-004-email-and-list-management.md), [MKT-SOP-008](sops/MKT-SOP-008-marketing-performance-reporting.md)
 
 <a id="mkt-kpi-011"></a>
 
@@ -186,7 +186,7 @@ Clicks from unpaid search engine results on queries that do not include the busi
 - **Data source:** Search engine webmaster console (MKT-SOP-006)
 - **Starter target:** Track steady month-over-month and year-over-year growth from your baseline on topics tied to ICP problems
 - **Pitfalls:** Chasing high-volume keywords unrelated to what you sell grows traffic with zero pipeline impact. Pair with conversions by landing page.
-- **Used in:** [MKT-SOP-003](sops/MKT-SOP-003-content-production-and-brand-review.md), [MKT-SOP-006](sops/MKT-SOP-006-website-and-seo-updates.md)
+- **Used in:** [MKT-SOP-003](sops/MKT-SOP-003-content-production-and-brand-review.md), [MKT-SOP-006](sops/MKT-SOP-006-website-and-seo-updates.md), [MKT-SOP-008](sops/MKT-SOP-008-marketing-performance-reporting.md)
 
 <a id="mkt-kpi-013"></a>
 

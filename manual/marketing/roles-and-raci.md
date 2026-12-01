@@ -16,18 +16,18 @@ Role IDs come from the [roles directory](../00-company-foundations/roles-directo
 
 **R** responsible (does the work) · **A** accountable (one per SOP; signs off) · **C** consulted (gives input before) · **I** informed (told after).
 
-| SOP | head-of-marketing | demand-generation-manager | content-marketer | marketing-operations | creative-designer | head-of-sales | sales-development-rep | sales-operations | customer-success-manager | finance-manager | legal-counsel | owner-ceo |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [001 Quarterly marketing plan](sops/MKT-SOP-001-quarterly-marketing-plan.md) | **R** | **R** | I | C | I | C |  |  |  | C |  | **A** |
-| [002 Campaign planning & launch](sops/MKT-SOP-002-campaign-planning-and-launch.md) | **A** | **R** | C | C | C | I | C |  |  | I |  |  |
-| [003 Content & brand review](sops/MKT-SOP-003-content-production-and-brand-review.md) | **A** | C | **R** |  | C | I | I |  | C |  | C |  |
-| [004 Email & list management](sops/MKT-SOP-004-email-and-list-management.md) | **A** | **R** | C | **R** |  |  | I |  |  |  | C |  |
-| [005 Lead management & handoff](sops/MKT-SOP-005-lead-management-and-handoff.md) | **A** | C |  | **R** |  | C | C | I |  |  |  |  |
-| [006 Website & SEO updates](sops/MKT-SOP-006-website-and-seo-updates.md) | **A** | C | **R** | **R** | C |  | I |  |  |  | C |  |
-| [007 Social media & community](sops/MKT-SOP-007-social-media-and-community.md) | **A** | I | **R** |  | C |  | I |  | C |  | C | C |
-| [008 Performance reporting](sops/MKT-SOP-008-marketing-performance-reporting.md) | **A** | C | C | **R** |  | C |  |  |  | C |  | I |
+| SOP | head-of-marketing | demand-generation-manager | content-marketer | marketing-operations | creative-designer | head-of-sales | sales-development-rep | sales-operations | customer-success-manager | support-lead | finance-manager | head-of-it | security-lead | legal-counsel | owner-ceo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [001 Quarterly marketing plan](sops/MKT-SOP-001-quarterly-marketing-plan.md) | **R** | **R** | I | C | I | C |  |  |  |  | C |  |  |  | **A** |
+| [002 Campaign planning & launch](sops/MKT-SOP-002-campaign-planning-and-launch.md) | **A** | **R** | C | C | C | I | C |  |  |  | I |  |  |  |  |
+| [003 Content & brand review](sops/MKT-SOP-003-content-production-and-brand-review.md) | **A** | C | **R** |  | C | I | I |  | C |  |  |  |  | C |  |
+| [004 Email & list management](sops/MKT-SOP-004-email-and-list-management.md) | **A** | **R** | C | **R** |  |  | I |  |  |  |  |  |  | C |  |
+| [005 Lead management & handoff](sops/MKT-SOP-005-lead-management-and-handoff.md) | **A** | C |  | **R** |  | C | C | I |  |  |  |  |  |  |  |
+| [006 Website & SEO updates](sops/MKT-SOP-006-website-and-seo-updates.md) | **A** | C | **R** | **R** | C |  | I |  |  |  |  | C |  | C |  |
+| [007 Social media & community](sops/MKT-SOP-007-social-media-and-community.md) | **A** | I | **R** |  | C |  | I |  | C | C |  | C | C | C | C |
+| [008 Performance reporting](sops/MKT-SOP-008-marketing-performance-reporting.md) | **A** | C | C | **R** |  | C |  |  |  |  | C |  |  |  | I |
 
-Consulted roles outside marketing are pulled in when triggered: `legal-counsel` for comparative claims, regulated topics, list-import questions or legal threats; `customer-success-manager` for customer case-study permission and social support complaints; `owner-ceo` for press inquiries and crisis response on SOP 007.
+Consulted roles outside marketing are pulled in when triggered: `legal-counsel` for comparative claims, regulated topics, list-import questions or legal threats; `customer-success-manager` and `support-lead` for customer case-study permissions and social support complaints; `head-of-it` and `security-lead` for website script/pixel clearance and suspected social account takeovers or security claims; `owner-ceo` for press inquiries and crisis response on SOP 007.
 
 ## How roles collapse in a small business
 

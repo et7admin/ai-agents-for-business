@@ -16,9 +16,9 @@ kpis:
     pitfalls: Lowering the score threshold inflates MQL count while flooding sales with unready contacts. Always read alongside MKT-KPI-002.
 
   - id: MKT-KPI-002
-    name: MQL-to-SQL acceptance rate
+    name: MQL-to-SAL acceptance rate
     category: quality
-    definition: Share of marketing qualified leads handed to sales that sales accepts as Grade A or B and converts to a Stage 1 Qualified opportunity under SAL-SOP-001.
+    definition: Share of marketing qualified leads handed to sales that reach Sales Accepted (SAL, Grade A or B with a Stage 1 Qualified opportunity created) under SAL-SOP-001.
     formula: MQLs converted to Stage 1 Qualified opportunities ÷ total MQLs handed to sales in the period × 100
     unit: percent
     direction: higher
@@ -44,8 +44,8 @@ kpis:
   - id: MKT-KPI-004
     name: Marketing-influenced pipeline
     category: lagging
-    definition: Total value of Stage 2+ opportunities where at least one buyer contact had a meaningful marketing interaction before the opportunity closed.
-    formula: sum(opportunity amount) for Stage 2+ opportunities in the period with at least one logged marketing campaign response prior to close
+    definition: Total value of opportunities reaching Stage 2 Discovery or later in the period where at least one buyer contact had a meaningful marketing interaction within the lookback window before Stage 2 entry.
+    formula: sum(opportunity amount) for opportunities reaching Stage 2+ in the period with at least one logged marketing campaign response within 90 days (or your median sales cycle) prior to Stage 2 entry
     unit: currency
     direction: higher
     frequency: monthly
@@ -63,7 +63,7 @@ kpis:
     frequency: monthly
     owner: demand-generation-manager
     data_source: Finance spend ledger or ad platform invoices and CRM opportunities
-    starter_target: Calibrate from your average deal size (SAL-KPI-005) and win rate (SAL-KPI-004) so acquisition cost stays inside the payback goal set with finance
+    starter_target: Calibrate from your average deal size (SAL-KPI-005), Stage-1-to-Stage-2 progression rate (Stage 2+ entries ÷ Stage 1 created) and Stage 2+ win rate (SAL-KPI-004) so acquisition cost stays inside the payback goal set with finance
     pitfalls: Spend today often creates opportunities next month. Report rolling 90-day figures alongside monthly numbers and state whether agency fees are included.
 
   - id: MKT-KPI-006
@@ -76,7 +76,7 @@ kpis:
     frequency: weekly
     owner: marketing-operations
     data_source: Marketing automation and CRM routing logs (MKT-SOP-005)
-    starter_target: Aim for under 15 minutes on automated web-form routing and under 60 minutes in business hours when human review is needed, then calibrate
+    starter_target: Aim for under 15 minutes on deterministic web-form routing rules and under 60 minutes in business hours when human or A2 review is needed, then calibrate
     pitfalls: Slow routing eats the seller's speed-to-lead window (SAL-KPI-001). Monitor sync errors daily rather than discovering broken forms at month-end.
 
   - id: MKT-KPI-007

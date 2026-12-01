@@ -8,7 +8,7 @@ The agent side of the [Marketing manual](../../manual/marketing/). Every skill c
 |---|---|---|
 | [`demand-generation-manager`](agents/demand-generation-manager.md) | Quarterly plans, campaign briefs and launch checks, email campaigns, claim reviews and funnel performance (also covers `head-of-marketing` in a small business) | `plan-marketing-quarter`, `plan-campaign`, `build-email-campaign`, `review-brand-and-claims`, `report-marketing-performance` |
 | [`content-marketer`](agents/content-marketer.md) | Content briefs and drafts, brand/claim audits, web/SEO page checks, email copy and social calendars/replies | `write-marketing-content`, `review-brand-and-claims`, `audit-web-page`, `draft-social-posts`, `build-email-campaign` |
-| [`marketing-operations`](agents/marketing-operations.md) | Lead scoring and sales handoff, email list/consent hygiene, web tracking checks and weekly/monthly KPI reports | `route-marketing-leads`, `build-email-campaign`, `audit-web-page`, `report-marketing-performance` |
+| [`marketing-operations`](agents/marketing-operations.md) | Lead scoring and sales handoff, campaign UTM/launch QA, email list/consent hygiene, web tracking checks and weekly/monthly KPI reports | `route-marketing-leads`, `plan-campaign`, `build-email-campaign`, `audit-web-page`, `report-marketing-performance` |
 
 ## Skills
 
@@ -18,13 +18,13 @@ The agent side of the [Marketing manual](../../manual/marketing/). Every skill c
 | [`plan-campaign`](skills/plan-campaign/SKILL.md) | MKT-SOP-002 | A2 | One-page campaign brief, asset list, UTM table, pre-launch checklist, sales note and post-launch review |
 | [`write-marketing-content`](skills/write-marketing-content/SKILL.md) | MKT-SOP-003 | A2 | Content brief and sourced, on-brand copy draft with `[NEEDS SOURCE]` flags where evidence is missing |
 | [`review-brand-and-claims`](skills/review-brand-and-claims/SKILL.md) | MKT-SOP-003 | A1 | Checks voice, claim substantiation, comparative evidence, testimonial/likeness permissions, AI disclosures and legal triggers |
-| [`build-email-campaign`](skills/build-email-campaign/SKILL.md) | MKT-SOP-004 | A3 | Consent and segment checks, email copy, pre-send checklist, gated send approval and immediate opt-out/bounce suppression |
-| [`route-marketing-leads`](skills/route-marketing-leads/SKILL.md) | MKT-SOP-005 | A3 | Duplicate/customer check, fit + engagement scoring, MQL handoff into SAL-SOP-001 and Grade C/D feedback handling |
+| [`build-email-campaign`](skills/build-email-campaign/SKILL.md) | MKT-SOP-004 | A3 | Email consent and segment checks, copy, pre-send checklist, gated send approval and immediate opt-out/bounce suppression |
+| [`route-marketing-leads`](skills/route-marketing-leads/SKILL.md) | MKT-SOP-005 | A3 | Duplicate/customer check, fit + engagement scoring, MQL handoff into SAL-SOP-001 and consented Grade C / Grade D feedback handling |
 | [`audit-web-page`](skills/audit-web-page/SKILL.md) | MKT-SOP-006 | A2 | On-page SEO, accessibility basics, redirect, claim and tracking checks plus exact metadata/copy fixes |
 | [`draft-social-posts`](skills/draft-social-posts/SKILL.md) | MKT-SOP-007 | A2 | Weekly social calendar, channel-native posts, inbox triage, routine reply drafts and complaint/press/crisis escalations |
 | [`report-marketing-performance`](skills/report-marketing-performance/SKILL.md) | MKT-SOP-008 | A2 | Weekly pulse, reconciled monthly KPIs, multi-view attribution with caveats, and keep/fix/pause/reallocate proposals |
 
-"Max autonomy" is the most the skill may ever do. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` raises it. Publishing is never above **A2**, and spending or changing ad budgets is always human-only. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
+"Max autonomy" is the most the skill may ever do. Every skill runs at **A1** (it drafts, you act) unless your `business-context.md` (MKT-A) raises it. Publishing is never above **A2**, and spending or changing ad budgets is always human-only. See [governance and autonomy](../../manual/00-company-foundations/governance-and-autonomy.md).
 
 ## Install
 
