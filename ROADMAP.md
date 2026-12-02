@@ -9,11 +9,12 @@
 - [x] Validator, build script (Claude Code adapter and chat packs), CI
 
 ## Phase 2: Skills over MCP server
-A small, stateless MCP server in `servers/skills-mcp/` that serves every department's skills through the [Skills over MCP extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`), generated from this repo by `npm run build`.
+A small, stateless MCP server in `servers/skills-mcp/` that serves every department's skills through the [Skills over MCP extension](https://modelcontextprotocol.io/extensions/skills/overview) (`io.modelcontextprotocol/skills`). It reads the built skill folders at startup; see its [README](servers/skills-mcp/README.md).
 
-- [ ] Serve `skills/list`, `skills/get` and `resources/read` with `skill://<department>/<skill>/SKILL.md` URIs and per-file SHA-256 digests, so clients see updates and ask users to re-approve changed skills
-- [ ] Load supporting files (`references/`) on demand only, as the spec requires
-- [ ] Deploy as a public, read-only endpoint, and document self-hosting for businesses that want their own
+- [x] Serve `skills/list`, `skills/get` and `resources/read` with `skill://<department>/<skill>/SKILL.md` URIs and per-file SHA-256 digests, so clients see updates and ask users to re-approve changed skills
+- [x] Load supporting files (`references/`) on demand only, as the spec requires
+- [x] Document local use and self-hosting for businesses that want their own
+- [ ] Deploy as a public, read-only endpoint
 - [ ] Optional: serve a business's own `business-context.md` as a private resource in self-hosted setups
 - [ ] Later: action tools that use **elicitation** for A2 approvals, **tasks** for long audits and reports, and **MCP Apps** for an approval inbox and pipeline review screen
 
