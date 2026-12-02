@@ -58,7 +58,9 @@ Overlays add or override SOPs, compliance rules, KPIs and tools for an industry 
 
 ## Phase 6: Distribution
 - [x] Changelog (`CHANGELOG.md`)
-- [ ] Tagged releases and automated release notes
+- [x] Tagged GitHub releases (`v0.1.0` and `v0.2.0`)
+- [ ] Automated release notes
+- [x] Generated relationship maps (department maps, company map at [`manual/00-company-foundations/company-map.md`](manual/00-company-foundations/company-map.md) and `graph.json`) as the starting point for the documentation site *(unreleased; listed under Unreleased in [CHANGELOG.md](CHANGELOG.md))*
 - [ ] Documentation site
 - [ ] Listings in plugin marketplaces and skill directories
 - [ ] Example runtime: one end-to-end coded agent in `examples/` for teams that want to self-host
