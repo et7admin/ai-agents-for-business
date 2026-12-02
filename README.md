@@ -83,8 +83,8 @@ Copy [`templates/business-context.md`](templates/business-context.md) to a priva
 
 ```
 manual/                     Business operations manual (plain Markdown)
-  00-company-foundations/   Governance, agent incidents, roles directory, operating rhythm
-  <dept>/                   Charter, roles & RACI, SOPs, workflows, KPIs, tools & MCP
+  00-company-foundations/   Governance, agent incidents, roles directory, company map, operating rhythm
+  <dept>/                   Charter, roles & RACI, SOPs, workflows, KPIs, map, tools & MCP
 departments/                One Agent Plugin per department
   <dept>/
     plugin.json             Agent Plugins 1.0 manifest
@@ -95,7 +95,7 @@ departments/                One Agent Plugin per department
 packs/                      Generated copy-paste packs for chat apps (do not edit)
 templates/                  Templates for SOPs, KPIs, skills, agents and business context
 schemas/                    Closed JSON Schemas for SOP, KPI, role, skill and agent files
-scripts/                    validate.mjs, build.mjs, lib.mjs
+scripts/                    validate.mjs, build.mjs, maps.mjs, lib.mjs
 docs/                       Architecture, getting started, authoring guide
 ```
 

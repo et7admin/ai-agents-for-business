@@ -21,7 +21,7 @@ Thanks for helping. The most valuable contributions come from people who have ac
 6. **Vendor-neutral.** Skills name capabilities ("the CRM", "the accounting system"), not products. Product-specific tips go in a department's `tools-and-mcp.md`.
 7. **Works without connectors.** Each skill must describe what to do when no connector is available (ask the user to paste or upload).
 8. **No real data or invented statistics.** Use fictional examples only (`Northwind Supply`, `Jordan Lee`). Starter KPI targets are labeled as starting points to calibrate, not industry benchmarks, unless a primary source is cited.
-9. **Closed schemas and generated files.** All schemas enforce `additionalProperties: false`. Never hand-edit generated files: `departments/*/.claude-plugin/`, `departments/*/skills/*/references/`, `.claude-plugin/marketplace.json`, `packs/`, `manual/*/kpis.md` and `manual/00-company-foundations/roles-directory.md`. Run `npm run check` instead.
+9. **Closed schemas and generated files.** All schemas enforce `additionalProperties: false`. Never hand-edit generated files: `departments/*/.claude-plugin/`, `departments/*/skills/*/references/`, `.claude-plugin/marketplace.json`, `packs/`, `manual/*/kpis.md`, `manual/*/map.md`, `manual/00-company-foundations/roles-directory.md`, `manual/00-company-foundations/company-map.md` and `manual/00-company-foundations/graph.json`. Run `npm run check` instead.
 
 ## Workflow
 

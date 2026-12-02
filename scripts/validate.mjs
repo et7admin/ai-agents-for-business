@@ -9,7 +9,7 @@ import {
   ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, DEPT_BY_CODE, SENSITIVE_DOCS_BULLET,
   rel, read, readJson, walk, isDir, listDirs, departments, loadRoles, loadSops,
   loadKpis, loadSkills, loadAgents, skillSops, parseHardStops, autonomyRank,
-  anchorsOf, linksOf, isExternal,
+  anchorsOf, linksOf, isExternal, procedureSteps,
 } from './lib.mjs';
 
 // While department jobs run in parallel, checks that depend on their edits emit warnings.
@@ -183,13 +183,7 @@ for (const dept of depts) {
 for (const dept of depts) {
   for (const sop of perDept[dept].sops) {
     if (!sop.data?.id) continue;
-    const stepMap = new Map();
-    for (const line of sop.body.split('\n')) {
-      const cells = line.split('|').slice(1, -1).map((c) => c.trim());
-      if (cells.length < 5 || !/^\d+$/.test(cells[0])) continue;
-      stepMap.set(Number(cells[0]), { role: cells[2], autonomy: cells[3] });
-    }
-    sopStepMaps.set(sop.data.id, stepMap);
+    sopStepMaps.set(sop.data.id, procedureSteps(sop.body));
   }
 }
 

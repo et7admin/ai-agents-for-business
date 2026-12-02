@@ -18,7 +18,7 @@
 | Work passes quality checks the first time | [OPS-KPI-012 First-time quality pass rate](kpis.md#ops-kpi-012) |
 | Company SOPs stay current and trusted | [OPS-KPI-015 SOP review currency](kpis.md#ops-kpi-015) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Standard project stages and health
 

@@ -16,7 +16,7 @@
 | Revenue from existing customers stays intact | [CS-KPI-012 Gross revenue retention (GRR)](kpis.md#cs-kpi-012) |
 | Healthy accounts renew and expand | [CS-KPI-013 Net revenue retention (NRR)](kpis.md#cs-kpi-013) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Customer lifecycle stages and health bands
 

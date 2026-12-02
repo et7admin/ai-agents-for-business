@@ -54,6 +54,9 @@ Agent Skills and Agent Plugins are open standards supported by most agent tools,
 | Chat packs | `packs/<dept>/<role>/INSTRUCTIONS.md` + `KNOWLEDGE.md` | Claude Projects, custom GPTs, Copilot agents: instructions under 8,000 characters (preserving all skill triggers and all eight hard stops), plus a knowledge file with the role overview, skills and full SOPs |
 | Roles directory | `manual/00-company-foundations/roles-directory.md` | People reading the manual |
 | KPI tables | `manual/<dept>/kpis.md` | People reading the manual |
+| Department maps | `manual/<dept>/map.md` | People reading the manual: which agent uses which skill, which SOP steps each skill carries out, which steps stay with people, and linked procedures in other departments (Mermaid diagram plus table) |
+| Company map | `manual/00-company-foundations/company-map.md` | People reading the manual: how departments link through `related_sops`, with per-department counts |
+| Relationship graph | `manual/00-company-foundations/graph.json` | Tools and agents: every role, SOP, skill, agent and KPI as a node, and every RACI, KPI, `related_sops`, `sop_steps` and agent-skill link as an edge. Built only from explicit fields, nothing inferred |
 
 ## Traceability rules (enforced by `npm run validate`)
 

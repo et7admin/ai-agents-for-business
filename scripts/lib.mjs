@@ -112,6 +112,17 @@ export const skillSops = (skill) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
+/** Rows of an SOP's Procedure table: Map<stepNumber, { role, autonomy }>. */
+export function procedureSteps(sopBody) {
+  const steps = new Map();
+  for (const line of sopBody.split('\n')) {
+    const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+    if (cells.length < 5 || !/^\d+$/.test(cells[0])) continue;
+    steps.set(Number(cells[0]), { role: cells[2], autonomy: cells[3] });
+  }
+  return steps;
+}
+
 /** Extract the numbered hard stops under "## Hard stops" in governance-and-autonomy.md. */
 export function parseHardStops(governanceMarkdown) {
   const section = governanceMarkdown.split(/^##\s+Hard stops\s*$/m)[1]?.split(/^##\s+/m)[0] ?? '';

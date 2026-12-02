@@ -18,7 +18,7 @@
 | Leavers exit cleanly with same-day access removal | [HR-KPI-013 Offboarding same-day completion](kpis.md#hr-kpi-013) |
 | Payroll inputs are complete and accurate the first time | [HR-KPI-014 First-time-right payroll rate](kpis.md#hr-kpi-014) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Standard hiring stages
 

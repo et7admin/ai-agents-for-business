@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Generated relationship maps, built by `scripts/maps.mjs` during `npm run build` from the same frontmatter the validator checks (nothing inferred):
+  - `manual/<dept>/map.md`: a Mermaid diagram and table showing which role agent uses which skill, which SOP steps each skill carries out, which steps stay with people, the RACI, KPIs, and linked procedures in other departments.
+  - [`manual/00-company-foundations/company-map.md`](manual/00-company-foundations/company-map.md): how the departments link through `related_sops`, with per-department counts and procedure steps with agent help.
+  - [`manual/00-company-foundations/graph.json`](manual/00-company-foundations/graph.json): every role, SOP, skill, agent and KPI, and every link between them, for tools and agents to query.
+
+### Changed
+- The SOP Procedure-table parser moved to `scripts/lib.mjs` (`procedureSteps`) so the validator and the maps read steps the same way.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

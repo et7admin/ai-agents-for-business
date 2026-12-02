@@ -16,7 +16,7 @@
 | Leads reach sales while intent is still warm | [MKT-KPI-006 MQL routing and handoff time](kpis.md#mkt-kpi-006) |
 | Claims, consent and sender health stay clean | [MKT-KPI-009 Email unsubscribe and complaint rate](kpis.md#mkt-kpi-009), [MKT-KPI-013 Content claim and brand review pass rate](kpis.md#mkt-kpi-013) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Standard lead lifecycle stages
 

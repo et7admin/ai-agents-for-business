@@ -17,7 +17,7 @@
 | Leadership sees cash and budget risks early | [FIN-KPI-011 Operating expense variance to budget](kpis.md#fin-kpi-011), [FIN-KPI-013 Days cash on hand](kpis.md#fin-kpi-013) |
 | Statutory filings are never missed | [FIN-KPI-014 On-time compliance filing rate](kpis.md#fin-kpi-014) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Standard transaction and period statuses
 

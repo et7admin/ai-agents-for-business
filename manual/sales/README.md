@@ -16,7 +16,7 @@
 | Revenue is predictable | [SAL-KPI-008 Forecast accuracy](kpis.md#sal-kpi-008) |
 | Customers start well | [SAL-KPI-014 Handoff completeness](kpis.md#sal-kpi-014) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Standard pipeline stages
 

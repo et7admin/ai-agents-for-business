@@ -16,7 +16,7 @@
 | Critical business data can actually be restored on time | [IT-KPI-011 Restore test pass rate](kpis.md#it-kpi-011) |
 | Security threats are reported early and contained fast | [IT-KPI-012 Mean time to contain security incidents](kpis.md#it-kpi-012), [IT-KPI-014 Quarterly access review completion](kpis.md#it-kpi-014) |
 
-All KPIs: [kpis.md](kpis.md).
+All KPIs: [kpis.md](kpis.md). How the agents, skills and procedures connect: [map.md](map.md).
 
 ## Running IT with an outsourced MSP
 
