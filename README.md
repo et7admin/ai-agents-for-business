@@ -65,7 +65,7 @@ claude plugin install business-sales@ai-agents-for-business
 
 Other tools: copy `departments/<department>/skills/` into your tool's skills folder (such as `.agents/skills/` or `.claude/skills/`). Full macOS/Linux and Windows PowerShell commands are in [getting started](docs/getting-started.md).
 
-**Coming next — one connector URL:** MCP servers can publish skills directly ([Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview)). Phase 2 on the [roadmap](ROADMAP.md#phase-2-skills-over-mcp-server) adds a read-only server so teams can subscribe to skills from a single URL.
+**One connector URL (preview):** A read-only MCP server in [`servers/skills-mcp/`](servers/skills-mcp/) serves all department skills through the [Skills over MCP](https://modelcontextprotocol.io/extensions/skills/overview) extension (`io.modelcontextprotocol/skills`) over Streamable HTTP or stdio, so teams can subscribe to every skill from a single endpoint. Client and SDK support for the extension is still rolling out; see [`servers/skills-mcp/README.md`](servers/skills-mcp/README.md) for local and self-hosted setup.
 
 ### Tell the agents about your business
 
@@ -96,6 +96,7 @@ packs/                      Generated copy-paste packs for chat apps (do not edi
 templates/                  Templates for SOPs, KPIs, skills, agents and business context
 schemas/                    Closed JSON Schemas for SOP, KPI, role, skill and agent files
 scripts/                    validate.mjs, build.mjs, maps.mjs, lib.mjs
+servers/skills-mcp/         Read-only Skills over MCP server (stdio and Streamable HTTP)
 docs/                       Architecture, getting started, authoring guide
 ```
 

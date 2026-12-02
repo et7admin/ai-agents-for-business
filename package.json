@@ -11,7 +11,9 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && node scripts/validate.mjs"
+    "test": "node --test \"servers/skills-mcp/test/*.test.mjs\"",
+    "serve:skills": "node servers/skills-mcp/http.mjs",
+    "check": "node scripts/build.mjs && node scripts/validate.mjs && npm test"
   },
   "dependencies": {
     "ajv": "^8.17.1",

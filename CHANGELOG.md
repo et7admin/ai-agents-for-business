@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `manual/<dept>/map.md`: a Mermaid diagram and table showing which role agent uses which skill, which SOP steps each skill carries out, which steps stay with people, the RACI, KPIs, and linked procedures in other departments.
   - [`manual/00-company-foundations/company-map.md`](manual/00-company-foundations/company-map.md): how the departments link through `related_sops`, with per-department counts and procedure steps with agent help.
   - [`manual/00-company-foundations/graph.json`](manual/00-company-foundations/graph.json): every role, SOP, skill, agent and KPI, and every link between them, for tools and agents to query.
+- Read-only Skills over MCP server in [`servers/skills-mcp/`](servers/skills-mcp/) implementing the `io.modelcontextprotocol/skills` extension (MCP revision `2026-07-28` with legacy `initialize` fallback) over stdio (`stdio.mjs`) and stateless Streamable HTTP (`http.mjs`), serving every department skill and its `references/` files with raw-byte SHA-256 digests and sizes.
+- Node built-in test suite in `servers/skills-mcp/test/` wired into `npm test`, `npm run check`, and `.github/workflows/validate.yml`, plus `npm run serve:skills` to start the local HTTP server.
 
 ### Changed
 - The SOP Procedure-table parser moved to `scripts/lib.mjs` (`procedureSteps`) so the validator and the maps read steps the same way.

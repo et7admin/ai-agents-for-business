@@ -58,6 +58,10 @@ Agent Skills and Agent Plugins are open standards supported by most agent tools,
 | Company map | `manual/00-company-foundations/company-map.md` | People reading the manual: how departments link through `related_sops`, with per-department counts |
 | Relationship graph | `manual/00-company-foundations/graph.json` | Tools and agents: every role, SOP, skill, agent and KPI as a node, and every RACI, KPI, `related_sops`, `sop_steps` and agent-skill link as an edge. Built only from explicit fields, nothing inferred |
 
+### Skills over MCP server
+
+[`servers/skills-mcp/`](../servers/skills-mcp/) is a read-only, stateless MCP server implementing the Skills extension (`io.modelcontextprotocol/skills`, MCP revision `2026-07-28`, with legacy `initialize` fallback) over stdio and Streamable HTTP. It generates no files during `npm run build`; instead, it reads the built `departments/<dept>/skills/<skill>/` folders (`SKILL.md` and `references/`) once at startup, computes per-file SHA-256 digests and raw byte sizes, and serves `server/discover`, `skills/list`, `skills/get`, `resources/list`, `resources/templates/list` and `resources/read` from memory.
+
 ## Traceability rules (enforced by `npm run validate`)
 
 - All five frontmatter/YAML schemas (`sop`, `kpi`, `roles`, `skill`, `agent`) are closed (`additionalProperties: false`).
