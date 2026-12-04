@@ -1,6 +1,6 @@
 {
   "name": "business-customer-success",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Customer Support & Success department agents built on a written operations manual: ticket intake and triage, troubleshooting and response quality, escalations and incident communication, knowledge base maintenance, new-customer onboarding, customer health scoring, renewals and expansion, and cancellation/refund handling. Every skill follows a numbered SOP with human approval steps.",
   "author": {
     "name": "AI Agents for Business contributors",

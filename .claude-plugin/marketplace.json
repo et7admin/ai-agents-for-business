@@ -9,43 +9,43 @@
       "name": "business-customer-success",
       "source": "./departments/customer-success",
       "description": "Customer Support & Success department agents built on a written operations manual: ticket intake and triage, troubleshooting and response quality, escalations and incident communication, knowledge base maintenance, new-customer onboarding, customer health scoring, renewals and expansion, and cancellation/refund handling. Every skill follows a numbered SOP with human approval steps.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "business-finance",
       "source": "./departments/finance",
       "description": "Finance & accounting department agents built on a written operations manual: customer invoicing, overdue collections, supplier bill matching and payment-run prep, expense audits, bank reconciliation, month-end close, budget variance, 13-week cash flow forecasting and compliance tracking. Every skill follows a numbered SOP with strict fraud guardrails and human payment controls.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "business-hr",
       "source": "./departments/hr",
       "description": "HR and People department agents built on a written operations manual: headcount requests and job descriptions, structured candidate screening, interview kits and offers, new hire onboarding, handbook policy questions, performance reviews, leave management, offboarding and payroll change preparation. Every skill follows a numbered SOP with strict human guardrails on people and money decisions.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "business-it",
       "source": "./departments/it",
       "description": "IT department agents built on a written operations manual: service desk triage and troubleshooting, joiner/mover/leaver access preparation, device and asset lifecycle, patch compliance, backup and restore checks, security incident response, phishing analysis, SaaS vendor review and quarterly access audits. Every skill follows a numbered SOP with strict human security hard stops.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "business-marketing",
       "source": "./departments/marketing",
       "description": "Marketing department agents built on a written operations manual: quarterly planning and budget, campaign briefs and launch checks, content production and brand/claim review, email and list hygiene, MQL scoring and sales handoff, website and SEO audits, social publishing and community response, and performance reporting. Every skill follows a numbered SOP with human approval steps.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "business-operations",
       "source": "./departments/operations",
       "description": "Operations department agents built on a written operations manual: purchase requests and ordering, supplier due diligence and scorecards, project intake and kickoff, weekly RAG status and change control, capacity scheduling, inventory reordering, quality checks and CAPA, facilities and safety triage, and SOP change requests. Every skill follows a numbered SOP with human approval steps.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     },
     {
       "name": "business-sales",
       "source": "./departments/sales",
       "description": "Sales department agents built on a written operations manual: lead qualification, prospecting and outreach, discovery, proposals, pipeline review and forecast, closed-deal handoff, CRM hygiene and win/loss review. Every skill follows a numbered SOP with human approval steps.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

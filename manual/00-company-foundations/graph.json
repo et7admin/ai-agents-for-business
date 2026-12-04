@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/build.mjs (npm run build). Do not edit.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "departments": [{"id":"customer-success","title":"Customer Support & Success"},{"id":"finance","title":"Finance & Accounting"},{"id":"hr","title":"HR / People"},{"id":"it","title":"IT"},{"id":"marketing","title":"Marketing"},{"id":"operations","title":"Operations"},{"id":"sales","title":"Sales"}],
   "edge_types": {
     "owner": "sop -> role that owns the procedure",

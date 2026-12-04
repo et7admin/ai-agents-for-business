@@ -14,6 +14,8 @@ A small, stateless MCP server in `servers/skills-mcp/` that serves every departm
 - [x] Serve `skills/list`, `skills/get` and `resources/read` with `skill://<department>/<skill>/SKILL.md` URIs and per-file SHA-256 digests, so clients see updates and ask users to re-approve changed skills
 - [x] Load supporting files (`references/`) on demand only, as the spec requires
 - [x] Document local use and self-hosting for businesses that want their own
+- [x] Pass the official MCP conformance suite (all 39 Skills-extension checks) and MCP Inspector skill and digest verification over HTTP and stdio
+- [x] Container deploy files (`Dockerfile`, allowlist `.dockerignore`, `fly.toml`) and a `GET /healthz` check
 - [ ] Deploy as a public, read-only endpoint
 - [ ] Optional: serve a business's own `business-context.md` as a private resource in self-hosted setups
 - [ ] Later: action tools that use **elicitation** for A2 approvals, **tasks** for long audits and reports, and **MCP Apps** for an approval inbox and pipeline review screen
@@ -59,9 +61,9 @@ Overlays add or override SOPs, compliance rules, KPIs and tools for an industry 
 
 ## Phase 6: Distribution
 - [x] Changelog (`CHANGELOG.md`)
-- [x] Tagged GitHub releases (`v0.1.0` and `v0.2.0`)
+- [x] Tagged GitHub releases (`v0.1.0`, `v0.2.0` and `v0.3.0`)
 - [ ] Automated release notes
-- [x] Generated relationship maps (department maps, company map at [`manual/00-company-foundations/company-map.md`](manual/00-company-foundations/company-map.md) and `graph.json`) as the starting point for the documentation site *(unreleased; listed under Unreleased in [CHANGELOG.md](CHANGELOG.md))*
+- [x] Generated relationship maps (department maps, company map at [`manual/00-company-foundations/company-map.md`](manual/00-company-foundations/company-map.md) and `graph.json`) as the starting point for the documentation site *(v0.3.0)*
 - [ ] Documentation site
 - [ ] Listings in plugin marketplaces and skill directories
 - [ ] Example runtime: one end-to-end coded agent in `examples/` for teams that want to self-host

@@ -1,6 +1,6 @@
 {
   "name": "business-hr",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "HR and People department agents built on a written operations manual: headcount requests and job descriptions, structured candidate screening, interview kits and offers, new hire onboarding, handbook policy questions, performance reviews, leave management, offboarding and payroll change preparation. Every skill follows a numbered SOP with strict human guardrails on people and money decisions.",
   "author": {
     "name": "AI Agents for Business contributors",

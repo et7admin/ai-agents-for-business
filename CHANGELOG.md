@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
 ### Added
 - Generated relationship maps, built by `scripts/maps.mjs` during `npm run build` from the same frontmatter the validator checks (nothing inferred):
   - `manual/<dept>/map.md`: a Mermaid diagram and table showing which role agent uses which skill, which SOP steps each skill carries out, which steps stay with people, the RACI, KPIs, and linked procedures in other departments.
@@ -13,9 +15,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - [`manual/00-company-foundations/graph.json`](manual/00-company-foundations/graph.json): every role, SOP, skill, agent and KPI, and every link between them, for tools and agents to query.
 - Read-only Skills over MCP server in [`servers/skills-mcp/`](servers/skills-mcp/) implementing the `io.modelcontextprotocol/skills` extension (MCP revision `2026-07-28` with legacy `initialize` fallback) over stdio (`stdio.mjs`) and stateless Streamable HTTP (`http.mjs`), serving every department skill and its `references/` files with raw-byte SHA-256 digests and sizes.
 - Node built-in test suite in `servers/skills-mcp/test/` wired into `npm test`, `npm run check`, and `.github/workflows/validate.yml`, plus `npm run serve:skills` to start the local HTTP server.
+- Container deploy files for the skills server: a `Dockerfile` with an allowlist `.dockerignore` (only the server, `manual/` and `departments/`, never business-context files), a `fly.toml` for one always-on Fly.io machine, and a `GET /healthz` liveness check.
 
 ### Changed
 - The SOP Procedure-table parser moved to `scripts/lib.mjs` (`procedureSteps`) so the validator and the maps read steps the same way.
+
+### Fixed
+- The skills server now answers an `initialize` request framed as revision `2026-07-28` (modern `_meta`) with `404` and Method not found, as that revision requires for removed methods. Legacy clients that send a plain `initialize` still get the handshake. Found by the official MCP conformance suite.
 
 ## [0.2.0] - 2026-12-01
 
