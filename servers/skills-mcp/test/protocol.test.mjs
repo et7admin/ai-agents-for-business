@@ -184,6 +184,19 @@ test('resources/list and resources/templates/list conform to base Resources spec
   assert.equal(templatesRes.result.cacheScope, 'public');
 });
 
+test('initialize framed as 2026-07-28 (modern _meta) is a removed method: 404 / Method not found', () => {
+  const outcome = handler.handleMessageWithStatus({
+    jsonrpc: '2.0',
+    id: 'init-modern',
+    method: 'initialize',
+    params: { _meta: MODERN_META },
+  });
+  assert.equal(outcome.httpStatus, 404);
+  assert.equal(outcome.response.error.code, ERROR_CODES.METHOD_NOT_FOUND);
+  assert.equal(outcome.response.id, 'init-modern');
+  assert.equal(outcome.legacyInitialized, undefined);
+});
+
 test('legacy initialize handshake and post-initialize calls work without modern _meta', () => {
   const initOutcome = handler.handleMessageWithStatus({
     jsonrpc: '2.0',

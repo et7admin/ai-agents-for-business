@@ -1,0 +1,15 @@
+# Allowlist: send nothing to the image build except what the skills server needs (see Dockerfile).
+*
+!package.json
+!package-lock.json
+!scripts/lib.mjs
+!servers/skills-mcp/*.mjs
+!manual/
+!departments/
+
+# Never ship a filled-in business context, even if one sits inside an allowed folder.
+**/business-context.md
+**/business-context.local.md
+**/*.restricted.md
+**/.env
+**/.env.*

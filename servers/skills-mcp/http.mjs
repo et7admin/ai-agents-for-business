@@ -19,6 +19,7 @@ export const DEFAULT_HOST = '127.0.0.1';
 export const DEFAULT_PORT = 3333;
 export const DEFAULT_PATH = '/mcp';
 export const DEFAULT_MAX_BODY_BYTES = 1024 * 1024; // 1 MiB
+export const HEALTH_PATH = '/healthz';
 
 // Earlier Streamable HTTP revisions that carry MCP-Protocol-Version without 2026-07-28 headers/_meta.
 const LEGACY_HTTP_VERSIONS = new Set(['2025-11-25', '2025-06-18']);
@@ -210,6 +211,12 @@ export function createHttpServer({
       pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
     } catch {
       sendJson(res, 400, makeErrorResponse(undefined, ERROR_CODES.INVALID_REQUEST, 'Invalid request URL'));
+      return;
+    }
+    // Liveness probe for hosts and load balancers (outside the MCP endpoint; reveals nothing but "ok").
+    if (pathname === HEALTH_PATH && (req.method === 'GET' || req.method === 'HEAD')) {
+      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      res.end(req.method === 'HEAD' ? undefined : 'ok');
       return;
     }
     if (pathname !== path) {

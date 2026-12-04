@@ -168,6 +168,20 @@ test('HTTP end-to-end: discover -> list -> get -> read, transport rules, and cle
     const delMethod = await fetch(baseUrl, { method: 'DELETE' });
     assert.equal(delMethod.status, 405);
 
+    // 7b. Liveness probe: GET /healthz is 200 "ok", HEAD has no body, POST is not a probe, other paths stay 404
+    const healthUrl = new URL('/healthz', baseUrl);
+    const health = await fetch(healthUrl);
+    assert.equal(health.status, 200);
+    assert.equal(await health.text(), 'ok');
+    const healthHead = await fetch(healthUrl, { method: 'HEAD' });
+    assert.equal(healthHead.status, 200);
+    const healthPost = await fetch(healthUrl, { method: 'POST' });
+    assert.equal(healthPost.status, 404);
+    const otherPath = await fetch(new URL('/other', baseUrl));
+    assert.equal(otherPath.status, 404);
+    const healthBadOrigin = await fetch(healthUrl, { headers: { Origin: 'https://evil.example' } });
+    assert.equal(healthBadOrigin.status, 403);
+
     // 8. Missing/mismatched headers return 400 + -32020 HeaderMismatch
     const missingProto = await fetch(baseUrl, {
       method: 'POST',

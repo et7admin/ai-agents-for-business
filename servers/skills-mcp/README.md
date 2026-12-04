@@ -96,3 +96,18 @@ stdio (replace `<path-to-repo>` with the absolute path to your clone):
 - **Reverse proxy and TLS:** The HTTP server binds to `127.0.0.1` by default and speaks plain HTTP. For team or remote access, keep it bound to loopback and terminate TLS at a reverse proxy (such as nginx or Caddy) forwarding `/mcp`. Set `ALLOWED_ORIGINS` if browser-based clients connect from specific origins; requests with unrecognized `Origin` headers are rejected with `403 Forbidden`.
 - **Read-only and unauthenticated:** The server has no authentication layer because it serves only public MIT-licensed content from this repository. Do not place private company files (such as `business-context.md` or `business-context.restricted.md`) inside any skill directory.
 - **Updating skills after `git pull`:** Because the index is built once at startup, run `npm run build` (if source files changed) and restart the server after `git pull`. Restarting updates the published file digests in `skills/list` and `skills/get`, which causes conforming hosts to revoke prior content-bound approvals and prompt users to re-approve changed skills.
+- **Health check:** `GET /healthz` returns `200 ok` for load balancers and hosts. It sits outside the MCP endpoint and reveals nothing else.
+
+## Deploy as a container (Fly.io)
+
+The repository root has a `Dockerfile`, an allowlist `.dockerignore` and a `fly.toml` for one always-on machine. The image holds only what the server reads: `package.json`, the lockfile, `scripts/lib.mjs`, the server modules, `manual/` (for the department list) and `departments/` (the built skills). It never includes a filled-in `business-context.md` or any `*.restricted.md` file.
+
+Deploy from a clean checkout of a release tag, so the served digests match a published version and users are asked to re-approve skills only when a release changes them:
+
+```bash
+git worktree add ../aafb-deploy vX.Y.Z
+cd ../aafb-deploy
+fly deploy --ha=false   # one machine; Fly builds the image remotely
+```
+
+`--ha=false` keeps a single machine. Without it, Fly creates a spare machine and the cost roughly doubles. For a custom domain, run `fly certs add <hostname>` and create the DNS record it prints (a `CNAME` to the app's `.fly.dev` name works for a subdomain).

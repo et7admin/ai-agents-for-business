@@ -449,8 +449,13 @@ export function createHandler(
     const params = message.params;
 
     try {
-      // Legacy initialize handshake (for 2025-11-25 and earlier clients such as Claude Code).
-      if (method === 'initialize') {
+      const hasModernMeta = isPlainObject(params) && isPlainObject(params._meta) &&
+        Object.hasOwn(params._meta, 'io.modelcontextprotocol/protocolVersion');
+
+      // Legacy initialize handshake (for 2025-11-25 and earlier clients such as Claude Code). A request framed as
+      // 2026-07-28 (modern _meta) never takes it: initialize was removed in that revision, so it falls through to
+      // the modern path and gets Method not found (HTTP 404), as the spec requires for removed methods.
+      if (method === 'initialize' && !hasModernMeta) {
         const requested = typeof params?.protocolVersion === 'string' ? params.protocolVersion : null;
         const negotiated = requested && LEGACY_VERSIONS.includes(requested) ? requested : '2025-11-25';
         return {
@@ -465,8 +470,6 @@ export function createHandler(
         };
       }
 
-      const hasModernMeta = isPlainObject(params) && isPlainObject(params._meta) &&
-        Object.hasOwn(params._meta, 'io.modelcontextprotocol/protocolVersion');
       const useLegacy = Boolean(context.legacy) && !hasModernMeta;
 
       if (!useLegacy) {
