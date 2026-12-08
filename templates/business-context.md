@@ -164,7 +164,7 @@ Who holds each role (in a small business, one person usually holds several). Rol
 |  | Closed won / Closed lost | 100% / 0% |  |
 
 ## 8. Approval limits and autonomy
-Default for every skill is **A1 (agent drafts, a human acts)**. Raise individual steps one level at a time only when you trust the output, and set a rate and value cap for any step raised to **A3**. See [governance and autonomy](../manual/00-company-foundations/governance-and-autonomy.md).
+Default for every skill is **A1 (agent drafts, a human acts)**. Raise individual steps one level at a time only when the evidence in the agent's brief meets the bar you agreed in advance, and set a rate and value cap for any step raised to **A3**. Put the approver's name and the date of that evidence in the **Approver** column. See [governance and autonomy](../manual/00-company-foundations/governance-and-autonomy.md) and [Adopting an agent](../manual/00-company-foundations/adopting-agents.md).
 
 Each department file pasted under section 10 has its own `<CODE>-A Autonomy raises` table. Sales skills also read the baseline table below:
 

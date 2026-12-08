@@ -1,13 +1,13 @@
 ---
 name: propose-sop-change
-description: Evaluates and drafts a proposed improvement or change to any SOP across the company manual. Checks the 3-incident / critical-gap evidence rule, runs the six-point RACI, autonomy and hard-stop traceability check, picks the right Patch/Minor/Major version bump, and drafts synchronized SOP/skill redlines and a rollout note. Use when someone says "we should update this SOP", "propose an SOP change", "agents keep getting step X wrong" or during quarterly SOP reviews.
+description: Evaluates and drafts a proposed improvement or change to any SOP across the company manual. Checks the 3-incident / critical-gap evidence rule, runs the seven-point RACI, autonomy, hard-stop and agent-test traceability check, picks the right Patch/Minor/Major version bump, and drafts synchronized SOP/skill redlines and a rollout note. Use when someone says "we should update this SOP", "propose an SOP change", "agents keep getting step X wrong" or during quarterly SOP reviews.
 license: MIT
 metadata:
   sop: OPS-SOP-009
   sop_steps: "OPS-SOP-009: 1-5, 8"
   department: operations
   autonomy: A1
-  version: 0.2.0
+  version: 0.3.0
   capabilities: documents, chat
 ---
 
@@ -25,13 +25,14 @@ Carries out **OPS-SOP-009 Process improvement and SOP change requests**: [refere
 
 ## Steps
 1. **Trigger & evidence check.** Test whether the proposal is backed by **3+ occurrences** (a real pattern), an immediate **safety, fraud, legal or hard-stop gap**, an approved **tool/regulatory/process change**, or a **scheduled review**. If it stems from a single non-critical anecdote, recommend logging it on a **watch list** rather than rewriting the SOP—unless the user explicitly asks you to draft the option anyway.
-2. **Run the six-point traceability and safety check:**
+2. **Run the seven-point traceability and safety check:**
    - **Hard stops:** verify no step involving signing, moving money, out-of-policy pricing, people decisions, legal/regulatory statements, irreversible deletion, access/security settings or executive/regulator first contact is set above `A1`. Reject any ask to automate a hard stop and explain why.
    - **Autonomy alignment:** verify every step autonomy is `≤ max_autonomy`, every linked skill's `metadata.sop_steps` lists the exact steps it covers with `metadata.autonomy` equal to the highest listed step, and any autonomy increase moves only **one level** with weeks of clean performance evidence. If an external agent error triggered the request, remind the user to drop live autonomy in `business-context.md` (section 8 / `<DEPT>-A`) back to `A1` immediately.
    - **Roles & RACI:** verify every step role is a valid company role ID (`owner-ceo`, `head-of-sales`, `sales-manager`, `account-executive`, `sales-development-rep`, `solutions-engineer`, `sales-operations`, `head-of-marketing`, `demand-generation-manager`, `content-marketer`, `marketing-operations`, `creative-designer`, `head-of-customer-success`, `customer-success-manager`, `support-lead`, `support-agent`, `onboarding-specialist`, `finance-manager`, `bookkeeper`, `accounts-payable-specialist`, `accounts-receivable-specialist`, `external-accountant`, `legal-counsel`, `head-of-operations`, `operations-coordinator`, `project-manager`, `procurement-specialist`, `head-of-people`, `hr-generalist`, `recruiter`, `line-manager`, `employee`, `payroll-administrator`, `head-of-it`, `it-support-technician`, `systems-administrator`, `security-lead`, or a custom role confirmed by the user in `business-context.md` section 6), appears in the SOP's `raci` with one `accountable` role, and matches the department's `roles-and-raci.md` row.
    - **Cross-department impact:** identify any upstream or downstream handoff affected and name the department heads / roles to consult.
    - **Skill, guardrail & KPI sync:** note whether any linked `SKILL.md`, role-agent file, `roles-and-raci.md` row or `kpis.yaml` entry needs a matching edit, checking that skills at `A2/A3` include the standard `**Approvals:**` bullet and skills handling documents/contracts/invoices/medical notes include `**Sensitive documents:**`.
    - **Permanent IDs:** if retiring an SOP, set `status: retired`—never delete or reuse its ID.
+   - **Agent test cases:** if the change touches a step an agent helps with, state that the agent's owner must rerun its test cases against the bar in its agent brief before the change goes live, and record the result in the brief. If no test cases exist yet, say so and recommend creating them (see Adopting an agent in the company foundations).
 3. **Select the version bump and approvers:**
    - **Patch** (`x.y.Z`): wording/typos/examples only → SOP `owner` (usually the department head).
    - **Minor** (`x.Y.0`): step, decision-rule, checklist, input/output or KPI change → SOP `owner` (+ `accountable` role and consulted departments).
@@ -53,6 +54,7 @@ Carries out **OPS-SOP-009 Process improvement and SOP change requests**: [refere
 - Autonomy & `sop_steps` aligned: <✔ | fix needed>
 - RACI & role IDs valid (single A, matches table): <✔ | fix needed>
 - Linked skills, guardrails & KPIs synced: <none | list>
+- Agent test cases to rerun before go-live: <none | agent and owner | none exist yet: create them>
 
 ## Proposed redline — <SOP-ID>
 **Replace:**

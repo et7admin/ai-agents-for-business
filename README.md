@@ -23,7 +23,7 @@ This repo starts from how a well-run small business actually operates:
 | **Operations manual** | Department charters, roles and RACI, numbered SOPs, workflows, KPIs, tool stacks | [`manual/`](manual/) |
 | **Agent plugins** | Skills mapped to exact SOP steps, role agents that coordinate them, optional connector configs | [`departments/`](departments/) |
 | **Chat-app packs** | Ready-to-paste role instructions and knowledge bundles for non-technical chat tools | [`packs/`](packs/) |
-| **Governance** | Autonomy levels (`A0`–`A3`), eight hard stops, kill switch, [agent-incident playbook](manual/00-company-foundations/agent-incidents.md) | [`manual/00-company-foundations/`](manual/00-company-foundations/) |
+| **Governance** | Autonomy levels (`A0`–`A3`), eight hard stops, kill switch, [agent-incident playbook](manual/00-company-foundations/agent-incidents.md), and [Adopting an agent](manual/00-company-foundations/adopting-agents.md): test it on real cases and run it in the shadow before you rely on it | [`manual/00-company-foundations/`](manual/00-company-foundations/) |
 | **Vertical overlays** | Industry-specific SOPs, compliance rules and KPIs layered on top of the departments | [`verticals/`](verticals/) *(planned)* |
 
 Every skill names the exact SOP steps it carries out (`metadata.sop_steps`), and its autonomy ceiling cannot exceed those steps.

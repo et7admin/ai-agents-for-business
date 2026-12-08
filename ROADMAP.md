@@ -40,6 +40,8 @@ Closed in v0.2:
 - [x] Agent-governance hardening (system-log audit rule, tool scoping, A3 rate caps, kill switch and [agent incidents](manual/00-company-foundations/agent-incidents.md)), step-level validator checks, issue templates, `CODEOWNERS` and `CHANGELOG.md`
 
 Next for these departments:
+- [x] [Adopting an agent](manual/00-company-foundations/adopting-agents.md): the path from idea to trusted agent (fit check, agent brief with the bar agreed in advance, test cases from real work, shadow run, go-live with a rollback trigger, named owner), with [agent brief](templates/agent-brief.md) and [test case](templates/agent-test-cases.md) templates *(unreleased)*
+- [ ] Starter test cases for each skill: fictional but realistic cases with the right result and why, so a business can see the bar before building its own set from real work
 - [ ] Field testing with real small businesses and iterating from practitioner feedback
 
 ## Phase 4: Remaining departments

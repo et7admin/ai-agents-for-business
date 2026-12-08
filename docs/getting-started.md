@@ -60,6 +60,14 @@ Connect only what a role needs, and use per-skill tool scoping (`allowed-tools` 
 
 Every skill starts at **`A1` (the agent drafts, you review and act)**. Keep new skills at `A1` for the first few weeks. Raise a step one level at a time only when its output has been consistently right, and record a per-hour/day rate cap whenever a step is raised to `A3`. See [governance and autonomy](../manual/00-company-foundations/governance-and-autonomy.md) and [agent incidents](../manual/00-company-foundations/agent-incidents.md).
 
+Before you rely on an agent for a job, follow [Adopting an agent](../manual/00-company-foundations/adopting-agents.md). In short:
+
+1. **Check the job suits an agent,** and that a simpler tool or a fixed rule wouldn't do.
+2. **Write a one-page [agent brief](../templates/agent-brief.md)** with the bar it must meet, agreed with whoever approves it before you start.
+3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back.
+4. **Run it in the shadow** next to the person who does the work today, for two to four weeks, before anything it produces is used.
+5. **Go live narrow, with a rollback trigger,** and name an owner who rechecks it after every change, including a new AI model.
+
 ## Rolling out to a team
 
 1. **One shared context, separate restricted files.** Keep the shared `business-context.md` somewhere the team can read and only its owner can edit, outside any public repo. Store confidential `<CODE>-R` parameters in `business-context.restricted.md` with access restricted to the named roles (`owner-ceo`, `head-of-people`, `head-of-it`, `finance-manager`).

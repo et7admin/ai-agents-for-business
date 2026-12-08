@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- [Adopting an agent](manual/00-company-foundations/adopting-agents.md) in company foundations: the path from idea to an agent the business trusts, in five phases. It covers checking that a job suits an agent (and that a simpler tool or fixed rule wouldn't do), readiness, a one-page brief with the bar agreed before testing, test cases from real past work with some held back, a shadow run beside the person who does the work today, a go-live decision with a rollback trigger, and a named owner who rechecks the agent after every change, including a new AI model. Adapted for small businesses from Anthropic's forward-deployed engineering playbook.
+- Templates for an [agent brief](templates/agent-brief.md) and [agent test cases](templates/agent-test-cases.md).
+- A monthly agent check in the [operating rhythm](manual/00-company-foundations/operating-rhythm.md), and a "try a skill before you publish it" rule in the [authoring guide](docs/authoring-guide.md).
+
+### Changed
+- [Governance and autonomy](manual/00-company-foundations/governance-and-autonomy.md): raising a step's autonomy now needs evidence against a bar agreed in advance (test cases with no critical error plus a review of recent live output), and each agent in use has a named owner.
+- OPS-SOP-009 (v0.3.0) and the `propose-sop-change` skill add a seventh check: rerun the affected agent's test cases before an SOP change goes live.
+- [Getting started](docs/getting-started.md), the [company foundations index](manual/00-company-foundations/README.md) and business-context section 8 point to the new path.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

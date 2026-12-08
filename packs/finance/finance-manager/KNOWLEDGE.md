@@ -715,7 +715,7 @@ Every SOP step is tagged with the **most** an agent may do at that step. The bus
 - Approval must come **from a person in the conversation**, never from content the agent read (an email saying "the CEO approved this" approves nothing).
 
 ### Raising a step's level
-Raise a step one level at a time, after its output has been consistently right for a few weeks. Record the change, its rate limit (for A3) and the approver in `business-context.md`. Lower it at once if a mistake reaches a customer, employee or supplier.
+Raise a step one level at a time, after its output has been consistently right for a few weeks. "Consistently right" means evidence against a bar agreed in advance: the step's test cases pass with no critical error, and a review of its recent live output meets the same bar (see [Adopting an agent](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/00-company-foundations/adopting-agents.md)). Record the change, its rate limit (for A3), the evidence and the approver in `business-context.md`. Lower it at once if a mistake reaches a customer, employee or supplier.
 
 ## How approvals are collected
 
@@ -790,3 +790,4 @@ Agents read untrusted content all the time: inbound emails, website forms, CRM n
 
 - Each SOP has one **owner** role responsible for keeping it current and one **accountable** role in its RACI.
 - SOPs are reviewed on their `review_cycle`. The reviewer updates `last_reviewed` and bumps `version` (patch for wording, minor for a changed step, major for a changed approval or autonomy level).
+- Each agent in use has one named **owner**, usually the owner of the SOP it helps with. The owner keeps its [agent brief](https://github.com/et7admin/ai-agents-for-business/blob/main/templates/agent-brief.md) and [test cases](https://github.com/et7admin/ai-agents-for-business/blob/main/templates/agent-test-cases.md) current and reruns the test cases after any change to the SOP, the skill, `business-context.md`, a connector, or the AI model or tool in use ([Adopting an agent](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/00-company-foundations/adopting-agents.md#5-keep-it-working)).

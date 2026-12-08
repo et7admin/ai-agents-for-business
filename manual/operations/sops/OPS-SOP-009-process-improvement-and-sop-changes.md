@@ -2,7 +2,7 @@
 id: OPS-SOP-009
 title: Process improvement and SOP change requests
 department: operations
-version: 0.2.0
+version: 0.3.0
 status: active
 owner: head-of-operations
 raci:
@@ -26,7 +26,7 @@ skills: [propose-sop-change]
 related_sops: [OPS-SOP-007, OPS-SOP-004, SAL-SOP-008]
 max_autonomy: A1
 review_cycle: semiannual
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-07
 ---
 
 # OPS-SOP-009 Process improvement and SOP change requests
@@ -64,13 +64,14 @@ Per [governance and autonomy](../../00-company-foundations/governance-and-autono
 | 8 | Announce the change to everyone in the SOP's RACI: 3-bullet summary of what changed, why, when it takes effect, and any walkthrough needed for Minor/Major updates | operations-coordinator | A1 | Rollout note & training log |
 
 ## Traceability and safety impact checklist
-Before any SOP change goes for approval, check all six items:
+Before any SOP change goes for approval, check all seven items:
 1. **Hard stops intact:** no step touching signing, moving money, out-of-policy pricing, people decisions, legal/regulatory statements, irreversible deletion, access/security settings or executive/regulator first contact is above `A1` ([governance](../../00-company-foundations/governance-and-autonomy.md#hard-stops)).
 2. **Autonomy aligned:** every step's autonomy is `≤ max_autonomy`, and every linked skill's `metadata.sop_steps` lists the exact steps it covers with `metadata.autonomy` equal to the highest listed step. Autonomy rises one level at a time, backed by weeks of clean output.
 3. **Roles valid:** every role in the step table exists in `roles.yaml`, appears in the SOP's `raci` (with exactly one `accountable` role), and matches the department's `roles-and-raci.md` row.
 4. **Skills and agents synchronized:** if procedure steps, decision rules or outputs changed, linked `SKILL.md` files (including `**Approvals:**` for A2+ and `**Sensitive documents:**` where applicable) and role agents mirror the update.
 5. **IDs permanent:** retired SOPs keep their ID with `status: retired`; numbers are never reused.
 6. **Quarterly review hygiene:** during the quarterly review ([OPS-KPI-015](../kpis.md#ops-kpi-015)), update `last_reviewed` only after confirming with practitioners that the written steps match reality.
+7. **Agent test cases rerun:** if the change touches a step an agent helps with, the agent's owner reruns its [test cases](../../../templates/agent-test-cases.md) against the bar in its [agent brief](../../../templates/agent-brief.md) before the change goes live, and records the result in the brief ([Adopting an agent](../../00-company-foundations/adopting-agents.md#5-keep-it-working)).
 
 ## Decision rules
 - **One anecdote is a watch item, not an SOP rewrite**—unless it exposed a safety hazard, fraud vector, legal breach or missing hard stop.
@@ -79,7 +80,7 @@ Before any SOP change goes for approval, check all six items:
 
 ## Quality checks
 - [ ] Change proposal cites concrete evidence, an approved tool/regulatory change or a scheduled review.
-- [ ] All six items in the traceability and safety impact checklist passed.
+- [ ] All seven items in the traceability and safety impact checklist passed.
 - [ ] Version number was bumped using the Patch / Minor / Major rule, and linked RACI/KPI/skill files were synced (for repository maintainers, `npm run check` passed with 0 errors).
 - [ ] Affected people were notified (and briefed live for Major changes).
 
@@ -94,4 +95,4 @@ Before any SOP change goes for approval, check all six items:
 Change request, impact check, approval record, version history (wiki/drive history or git log) of the SOP/skill change and rollout communications.
 
 ## Agent notes
-[`propose-sop-change`](../../../departments/operations/skills/propose-sop-change/SKILL.md) operates strictly at **A1** (steps 1–5 and 8): it evaluates evidence against the 3-incident / critical-gap / scheduled-review rule, runs the six-point traceability and hard-stop check, calculates the Patch/Minor/Major version bump, and drafts exact redlines for the SOP (plus any affected `SKILL.md`, RACI row or KPI) and a 3-bullet rollout announcement. An agent **never** approves or publishes changes to SOPs, governance rules or autonomy settings on its own.
+[`propose-sop-change`](../../../departments/operations/skills/propose-sop-change/SKILL.md) operates strictly at **A1** (steps 1–5 and 8): it evaluates evidence against the 3-incident / critical-gap / scheduled-review rule, runs the seven-point traceability, hard-stop and agent-test check, calculates the Patch/Minor/Major version bump, and drafts exact redlines for the SOP (plus any affected `SKILL.md`, RACI row or KPI) and a 3-bullet rollout announcement. An agent **never** approves or publishes changes to SOPs, governance rules or autonomy settings on its own.
