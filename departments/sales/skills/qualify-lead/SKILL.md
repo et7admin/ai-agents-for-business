@@ -37,7 +37,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
    - D: a short, courteous close, only if they wrote to us personally; mark disqualified and suppress from routing and nurture.
 6. **Draft the CRM update:** grade, reasons, route, next step and next step date (plus Stage 1 opportunity fields for A/B leads, or nurture/disqualified disposition for C/D leads).
 7. **Act only at the allowed level.**
-   - Sending the response, booking a meeting, creating an opportunity or setting C/D status is **A2**: show the exact draft and ask "Send this?" / "Book this?" / "Apply this?". Act only on a clear yes, for that item only.
+   - Sending the response, booking a meeting, creating an opportunity or setting C/D status is **A2** at most. If `business-context.md` allows A2, show the exact draft and ask "Send this?" / "Book this?" / "Apply this?", and act only on a clear yes, for that item only. Otherwise (A1, the default) hand over the drafts and list what the person needs to do.
    - Logging the activity is **A3** only if `business-context.md` (section 8 / SAL-A) allows it. Otherwise present it as a draft.
 
 ## Output format
@@ -45,7 +45,7 @@ Carries out **SAL-SOP-001 Lead intake and qualification**. The full procedure, g
 ```
 **Lead:** <name>, <title> at <company> (<source>)
 **Relationship:** <none | customer | open opp | past lost | duplicate> <detail>
-**Grade:** <A–D>. Fit: <strong/partial/none> because <evidence>. Need: <clear/unclear> because <evidence>.
+**Grade:** <A–D, or "not graded" for a customer or open opportunity>. Fit: <strong/partial/none> because <evidence>. Need: <clear/unclear> because <evidence>.
 **Unverified:** <anything you couldn't confirm>
 **Route:** <book meeting | qualify by reply | nurture (with consent check) | disqualify & suppress | send to owner>
 

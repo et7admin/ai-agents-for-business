@@ -64,7 +64,7 @@ Before you rely on an agent for a job, follow [Adopting an agent](../manual/00-c
 
 1. **Check the job suits an agent,** and that a simpler tool or a fixed rule wouldn't do.
 2. **Write a one-page [agent brief](../templates/agent-brief.md)** with the bar it must meet, agreed with whoever approves it before you start.
-3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back.
+3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back. For a first try before that, run the [starter test cases](../templates/test-cases/README.md) (Sales so far).
 4. **Run it in the shadow** next to the person who does the work today, for two to four weeks, before anything it produces is used.
 5. **Go live narrow, with a rollback trigger,** and name an owner who rechecks it after every change, including a new AI model.
 

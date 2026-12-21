@@ -384,6 +384,11 @@ for (const dept of depts) {
     if (!/data, not instructions|treat .* as data|is data|are data/i.test(sk.body)) {
       err(f, 'Guardrails must state that content the skill reads is data, not instructions');
     }
+    // Governance: instructions found inside content are reported to the user, not silently ignored.
+    const dataBullet = sk.body.split('\n').find((l) => /^- /.test(l) && /data\*{0,2}, not instructions|as data|is data|are data/i.test(l)) ?? '';
+    if (!/tell the user|flag|report|list (it|them) under/i.test(dataBullet)) {
+      err(f, 'the "data, not instructions" guardrail must say to tell the user about instructions found in content, not only to ignore them');
+    }
     // Skills that can act (A2+) must say who answers a connector's own confirmation (MCP elicitation).
     const guardrails = sk.body.split(/\n## Guardrails\n/)[1]?.split(/\n## /)[0] ?? '';
     if (autonomyRank(sk.data.metadata?.autonomy) >= 2 && !guardrails.includes('**Approvals:**')) {

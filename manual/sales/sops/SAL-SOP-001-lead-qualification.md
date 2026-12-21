@@ -2,7 +2,7 @@
 id: SAL-SOP-001
 title: Lead intake and qualification
 department: sales
-version: 0.2.0
+version: 0.3.0
 status: active
 owner: sales-manager
 raci:
@@ -27,7 +27,7 @@ skills: [qualify-lead]
 related_sops: [SAL-SOP-002, SAL-SOP-003, SAL-SOP-007, MKT-SOP-004, MKT-SOP-005]
 max_autonomy: A3
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-21
 ---
 
 # SAL-SOP-001 Lead intake and qualification
@@ -60,7 +60,7 @@ A lead record is created, or a message arrives that could be from a potential bu
 
 **Fit** (from the ICP in `business-context.md`): compare industry, company size, geography and the contact's role.
 - **Strong:** matches on all four, no disqualifiers.
-- **Partial:** matches on most, or the contact isn't a buyer but can reach one.
+- **Partial:** matches on two or three, or the contact isn't a buyer but can reach one.
 - **None:** fails a disqualifier, or matches on one or fewer.
 
 **Need** (from the lead's message, behavior and research):
@@ -80,7 +80,7 @@ A lead record is created, or a message arrives that could be from a potential bu
 - **Event or partner lists:** pass raw event or partner lists through [MKT-SOP-004](../../marketing/sops/MKT-SOP-004-email-and-list-management.md) import and consent verification before enrolling anyone in nurture.
 - **Existing customer:** don't qualify. Route to the account owner or customer success, same day.
 - **Open opportunity exists:** link the lead to it and tell the opportunity owner. Don't create a second opportunity.
-- **Past closed-lost:** tell the previous owner, and qualify again only if the loss reason no longer applies.
+- **Past closed-lost:** tell the previous owner, and qualify again only if the loss reason no longer applies. If the territory now belongs to someone else, the sales-manager decides who takes it.
 - **Competitor or researcher:** respond politely if appropriate. Share only public information.
 - **Not a lead** (spam, vendor pitch, job seeker): don't create an opportunity. Route or archive.
 

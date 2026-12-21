@@ -41,7 +41,8 @@ Closed in v0.2:
 
 Next for these departments:
 - [x] [Adopting an agent](manual/00-company-foundations/adopting-agents.md): the path from idea to trusted agent (fit check, agent brief with the bar agreed in advance, test cases from real work, shadow run, go-live with a rollback trigger, named owner), with [agent brief](templates/agent-brief.md) and [test case](templates/agent-test-cases.md) templates *(unreleased)*
-- [ ] Starter test cases for each skill: fictional but realistic cases with the right result and why, so a business can see the bar before building its own set from real work
+- [x] [Starter test cases](templates/test-cases/README.md) for the 10 Sales skills *(unreleased)*
+- [ ] Starter test cases for the other six departments: fictional but realistic cases with the right result and why, so a business can see the bar before building its own set from real work
 - [ ] Field testing with real small businesses and iterating from practitioner feedback
 
 ## Phase 4: Remaining departments

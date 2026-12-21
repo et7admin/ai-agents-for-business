@@ -93,7 +93,7 @@ departments/                One Agent Plugin per department
     agents/<role>.md        Role agents that coordinate the skills
     .claude-plugin/         Generated Claude Code adapter (do not edit)
 packs/                      Generated copy-paste packs for chat apps (do not edit)
-templates/                  Templates for SOPs, KPIs, skills, agents and business context
+templates/                  Templates for SOPs, KPIs, skills, agents and business context, plus starter test cases
 schemas/                    Closed JSON Schemas for SOP, KPI, role, skill and agent files
 scripts/                    validate.mjs, build.mjs, maps.mjs, lib.mjs
 servers/skills-mcp/         Read-only Skills over MCP server (stdio and Streamable HTTP)

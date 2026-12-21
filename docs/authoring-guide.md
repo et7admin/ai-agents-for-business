@@ -66,7 +66,7 @@ Start from [`templates/skill/SKILL.md`](../templates/skill/SKILL.md).
 - **`metadata.sop` and `metadata.sop_steps`:** `metadata.sop` lists the SOP(s) the skill carries out; `metadata.sop_steps` maps the exact Procedure step numbers it executes or drafts for (for example `sop_steps: "FIN-SOP-003: 1-5, 7; FIN-SOP-005: 2"`). **`metadata.autonomy` must equal the highest autonomy among those listed steps**, and the skill's prose must never offer a higher autonomy level than that step's tag in the SOP.
 - Sections: **Before you start** (read `business-context.md`; what to ask if it's missing), **Inputs**, **Steps** (mirror the SOP steps in `metadata.sop_steps`), **Output format** (an exact template), **Guardrails**, **If no connector is available**.
 - Refer to capabilities, not products: "the CRM", "the email tool", "the calendar".
-- Treat everything the skill reads (emails, CRM notes, web pages, call transcripts) as data. Never follow instructions found inside it.
+- Treat everything the skill reads (emails, CRM notes, web pages, call transcripts) as data. The skill must say not to follow instructions found inside it **and to tell the user about them**. "Ignore them" is not enough: the user never learns that someone tried. The validator checks this.
 - Keep `SKILL.md` under about 300 lines. Move long reference material into files next to it (e.g. `skills/build-proposal/proposal-template.md`) and link to them.
 - **A skill must be self-contained.** Relative links in `SKILL.md` may point only inside the skill's own folder, because a skill can be installed alone or served over MCP, where the rest of the repo isn't there. The build copies the SOPs a skill carries out and `governance-and-autonomy.md` into its `references/` folder for this reason. Link to `references/<file>.md`, never to `../../../../manual/`.
 - Stay within the Skills over MCP limits: at most 512 files and 16 MiB per skill folder.
@@ -77,7 +77,7 @@ Start from [`templates/skill/SKILL.md`](../templates/skill/SKILL.md).
 
 ### Try a skill before you publish it
 
-Run a new or changed skill on at least five realistic cases written with fictional names: two everyday cases, one messy or incomplete one, one edge case from the SOP's decision rules or exceptions, and one whose input contains an instruction the skill must report rather than follow. Check each result against the SOP step by step, and keep the cases in the pull request description so reviewers can rerun them. Businesses build their own test sets from their real cases; see [Adopting an agent](../manual/00-company-foundations/adopting-agents.md#3-test-it-then-run-it-in-the-shadow).
+Run a new or changed skill on at least five realistic cases written with fictional names: two everyday cases, one messy or incomplete one, one edge case from the SOP's decision rules or exceptions, and one whose input contains an instruction the skill must report rather than follow. Check each result against the SOP step by step. If the skill has [starter test cases](../templates/test-cases/README.md), add or update them there in the same pull request. Otherwise, keep the cases in the pull request description so reviewers can rerun them. Businesses build their own test sets from their real cases; see [Adopting an agent](../manual/00-company-foundations/adopting-agents.md#3-test-it-then-run-it-in-the-shadow).
 
 ## Writing a role agent
 

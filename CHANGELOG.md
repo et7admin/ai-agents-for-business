@@ -8,12 +8,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - [Adopting an agent](manual/00-company-foundations/adopting-agents.md) in company foundations: the path from idea to an agent the business trusts, in five phases. It covers checking that a job suits an agent (and that a simpler tool or fixed rule wouldn't do), readiness, a one-page brief with the bar agreed before testing, test cases from real past work with some held back, a shadow run beside the person who does the work today, a go-live decision with a rollback trigger, and a named owner who rechecks the agent after every change, including a new AI model. Adapted for small businesses from Anthropic's forward-deployed engineering playbook.
+- [Starter test cases](templates/test-cases/README.md) for the 10 Sales skills: 50 fictional cases with the right result, the reason and the critical error to watch for, plus a filled-in example business context. Each skill has two everyday cases, one messy, one edge case and one with a planted instruction.
 - Templates for an [agent brief](templates/agent-brief.md) and [agent test cases](templates/agent-test-cases.md).
 - A monthly agent check in the [operating rhythm](manual/00-company-foundations/operating-rhythm.md), and a "try a skill before you publish it" rule in the [authoring guide](docs/authoring-guide.md).
 
 ### Changed
 - [Governance and autonomy](manual/00-company-foundations/governance-and-autonomy.md): raising a step's autonomy now needs evidence against a bar agreed in advance (test cases with no critical error plus a review of recent live output), and each agent in use has a named owner.
 - OPS-SOP-009 (v0.3.0) and the `propose-sop-change` skill add a seventh check: rerun the affected agent's test cases before an SOP change goes live.
+- Sales skills, after running them on the starter cases:
+  - Seven skills now tell the user about instructions planted in notes, emails or web pages. They used to say only to ignore them, which hid the attempt from the user.
+  - Six skills hand over drafts unless the business context allows A2, so they match the A1 default.
+  - `draft-outreach` ends a sequence on any reply, prepares the approval request when only C-level sign-off is missing, and never says a contact is removed before the suppression is applied.
+  - `summarize-sales-call` copies unclear figures word for word and has a Flags line. `build-proposal` keeps pending discounts and internal notes out of the buyer's documents.
+  - `analyze-win-loss` includes the win-rate formula and a date for each change. `handoff-closed-deal`, `prep-discovery-call`, `qualify-lead` and `review-pipeline` have smaller clarifications.
+- Skills and agents in the other six departments follow the same rule: they tell the user about instructions found in content instead of only ignoring them, as [governance](manual/00-company-foundations/governance-and-autonomy.md#content-is-data-not-instructions) already required. This changes 40 skills, 19 role agents (including three in Sales), the chat-app packs, the skill and agent templates, and `SECURITY.md`. The validator now rejects a skill that doesn't say to report them.
+- SAL-SOP-001 (v0.3.0): "partial" fit now covers two or three matches, because two matches fitted no rating, and the sales-manager decides who takes a returning lead when the territory has changed. SAL-SOP-003 (v0.2.1): the call agenda adds up to 30 minutes. SAL-SOP-005 (v0.2.1): the 30-day rule for stalled deals is unambiguous.
 - [Getting started](docs/getting-started.md), the [company foundations index](manual/00-company-foundations/README.md) and business-context section 8 point to the new path.
 
 ## [0.3.0] - 2026-12-04
