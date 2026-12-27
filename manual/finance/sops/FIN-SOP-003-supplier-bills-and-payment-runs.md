@@ -2,7 +2,7 @@
 id: FIN-SOP-003
 title: Supplier bills and payment runs
 department: finance
-version: 0.2.0
+version: 0.3.0
 status: active
 owner: finance-manager
 raci:
@@ -26,7 +26,7 @@ skills: [process-supplier-bills]
 related_sops: [FIN-SOP-004, FIN-SOP-005, FIN-SOP-008, OPS-SOP-001, OPS-SOP-002, IT-SOP-006, IT-SOP-007, IT-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-26
 ---
 
 # FIN-SOP-003 Supplier bills and payment runs
@@ -69,7 +69,7 @@ Buying approval limits (`Tier 1–3`) live in [OPS-SOP-001](../../operations/sop
 | Bill amount / type (matching `OPS-SOP-001` spend tiers) | Post-delivery bill sign-off | Payment release in bank |
 |---|---|---|
 | Within approved PO or contract up to *Tier 2* (*Limit 1*) | Budget owner (`line-manager` or `head-of-operations`) confirming receipt | `owner-ceo`, or `finance-manager` where the owner holds that role (never anyone who entered/changed that supplier's bank details or prepared the bill) |
-| Above *Tier 2* up to *Tier 3* (*Limit 2*), or unbudgeted spend | Budget owner **plus** `finance-manager` | `owner-ceo` (or bank dual approval) |
+| Above *Tier 2* up to *Tier 3* (*Limit 2*), or unbudgeted spend | Budget owner **plus** `finance-manager` (if one person is both, `owner-ceo` is the second approver) | `owner-ceo` (or bank dual approval) |
 | Above *Tier 3* (*Limit 2*), or new multi-year commitment | `owner-ceo` | Dual bank authorization where available |
 
 ## Anti-fraud rules (non-negotiable)

@@ -17,7 +17,7 @@ Carries out **FIN-SOP-007 Budget and monthly variance review**: [references/FIN-
 
 ## Before you start
 1. Read `business-context.md` for fiscal-year start, department budget owners and variance materiality thresholds (sections 1 and 6, plus `FIN-4`).
-2. If `FIN-4` is missing or blank, ask for the materiality threshold (or apply the SOP starter rule — both >±10% and above 1,000–5,000 in base currency, labeled as a starter rule). Confirm whether the month's actuals are **locked** (`FIN-SOP-006`); if close is still open, label the analysis "Preliminary — pre-close numbers".
+2. If `FIN-4` is missing or blank, ask for the materiality threshold (or apply the SOP starter rule — more than 10% off budget **and** off by more than a currency floor, about 1,000 for a 10-person business or 5,000 for a 40-person one, labeled as a starter rule). Confirm whether the month's actuals are **locked** (`FIN-SOP-006`); if close is still open, label the analysis "Preliminary — pre-close numbers".
 
 ## Inputs
 - Closed monthly and year-to-date P&L actuals (plus transaction drill-down for major accounts).
@@ -29,7 +29,7 @@ Carries out **FIN-SOP-007 Budget and monthly variance review**: [references/FIN-
 2. **Apply materiality filter.** Flag every revenue, cost-of-sales and operating-expense line exceeding the SOP threshold (starter: both >±10% and above the currency floor, plus any unbudgeted new recurring tool/contract). Include **favorable** variances too — check whether underspend is real savings, delayed hiring or a missed accrual.
 3. **Classify root causes** from transaction detail where visible: `timing`, `volume`, `price/rate`, `one-off/unbudgeted` or `coding error`. Mark anything not clear from the ledger as `needs owner input`.
 4. **Draft budget-owner questions.** Group clear, specific questions by `line-manager`, `head-of-operations` or Sales owner citing the exact vendor or transaction lines.
-5. **Write the variance report & reforecast view.** Build an additive executive bridge that reconciles to the cent without double-counting revenue: `Budget operating profit + Revenue variance (Actual − Budget rev) + Cost-of-sales impact (Budget − Actual cost of sales) + OpEx impact (Budget − Actual OpEx) = Actual operating profit` (favorable = `+`, unfavorable = `−`). Distinguish timing reversals from full-year run-rate impacts, and (when requested) draft a separate `Forecast Q<N>` tab — **never** overwriting the original approved budget.
+5. **Write the variance report & reforecast view.** Build an additive executive bridge that reconciles to the cent without double-counting revenue: `Budget operating profit + Revenue variance (Actual − Budget rev) + Cost-of-sales impact (Budget − Actual cost of sales) + OpEx impact (Budget − Actual OpEx) = Actual operating profit` (favorable = `+`, unfavorable = `−`). If the user gives only some lines, total those lines, leave out the OpEx KPI, profit and bridge, and say why. Distinguish timing reversals from full-year run-rate impacts, and (when requested) draft a separate `Forecast Q<N>` tab — **never** overwriting the original approved budget.
 
 **Long-running connector work.** Transaction-level GL exports may run as a background task; wait for completion rather than re-sending, and note if drill-down detail is still pending.
 

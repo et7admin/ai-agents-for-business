@@ -2,7 +2,7 @@
 id: FIN-SOP-007
 title: Budget and monthly variance review
 department: finance
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: finance-manager
 raci:
@@ -26,7 +26,7 @@ skills: [analyze-budget-variance]
 related_sops: [FIN-SOP-006, FIN-SOP-008, MKT-SOP-001, HR-SOP-001]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-26
 ---
 
 # FIN-SOP-007 Budget and monthly variance review
@@ -91,7 +91,7 @@ Good variance notes never stop at "spent more on marketing". State which of thes
 | Situation | What to do | Escalate to |
 |---|---|---|
 | Revenue falls >15% below plan two months running, or cash buffer drops into Amber/Red | Trigger an immediate out-of-cycle reforecast and hiring/spend review | owner-ceo |
-| Variance turns out to be a missing accrual or misposted entry after close | Log it; reclassify in the current month (or follow FIN-SOP-006 materiality rule) | finance-manager |
+| Variance turns out to be a missing accrual or misposted entry after close | Log it. Below the materiality limit, correct it in the oldest month still open. If it is material, `finance-manager` must approve in writing before the locked month is reopened, per FIN-SOP-006 | finance-manager |
 | Department owner repeatedly commits unbudgeted tools or contractors | Require pre-approval on all new POs for that cost center | finance-manager → owner-ceo |
 
 ## Records

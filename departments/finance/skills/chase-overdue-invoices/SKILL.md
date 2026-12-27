@@ -25,13 +25,13 @@ Carries out **FIN-SOP-002 Collections and overdue accounts**: [references/FIN-SO
 
 ## Steps
 1. **Build the aging summary.** Bucket balances into Current, 1–15, 16–30, 31–60, 61–90 and 90+ days past due, and calculate overdue share (`FIN-KPI-004`) and expected collection weeks for `FIN-SOP-008`.
-2. **Filter exclusions and exceptions.** Separate accounts with open **Disputes**, active **Payment plans** on schedule, reported financial distress or insolvency (pause automated emails), commercial holds (flagging any hold expired past 14 days), consumer (B2C) status (hold for human review), or broken promises-to-pay. Check strategic or renewal-in-progress accounts with `customer-success-manager` or `account-executive` before moving to Stage 2 or Stage 3.
+2. **Filter exclusions and exceptions.** Separate accounts with open **Disputes**, active **Payment plans** on schedule, reported financial distress or insolvency (pause automated emails), commercial holds (flagging any hold past its end date, or older than 14 days without `finance-manager` re-approval), consumer (B2C) status (hold for human review), or broken promises-to-pay. Check strategic or renewal-in-progress accounts with `customer-success-manager` or `account-executive` before moving to Stage 2 or Stage 3.
 3. **Assign the tone-ladder stage** for each actionable account, matching `FIN-SOP-002`:
    - *3–13 days past due:* **Stage 1 — Friendly** — polite note assuming an oversight; re-attach invoice and state amount and due date.
    - *14–29 days past due:* **Stage 1 — Friendly follow-up** — ask for a confirmed payment run date and whether anything (such as PO or portal setup) is missing, and note a phone call to the AP contact.
    - *30–44 days past due:* **Stage 2 — Firm** — clear statement of total overdue balance, copy `account-executive` or `customer-success-manager`, and ask for payment or a call within 5 business days.
    - *45+ days past due:* **Stage 2 Account escalation (45–59d) / Stage 3 Final notice (60+d) — human review** — draft an internal brief for `finance-manager` and the account owner; draft a Stage 3 final notice at 60+ days only for `finance-manager` sign-off.
-4. **Route new disputes.** If a customer reply raises a delivery or billing issue, draft a same-day note to `customer-success-manager` or `account-executive`, recommend marking the disputed portion **Disputed** (while asking for payment of any undisputed balance), and pause automated reminders.
+4. **Route new disputes.** If a customer reply raises a delivery or billing issue, draft a same-day note to `customer-success-manager` or `account-executive`, recommend marking the disputed portion **Disputed** (while asking for payment of any undisputed balance), and pause automated reminders. Tell the user to mark it in the accounting system first, before any message says it is marked.
 5. **Prepare payment-plan or write-off summaries** when requested, compiling account history for the human approvers (`finance-manager` / `owner-ceo`, plus `external-accountant` on write-off tax treatment).
 6. **Act only at the allowed level.** Drafting is **A1**. Sending a Stage 1 or Stage 2 (30–44d) B2B reminder (step 5) is **A2** only when `business-context.md` (`FIN-A`) permits it and a human explicitly approves that specific message. Consumer accounts, distressed/insolvent accounts, 45+ day escalations, Stage 3 notices, payment plans, service holds and write-offs stay **A0/A1** human decisions.
 
@@ -47,6 +47,8 @@ Carries out **FIN-SOP-002 Collections and overdue accounts**: [references/FIN-SO
 ## Summary by bucket
 | Bucket | Invoices | Balance | Actionable now | Paused (disputed / plan) |
 |---|---|---|---|---|
+
+**Expected collections for the cash forecast (FIN-SOP-008):** <customer, amount, week, from a promised date or usual payment habit; otherwise "no date yet">
 
 ## Actionable reminders (drafts)
 ### 1. <Customer> — <amount> (<N> days overdue, Stage <1/2>)

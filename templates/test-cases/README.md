@@ -5,6 +5,7 @@ Fictional but realistic cases for trying a skill before you trust it with real w
 | Department | Cases | Shared setup |
 |---|---|---|
 | Sales | [10 skills, 5 cases each](sales/) | [Northwind Supply context](sales/context.md) |
+| Finance | [9 skills, 5 cases each](finance/) | [Northwind Supply finance context](finance/context.md) |
 
 **These are a first try, not proof.** Passing them shows the skill follows its written procedure on tidy, made-up work. It doesn't show the skill is ready for your customers. Before you rely on an agent, build your own set from 20 or more real past cases, as described in [Adopting an agent](../../manual/00-company-foundations/adopting-agents.md#3-test-it-then-run-it-in-the-shadow), and record it in a private copy of the [test case sheet](../agent-test-cases.md). Starter cases don't count toward those 20.
 

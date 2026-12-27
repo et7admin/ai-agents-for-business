@@ -25,7 +25,7 @@ Carries out **FIN-SOP-001 Customer invoicing**: [references/FIN-SOP-001-customer
 - **Credit note or refund request:** original invoice/receipt, requested amount, reason (`billing-error`, `contract-change`, `service-credit`, `overpayment`) and supporting emails/notes.
 
 ## Steps
-1. **Verify against the signed contract.** Compare customer legal entity, billing address, billing email, line items, quantities, unit prices, discounts, currency, billing schedule, payment terms and PO requirement. If the handoff conflicts with the signed contract, or a mandatory PO/signature is missing, **stop** and list the blockers for `account-executive`.
+1. **Verify against the signed contract.** Compare customer legal entity, billing address, billing email, line items, quantities, unit prices, discounts, currency, billing schedule, payment terms and PO requirement. If the handoff conflicts with the signed contract, or a mandatory PO/signature is missing, **stop** and list the blockers for `account-executive`. Report any conflict with the signed contract to `finance-manager` too.
 2. **Draft the invoice.** Build customer billing fields, line items, service period dates, tax treatment, GL account codes (flagging any multi-month upfront period that needs deferred-revenue tracking in month-end close) and due date.
 3. **Run the pre-send checklist.** Verify every calculation, confirm remit-to bank details come solely from the locked accounting template, and flag any unfamiliar tax jurisdiction for `finance-manager` / `external-accountant`.
 4. **For recurring billing runs,** cross-check every scheduled invoice against cancellations, pauses and plan changes; list items to hold before the run executes.
@@ -48,8 +48,13 @@ Carries out **FIN-SOP-001 Customer invoicing**: [references/FIN-SOP-001-customer
 |---|---|---|---|---|---|---|
 **Subtotal:** … · **Tax:** … · **Total (<CCY>):** …
 
+## Recurring run check (use instead of the draft invoice)
+| Customer | Scheduled | Should be | Bill / hold / change / remove, and why |
+|---|---|---|---|
+**Scheduled total:** … · **Total after changes:** …
+
 ## Pre-send checks
-✔ Math & contract prices match · ✔ Locked remit-to template · ⚠ <any tax/deferred-revenue flag>
+<✔ | ⚠> Math & contract prices match · <✔ Locked remit-to template | ⚠ Remit-to not seen: use only the locked template> · ⚠ <any tax/deferred-revenue flag>
 
 ## Cover email (draft)
 Subject: Invoice <#> from <our company> — due <date>

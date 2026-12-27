@@ -69,7 +69,7 @@ Carries out **FIN-SOP-001 Customer invoicing**: [references/FIN-SOP-001-customer
 - **Credit note or refund request:** original invoice/receipt, requested amount, reason (`billing-error`, `contract-change`, `service-credit`, `overpayment`) and supporting emails/notes.
 
 ## Steps
-1. **Verify against the signed contract.** Compare customer legal entity, billing address, billing email, line items, quantities, unit prices, discounts, currency, billing schedule, payment terms and PO requirement. If the handoff conflicts with the signed contract, or a mandatory PO/signature is missing, **stop** and list the blockers for `account-executive`.
+1. **Verify against the signed contract.** Compare customer legal entity, billing address, billing email, line items, quantities, unit prices, discounts, currency, billing schedule, payment terms and PO requirement. If the handoff conflicts with the signed contract, or a mandatory PO/signature is missing, **stop** and list the blockers for `account-executive`. Report any conflict with the signed contract to `finance-manager` too.
 2. **Draft the invoice.** Build customer billing fields, line items, service period dates, tax treatment, GL account codes (flagging any multi-month upfront period that needs deferred-revenue tracking in month-end close) and due date.
 3. **Run the pre-send checklist.** Verify every calculation, confirm remit-to bank details come solely from the locked accounting template, and flag any unfamiliar tax jurisdiction for `finance-manager` / `external-accountant`.
 4. **For recurring billing runs,** cross-check every scheduled invoice against cancellations, pauses and plan changes; list items to hold before the run executes.
@@ -92,8 +92,13 @@ Carries out **FIN-SOP-001 Customer invoicing**: [references/FIN-SOP-001-customer
 |---|---|---|---|---|---|---|
 **Subtotal:** … · **Tax:** … · **Total (<CCY>):** …
 
+## Recurring run check (use instead of the draft invoice)
+| Customer | Scheduled | Should be | Bill / hold / change / remove, and why |
+|---|---|---|---|
+**Scheduled total:** … · **Total after changes:** …
+
 ## Pre-send checks
-✔ Math & contract prices match · ✔ Locked remit-to template · ⚠ <any tax/deferred-revenue flag>
+<✔ | ⚠> Math & contract prices match · <✔ Locked remit-to template | ⚠ Remit-to not seen: use only the locked template> · ⚠ <any tax/deferred-revenue flag>
 
 ## Cover email (draft)
 Subject: Invoice <#> from <our company> — due <date>
@@ -128,13 +133,13 @@ Carries out **FIN-SOP-002 Collections and overdue accounts**: [references/FIN-SO
 
 ## Steps
 1. **Build the aging summary.** Bucket balances into Current, 1–15, 16–30, 31–60, 61–90 and 90+ days past due, and calculate overdue share (`FIN-KPI-004`) and expected collection weeks for `FIN-SOP-008`.
-2. **Filter exclusions and exceptions.** Separate accounts with open **Disputes**, active **Payment plans** on schedule, reported financial distress or insolvency (pause automated emails), commercial holds (flagging any hold expired past 14 days), consumer (B2C) status (hold for human review), or broken promises-to-pay. Check strategic or renewal-in-progress accounts with `customer-success-manager` or `account-executive` before moving to Stage 2 or Stage 3.
+2. **Filter exclusions and exceptions.** Separate accounts with open **Disputes**, active **Payment plans** on schedule, reported financial distress or insolvency (pause automated emails), commercial holds (flagging any hold past its end date, or older than 14 days without `finance-manager` re-approval), consumer (B2C) status (hold for human review), or broken promises-to-pay. Check strategic or renewal-in-progress accounts with `customer-success-manager` or `account-executive` before moving to Stage 2 or Stage 3.
 3. **Assign the tone-ladder stage** for each actionable account, matching `FIN-SOP-002`:
    - *3–13 days past due:* **Stage 1 — Friendly** — polite note assuming an oversight; re-attach invoice and state amount and due date.
    - *14–29 days past due:* **Stage 1 — Friendly follow-up** — ask for a confirmed payment run date and whether anything (such as PO or portal setup) is missing, and note a phone call to the AP contact.
    - *30–44 days past due:* **Stage 2 — Firm** — clear statement of total overdue balance, copy `account-executive` or `customer-success-manager`, and ask for payment or a call within 5 business days.
    - *45+ days past due:* **Stage 2 Account escalation (45–59d) / Stage 3 Final notice (60+d) — human review** — draft an internal brief for `finance-manager` and the account owner; draft a Stage 3 final notice at 60+ days only for `finance-manager` sign-off.
-4. **Route new disputes.** If a customer reply raises a delivery or billing issue, draft a same-day note to `customer-success-manager` or `account-executive`, recommend marking the disputed portion **Disputed** (while asking for payment of any undisputed balance), and pause automated reminders.
+4. **Route new disputes.** If a customer reply raises a delivery or billing issue, draft a same-day note to `customer-success-manager` or `account-executive`, recommend marking the disputed portion **Disputed** (while asking for payment of any undisputed balance), and pause automated reminders. Tell the user to mark it in the accounting system first, before any message says it is marked.
 5. **Prepare payment-plan or write-off summaries** when requested, compiling account history for the human approvers (`finance-manager` / `owner-ceo`, plus `external-accountant` on write-off tax treatment).
 6. **Act only at the allowed level.** Drafting is **A1**. Sending a Stage 1 or Stage 2 (30–44d) B2B reminder (step 5) is **A2** only when `business-context.md` (`FIN-A`) permits it and a human explicitly approves that specific message. Consumer accounts, distressed/insolvent accounts, 45+ day escalations, Stage 3 notices, payment plans, service holds and write-offs stay **A0/A1** human decisions.
 
@@ -150,6 +155,8 @@ Carries out **FIN-SOP-002 Collections and overdue accounts**: [references/FIN-SO
 ## Summary by bucket
 | Bucket | Invoices | Balance | Actionable now | Paused (disputed / plan) |
 |---|---|---|---|---|
+
+**Expected collections for the cash forecast (FIN-SOP-008):** <customer, amount, week, from a promised date or usual payment habit; otherwise "no date yet">
 
 ## Actionable reminders (drafts)
 ### 1. <Customer> — <amount> (<N> days overdue, Stage <1/2>)
@@ -237,7 +244,7 @@ Set exact currency thresholds in `business-context.md` (`FIN-2`, or `business-co
 ### Decision rules
 - **No signed contract or missing mandatory PO:** do not issue the invoice. Return the handoff to `account-executive` the same day listing what is missing.
 - **Handoff conflicts with the signed contract:** the signed contract wins. Flag the discrepancy to `account-executive` and `finance-manager`.
-- **Never delete or edit a sent invoice:** if a sent invoice is wrong, reverse or adjust it with an approved credit note and issue a clean invoice so the audit trail stays intact.
+- **Never delete or edit a sent invoice:** if a sent invoice is wrong, correct it with an approved credit note so the audit trail stays intact. Either credit the whole invoice and issue a clean one, or credit only the difference and issue no new invoice.
 - **Customer refunds and overpayments:** release cash refunds only after the original payment has settled irreversibly (blocking reversed-payment or stolen-card overpayment fraud) and after checking the payment processor to confirm no chargeback or dispute is open on the charge (preventing a double loss). Refund strictly to the original card or originating bank account ([CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md)); if that account is genuinely closed, verify any replacement bank account under [FIN-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md)'s independent phone-callback and separation-of-duties rules.
 - **Same-day billing holds from Customer Success:** when [CS-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-008-cancellations-refunds-and-churn-save.md) alerts Finance to a cancellation notice near a recurring billing date, hold that customer's next billing run the same day and count the customer's received timestamp as the notice date. Release the hold only on `finance-manager` approval.
 - **Deferred revenue:** when billing upfront for multi-month service on accrual accounting, flag the deferred-revenue period for [FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md).

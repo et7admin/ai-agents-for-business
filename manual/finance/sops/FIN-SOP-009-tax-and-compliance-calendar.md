@@ -2,7 +2,7 @@
 id: FIN-SOP-009
 title: Tax and compliance calendar
 department: finance
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: finance-manager
 raci:
@@ -27,7 +27,7 @@ skills: [maintain-tax-calendar]
 related_sops: [FIN-SOP-003, FIN-SOP-006, FIN-SOP-008]
 max_autonomy: A1
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-26
 ---
 
 # FIN-SOP-009 Tax and compliance calendar
@@ -66,8 +66,8 @@ Ask your `external-accountant` to confirm which of these apply to your business 
 - **Business insurance & regulatory renewals:** workers' compensation audits, professional indemnity/general liability renewals and industry-specific permits.
 
 ## Starter countdown milestones
-Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audits need longer lead times than monthly indirect tax):
-- **T − 20 business days** *(or T − 45 for annual returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](FIN-SOP-006-month-end-close.md)).
+Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audits need longer lead times than monthly indirect tax; agree them with your `external-accountant`):
+- **T − 20 business days** *(or T − 45 business days for annual tax returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](FIN-SOP-006-month-end-close.md)). If the period ends too late for that, as with a monthly return, lock it as soon as its close is done and by T − 10.
 - **T − 10 business days:** deliver complete workpapers to `external-accountant`.
 - **T − 5 business days:** receive draft return, tie numbers to the ledger and confirm cash in [FIN-SOP-008](FIN-SOP-008-cash-flow-forecast.md).
 - **T − 2 business days:** sign off, submit filing, download official confirmation receipt and release payment before cutoff.

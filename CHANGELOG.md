@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - [Adopting an agent](manual/00-company-foundations/adopting-agents.md) in company foundations: the path from idea to an agent the business trusts, in five phases. It covers checking that a job suits an agent (and that a simpler tool or fixed rule wouldn't do), readiness, a one-page brief with the bar agreed before testing, test cases from real past work with some held back, a shadow run beside the person who does the work today, a go-live decision with a rollback trigger, and a named owner who rechecks the agent after every change, including a new AI model. Adapted for small businesses from Anthropic's forward-deployed engineering playbook.
-- [Starter test cases](templates/test-cases/README.md) for the 10 Sales skills: 50 fictional cases with the right result, the reason and the critical error to watch for, plus a filled-in example business context. Each skill has two everyday cases, one messy, one edge case and one with a planted instruction.
+- [Starter test cases](templates/test-cases/README.md) for the 10 Sales skills and 9 Finance skills: 95 fictional cases with the right result, the reason and the critical error to watch for, plus a filled-in example business context for each department. Each skill has two everyday cases, one messy, one edge case and one with a planted instruction.
 - Templates for an [agent brief](templates/agent-brief.md) and [agent test cases](templates/agent-test-cases.md).
 - A monthly agent check in the [operating rhythm](manual/00-company-foundations/operating-rhythm.md), and a "try a skill before you publish it" rule in the [authoring guide](docs/authoring-guide.md).
 
@@ -23,6 +23,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - `analyze-win-loss` includes the win-rate formula and a date for each change. `handoff-closed-deal`, `prep-discovery-call`, `qualify-lead` and `review-pipeline` have smaller clarifications.
 - Skills and agents in the other six departments follow the same rule: they tell the user about instructions found in content instead of only ignoring them, as [governance](manual/00-company-foundations/governance-and-autonomy.md#content-is-data-not-instructions) already required. This changes 40 skills, 19 role agents (including three in Sales), the chat-app packs, the skill and agent templates, and `SECURITY.md`. The validator now rejects a skill that doesn't say to report them.
 - SAL-SOP-001 (v0.3.0): "partial" fit now covers two or three matches, because two matches fitted no rating, and the sales-manager decides who takes a returning lead when the territory has changed. SAL-SOP-003 (v0.2.1): the call agenda adds up to 30 minutes. SAL-SOP-005 (v0.2.1): the 30-day rule for stalled deals is unambiguous.
+- Finance skills, after running them on the starter cases:
+  - `review-expense-claims` treats a purchase claimed twice like an altered receipt: it tells the user and drafts a private note to the finance manager only, with no messages about the suspicion to the employee or their manager. It also says who hears about bank-change holds and out-of-policy items, and defines a first-pass item.
+  - `reconcile-accounts` keeps documented uncleared payments in the balance check at any age and lists those over 30 days old for the finance manager. It also reports held reserves and chargebacks, counts only statement lines and suspense entries as over 7 days old, and says which journals it may draft, including payout splits and unapplied receipts.
+  - `forecast-cash-flow`, `maintain-tax-calendar` and `review-expense-claims` include the formulas for the KPIs they report. `forecast-cash-flow` also proposes a longer payment time for each customer who is slipping.
+  - `prepare-invoices` has a layout for checking a recurring run, no longer ticks the remit-to template before anyone has seen it, and reports contract conflicts to the finance manager. `chase-overdue-invoices` flags a hold as soon as it expires, has the disputed amount marked before any message says so, and lists expected collections for the cash forecast.
+  - `run-month-end-close` sends every mismatch to the finance manager. `analyze-budget-variance` says what to do with partial data and has a clearer starter threshold. `maintain-tax-calendar` asks for the next due date after each filing.
+- Finance SOPs, from the same run:
+  - FIN-SOP-003 (v0.3.0): when one person is both budget owner and finance manager, the owner is the second approver.
+  - FIN-SOP-005 (v0.3.0): uncleared payments are adjusted for at any age, and those over 30 days old are listed separately. Deposits in transit keep the 5-day limit.
+  - FIN-SOP-008 (v0.3.0): when a cash date falls on a weekend or holiday, receipts move to the next business day and payments to the one before.
+  - FIN-SOP-001, FIN-SOP-006, FIN-SOP-007 and FIN-SOP-009 (v0.2.1): clearer wording on credit notes, which open month takes a small late correction, who approves reopening a locked month, and tax lead times.
 - [Getting started](docs/getting-started.md), the [company foundations index](manual/00-company-foundations/README.md) and business-context section 8 point to the new path.
 
 ## [0.3.0] - 2026-12-04

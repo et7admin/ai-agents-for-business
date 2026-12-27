@@ -2,7 +2,7 @@
 id: FIN-SOP-006
 title: Month-end close
 department: finance
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: finance-manager
 raci:
@@ -26,7 +26,7 @@ skills: [run-month-end-close]
 related_sops: [FIN-SOP-001, FIN-SOP-003, FIN-SOP-004, FIN-SOP-005, FIN-SOP-007, HR-SOP-009, OPS-SOP-006]
 max_autonomy: A2
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-26
 ---
 
 # FIN-SOP-006 Month-end close
@@ -73,7 +73,7 @@ Every balance-sheet account needs a clear owner and a supporting schedule that p
 ## Decision rules
 - **Materiality floor for accruals:** set a sensible de-minimis floor in `business-context.md` (`FIN-4`) (for example, don't spend 20 minutes accruing a $40 utility overlap).
 - **Accruals reverse on Day 1 of the new month** so when the real supplier bill arrives it doesn't double-count the expense.
-- **Never unlock a closed period lightly:** errors discovered after lock that are below materiality adjust in the current open month; material prior-period errors require written `finance-manager` (and, past year-end, `external-accountant`) approval before reopening.
+- **Never unlock a closed period lightly:** errors discovered after lock that are below materiality adjust in the oldest month still open; material prior-period errors require written `finance-manager` (and, past year-end, `external-accountant`) approval before reopening.
 - **Never delete or void historical entries:** correct errors with a documented reversing or reclassifying journal (`A1` draft).
 
 ## Quality checks

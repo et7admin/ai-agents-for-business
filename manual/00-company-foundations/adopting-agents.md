@@ -92,7 +92,7 @@ Collect 20 to 50 real past cases in a [test case sheet](../../templates/agent-te
 - **Freeze the set while you work on it.** Add new cases to the next version, so a better score means a better agent and not easier cases.
 - **Agree how sensitive data is handled** before any of it is copied. Remove what the task doesn't need.
 
-Avoid made-up cases beyond a first try. They rarely look like real work. For that first try, use the [starter test cases](../../templates/test-cases/README.md) where your department has them (Sales does). They also show what a good case looks like.
+Avoid made-up cases beyond a first try. They rarely look like real work. For that first try, use the [starter test cases](../../templates/test-cases/README.md) where your department has them (Sales and Finance do). They also show what a good case looks like.
 
 ### Improve it in rounds
 

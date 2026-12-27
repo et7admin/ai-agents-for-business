@@ -25,13 +25,13 @@ Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009
 - Any operational changes (new hire location, new customer region, new product, entity change) or government/registry letters received.
 
 ## Steps
-1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, `T-10` send workpapers, `T-5` review draft & cash, `T-2` sign, file & stage payment). Flag any overdue milestone and compute `FIN-KPI-014` for recently closed periods.
+1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, `T-10` send workpapers, `T-5` review draft & cash, `T-2` sign, file & stage payment). Flag any overdue milestone and compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
 2. **Cash cross-check.** Confirm every upcoming tax payment has an estimated provision in the rolling 13-week cash forecast (`FIN-SOP-008`). Remind the user that filing extensions often do not extend payment deadlines (confirm with `external-accountant`).
 3. **Assemble the workpaper checklist** for obligations entering `T-20` or `T-10` (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
 4. **Spot registration triggers & scam notices.**
    - If the business mentions hiring, opening an office or selling into a new state/country, draft a question to the `external-accountant` to check registration/nexus before starting.
    - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to verify directly with the `external-accountant` or official government portal before paying anything.
-5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release).
+5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release). Ask the `external-accountant` to confirm that obligation's next due date in writing.
 
 ## Output format
 

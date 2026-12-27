@@ -26,11 +26,11 @@ Carries out **FIN-SOP-008 Cash flow forecast**: [references/FIN-SOP-008-cash-flo
 - Prior snapshots (from 1 week and 4 weeks ago) to measure variance and `FIN-KPI-012`.
 
 ## Steps
-1. **Check prior-week & 4-week accuracy.** Compare last week's projected inflows/outflows against actual bank movements, and compute 4-week ending-cash accuracy (`FIN-KPI-012`, dividing by `|actual ending cash|`; when ending cash is zero, negative or swept near zero, report accuracy separately on 4-week gross receipts and gross disbursements) when a 4-week-old snapshot exists. Adjust collection-lag assumptions if customers are slipping.
+1. **Check prior-week & 4-week accuracy.** Compare last week's projected inflows/outflows against actual bank movements, and compute 4-week ending-cash accuracy (`FIN-KPI-012`: (1 − |actual ending cash − ending cash forecast 4 weeks earlier| ÷ |actual ending cash|) × 100, starter target 90% or higher; when ending cash is zero, negative or swept near zero, report accuracy separately on 4-week gross receipts and gross disbursements) when a 4-week-old snapshot exists. If customers are slipping, name them and propose a longer collection lag for each.
 2. **Verify opening cash.** Start Week 1 with unrestricted reconciled cash only. List restricted deposits, separate ring-fenced tax-trust accounts and undrawn credit lines separately below the table (keep collected indirect tax held inside operating accounts in opening cash when its remittance is scheduled in `- Tax filings (SOP-009)` outflows so it isn't deducted twice).
 3. **Schedule 13 weeks of cash inflows.** Place open AR into realistic payment weeks based on each customer's actual payment habits (excluding **Disputed** invoices). Keep unclosed pipeline out of Weeks 1–8; show collection-lagged **Commit** sales on a separate visible line.
 4. **Schedule 13 weeks of cash outflows.** Anchor non-negotiable dates first (payroll, payroll taxes, sales tax/VAT/corporate tax from `FIN-SOP-009`, rent, debt), then scheduled AP runs and recurring vendor spend. Separate operating outflows from debt principal and one-off capital spend so `FIN-KPI-013` is clean. Flag any single customer receipt >20% of a month's inflows as concentration risk.
-5. **Compute weekly balances, trough & KPIs.** Calculate weekly net flow, ending cash, lowest trough week, **Days cash on hand** (`FIN-KPI-013`), and assign the alert tier from `FIN-SOP-008`: **Green** (`>20% above` reserve floor in all 13 weeks), **Amber** (`0–20% above` floor in Weeks 1–13, or below floor in Weeks 9–13), or **Red** (below floor in Weeks 1–8, or any risk of missing payroll or statutory tax in any week).
+5. **Compute weekly balances, trough & KPIs.** Calculate weekly net flow, ending cash, lowest trough week, **Days cash on hand** (`FIN-KPI-013`: opening unrestricted cash ÷ (13-week operating outflows ÷ 91)), and assign the alert tier from `FIN-SOP-008`: **Green** (`>20% above` reserve floor in all 13 weeks), **Amber** (`0–20% above` floor in Weeks 1–13, or below floor in Weeks 9–13), or **Red** (below floor in Weeks 1–8, or any risk of missing payroll or statutory tax in any week).
 6. **Draft leadership summary & scenario options.** Summarize the 13-week outlook in 5–6 plain sentences, return a date-stamped snapshot table to archive, and (if Amber/Red or evaluating a spend decision) list concrete human levers for `owner-ceo` to review.
 
 **Long-running connector work.** Pulling receivables, payables, payroll and bank balances may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: work with what you already have and finish when the result is ready. Say clearly when a result rests on partial data.
@@ -41,7 +41,7 @@ Carries out **FIN-SOP-008 Cash flow forecast**: [references/FIN-SOP-008-cash-flo
 # Rolling 13-week cash forecast — as of <YYYY-MM-DD>
 **Opening unrestricted cash:** <amount> · **Reserve floor:** <amount> · **Status:** <🟢 Green | 🟡 Amber | 🔴 Red>
 **Lowest week:** Week <N> (<date>) at <amount> · **Days cash on hand (FIN-KPI-013):** <N> days
-**4-week forecast accuracy (FIN-KPI-012):** <X% | n/a — first snapshot>
+**4-week forecast accuracy (FIN-KPI-012):** <X% | n/a — first snapshot | n/a — no 4-week-old snapshot provided>
 *(Excluded from opening cash: <restricted / ring-fenced cash> · Undrawn credit facility: <amount>)*
 
 ## 13-week cash table

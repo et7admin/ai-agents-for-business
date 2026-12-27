@@ -82,7 +82,7 @@ Carries out **FIN-SOP-006 Month-end close**: [references/FIN-SOP-006-month-end-c
    - *Depreciation:* monthly charge from the fixed-asset schedule.
    - *Inventory, COGS & write-offs (if the business holds stock):* period Cost of Goods Sold and human-approved shrinkage/obsolescence or cycle-count adjustments from `OPS-SOP-006`.
    *(Skip accruals/deferrals if the business runs on pure cash basis in `business-context.md` under `FIN-1`.)*
-3. **Balance-sheet tie-out (Day 4).** Compare every balance-sheet control account (AR and allowance, AP, payroll clearing, tax control, prepaids, accruals, deferred revenue, and inventory if holding stock) against its sub-ledger or schedule. Flag any discrepancy or negative balance — never plug a gap.
+3. **Balance-sheet tie-out (Day 4).** Compare every balance-sheet control account (AR and allowance, AP, payroll clearing, tax control, prepaids, accruals, deferred revenue, and inventory if holding stock) against its sub-ledger or schedule. Flag any discrepancy or negative balance to the `finance-manager` — never plug a gap.
 4. **Analytical flux review (Day 4).** Compare P&L, balance-sheet and cash-flow-statement lines month-over-month (verifying that ending cash on the cash flow statement ties to reconciled bank balances); flag unusual swings, missing recurring bills (e.g. rent, hosting, insurance missing this month) or misclassified items.
 5. **Management pack draft (Day 5).** Draft a clear summary for `owner-ceo`: revenue, gross margin, operating expenses, net profit, cash flow and ending cash, headline KPIs (`FIN-KPI-001`–`010`), key drivers and open risks.
 6. **Act only at the allowed level.** All schedules, journals and packs default to **A1** drafts. Posting a reviewed close journal (step 5) is **A2** only when `business-context.md` (`FIN-A`) explicitly allows ledger posting above A1 and a human approves that exact journal. Signing off the close and locking the period in the accounting system are permanent **A0** human actions.
@@ -132,7 +132,7 @@ Carries out **FIN-SOP-007 Budget and monthly variance review**: [references/FIN-
 
 ## Before you start
 1. Read `business-context.md` for fiscal-year start, department budget owners and variance materiality thresholds (sections 1 and 6, plus `FIN-4`).
-2. If `FIN-4` is missing or blank, ask for the materiality threshold (or apply the SOP starter rule — both >±10% and above 1,000–5,000 in base currency, labeled as a starter rule). Confirm whether the month's actuals are **locked** (`FIN-SOP-006`); if close is still open, label the analysis "Preliminary — pre-close numbers".
+2. If `FIN-4` is missing or blank, ask for the materiality threshold (or apply the SOP starter rule — more than 10% off budget **and** off by more than a currency floor, about 1,000 for a 10-person business or 5,000 for a 40-person one, labeled as a starter rule). Confirm whether the month's actuals are **locked** (`FIN-SOP-006`); if close is still open, label the analysis "Preliminary — pre-close numbers".
 
 ## Inputs
 - Closed monthly and year-to-date P&L actuals (plus transaction drill-down for major accounts).
@@ -144,7 +144,7 @@ Carries out **FIN-SOP-007 Budget and monthly variance review**: [references/FIN-
 2. **Apply materiality filter.** Flag every revenue, cost-of-sales and operating-expense line exceeding the SOP threshold (starter: both >±10% and above the currency floor, plus any unbudgeted new recurring tool/contract). Include **favorable** variances too — check whether underspend is real savings, delayed hiring or a missed accrual.
 3. **Classify root causes** from transaction detail where visible: `timing`, `volume`, `price/rate`, `one-off/unbudgeted` or `coding error`. Mark anything not clear from the ledger as `needs owner input`.
 4. **Draft budget-owner questions.** Group clear, specific questions by `line-manager`, `head-of-operations` or Sales owner citing the exact vendor or transaction lines.
-5. **Write the variance report & reforecast view.** Build an additive executive bridge that reconciles to the cent without double-counting revenue: `Budget operating profit + Revenue variance (Actual − Budget rev) + Cost-of-sales impact (Budget − Actual cost of sales) + OpEx impact (Budget − Actual OpEx) = Actual operating profit` (favorable = `+`, unfavorable = `−`). Distinguish timing reversals from full-year run-rate impacts, and (when requested) draft a separate `Forecast Q<N>` tab — **never** overwriting the original approved budget.
+5. **Write the variance report & reforecast view.** Build an additive executive bridge that reconciles to the cent without double-counting revenue: `Budget operating profit + Revenue variance (Actual − Budget rev) + Cost-of-sales impact (Budget − Actual cost of sales) + OpEx impact (Budget − Actual OpEx) = Actual operating profit` (favorable = `+`, unfavorable = `−`). If the user gives only some lines, total those lines, leave out the OpEx KPI, profit and bridge, and say why. Distinguish timing reversals from full-year run-rate impacts, and (when requested) draft a separate `Forecast Q<N>` tab — **never** overwriting the original approved budget.
 
 **Long-running connector work.** Transaction-level GL exports may run as a background task; wait for completion rather than re-sending, and note if drill-down detail is still pending.
 
@@ -197,11 +197,11 @@ Carries out **FIN-SOP-008 Cash flow forecast**: [references/FIN-SOP-008-cash-flo
 - Prior snapshots (from 1 week and 4 weeks ago) to measure variance and `FIN-KPI-012`.
 
 ## Steps
-1. **Check prior-week & 4-week accuracy.** Compare last week's projected inflows/outflows against actual bank movements, and compute 4-week ending-cash accuracy (`FIN-KPI-012`, dividing by `|actual ending cash|`; when ending cash is zero, negative or swept near zero, report accuracy separately on 4-week gross receipts and gross disbursements) when a 4-week-old snapshot exists. Adjust collection-lag assumptions if customers are slipping.
+1. **Check prior-week & 4-week accuracy.** Compare last week's projected inflows/outflows against actual bank movements, and compute 4-week ending-cash accuracy (`FIN-KPI-012`: (1 − |actual ending cash − ending cash forecast 4 weeks earlier| ÷ |actual ending cash|) × 100, starter target 90% or higher; when ending cash is zero, negative or swept near zero, report accuracy separately on 4-week gross receipts and gross disbursements) when a 4-week-old snapshot exists. If customers are slipping, name them and propose a longer collection lag for each.
 2. **Verify opening cash.** Start Week 1 with unrestricted reconciled cash only. List restricted deposits, separate ring-fenced tax-trust accounts and undrawn credit lines separately below the table (keep collected indirect tax held inside operating accounts in opening cash when its remittance is scheduled in `- Tax filings (SOP-009)` outflows so it isn't deducted twice).
 3. **Schedule 13 weeks of cash inflows.** Place open AR into realistic payment weeks based on each customer's actual payment habits (excluding **Disputed** invoices). Keep unclosed pipeline out of Weeks 1–8; show collection-lagged **Commit** sales on a separate visible line.
 4. **Schedule 13 weeks of cash outflows.** Anchor non-negotiable dates first (payroll, payroll taxes, sales tax/VAT/corporate tax from `FIN-SOP-009`, rent, debt), then scheduled AP runs and recurring vendor spend. Separate operating outflows from debt principal and one-off capital spend so `FIN-KPI-013` is clean. Flag any single customer receipt >20% of a month's inflows as concentration risk.
-5. **Compute weekly balances, trough & KPIs.** Calculate weekly net flow, ending cash, lowest trough week, **Days cash on hand** (`FIN-KPI-013`), and assign the alert tier from `FIN-SOP-008`: **Green** (`>20% above` reserve floor in all 13 weeks), **Amber** (`0–20% above` floor in Weeks 1–13, or below floor in Weeks 9–13), or **Red** (below floor in Weeks 1–8, or any risk of missing payroll or statutory tax in any week).
+5. **Compute weekly balances, trough & KPIs.** Calculate weekly net flow, ending cash, lowest trough week, **Days cash on hand** (`FIN-KPI-013`: opening unrestricted cash ÷ (13-week operating outflows ÷ 91)), and assign the alert tier from `FIN-SOP-008`: **Green** (`>20% above` reserve floor in all 13 weeks), **Amber** (`0–20% above` floor in Weeks 1–13, or below floor in Weeks 9–13), or **Red** (below floor in Weeks 1–8, or any risk of missing payroll or statutory tax in any week).
 6. **Draft leadership summary & scenario options.** Summarize the 13-week outlook in 5–6 plain sentences, return a date-stamped snapshot table to archive, and (if Amber/Red or evaluating a spend decision) list concrete human levers for `owner-ceo` to review.
 
 **Long-running connector work.** Pulling receivables, payables, payroll and bank balances may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: work with what you already have and finish when the result is ready. Say clearly when a result rests on partial data.
@@ -212,7 +212,7 @@ Carries out **FIN-SOP-008 Cash flow forecast**: [references/FIN-SOP-008-cash-flo
 # Rolling 13-week cash forecast — as of <YYYY-MM-DD>
 **Opening unrestricted cash:** <amount> · **Reserve floor:** <amount> · **Status:** <🟢 Green | 🟡 Amber | 🔴 Red>
 **Lowest week:** Week <N> (<date>) at <amount> · **Days cash on hand (FIN-KPI-013):** <N> days
-**4-week forecast accuracy (FIN-KPI-012):** <X% | n/a — first snapshot>
+**4-week forecast accuracy (FIN-KPI-012):** <X% | n/a — first snapshot | n/a — no 4-week-old snapshot provided>
 *(Excluded from opening cash: <restricted / ring-fenced cash> · Undrawn credit facility: <amount>)*
 
 ## 13-week cash table
@@ -260,13 +260,13 @@ Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009
 - Any operational changes (new hire location, new customer region, new product, entity change) or government/registry letters received.
 
 ## Steps
-1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, `T-10` send workpapers, `T-5` review draft & cash, `T-2` sign, file & stage payment). Flag any overdue milestone and compute `FIN-KPI-014` for recently closed periods.
+1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, `T-10` send workpapers, `T-5` review draft & cash, `T-2` sign, file & stage payment). Flag any overdue milestone and compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
 2. **Cash cross-check.** Confirm every upcoming tax payment has an estimated provision in the rolling 13-week cash forecast (`FIN-SOP-008`). Remind the user that filing extensions often do not extend payment deadlines (confirm with `external-accountant`).
 3. **Assemble the workpaper checklist** for obligations entering `T-20` or `T-10` (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
 4. **Spot registration triggers & scam notices.**
    - If the business mentions hiring, opening an office or selling into a new state/country, draft a question to the `external-accountant` to check registration/nexus before starting.
    - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to verify directly with the `external-accountant` or official government portal before paying anything.
-5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release).
+5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release). Ask the `external-accountant` to confirm that obligation's next due date in writing.
 
 ## Output format
 
@@ -319,11 +319,11 @@ Carries out **FIN-SOP-005 Bank and card reconciliation**: [references/FIN-SOP-00
 2. **Propose matches:**
    - *Exact 1-to-1:* amount matches to the cent, date within 3 business days, reference/counterparty aligns.
    - *Batch / payment run:* group of invoices or bills sums to the exact bank line.
-   - *Processor payouts:* split gross customer sales, processor fees, refunds and held reserves/chargebacks so revenue is never booked net of fees.
+   - *Processor payouts:* split gross customer sales, processor fees, refunds and held reserves/chargebacks so revenue is never booked net of fees. Tell the `finance-manager` about any held reserve or chargeback.
    - *Foreign currency:* match to original invoice/bill currency and calculate realized FX gain/loss.
-3. **Flag exceptions and fraud risks.** Separate unrecognized debits/card charges (urgent 24-hour fraud alert if unknown), customer payments with no matching invoice (unapplied cash for AR; if an overpayment refund is requested, follow `FIN-SOP-001` settlement/chargeback rules), stale uncleared items (>30 days for payments, >5 business days for deposits in transit) and items already sitting in suspense. Count unreconciled items >7 days (`FIN-KPI-009`).
-4. **Draft adjustment journals & reconciliation pack.** Draft journals only for verified bank service fees, interest and realized FX differences — never a plug entry to hide an unexplained variance — and tie statement closing balance to ledger closing balance (adjusted only for documented in-transit items <5 business days old) for the monthly reconciliation pack.
-5. **Act only at the allowed level.** Proposing matches, preparing the reconciliation pack, and drafting payout-split, fee, interest or FX journals is strictly **A1** (a human posts payout-split and adjustment journals in the ledger per `FIN-SOP-005` steps 4 and 6). Applying routine exact 1-to-1 matches in the accounting system (step 3) is **A2** only if `business-context.md` (`FIN-A`) explicitly allows it and the user approves that exact match list. Voiding/deleting ledger entries and signing off the monthly reconciliation stay human-only.
+3. **Flag exceptions and fraud risks.** Separate unrecognized debits/card charges (urgent 24-hour fraud alert if unknown), customer payments with no matching invoice (unapplied cash for AR; if an overpayment refund is requested, follow `FIN-SOP-001` settlement/chargeback rules), stale uncleared items (>30 days for payments, >5 business days for deposits in transit) and items already sitting in suspense. Count unmatched statement lines and suspense entries more than 7 days old (`FIN-KPI-009`). List ledger-only items, such as uncleared checks, but don't count them.
+4. **Draft adjustment journals & reconciliation pack.** Draft journals only for processor payout splits, unapplied customer receipts, verified bank service fees, interest and realized FX differences — never a plug entry to hide an unexplained variance — and tie statement closing balance to ledger closing balance (adjusted only for deposits in transit up to 5 business days old and documented uncleared payments, listing payments over 30 days old separately for the `finance-manager` to decide) for the monthly reconciliation pack.
+5. **Act only at the allowed level.** Proposing matches, preparing the reconciliation pack, and drafting payout-split, unapplied-receipt, fee, interest or FX journals is strictly **A1** (a human posts payout-split and adjustment journals in the ledger per `FIN-SOP-005` steps 4 and 6). Applying routine exact 1-to-1 matches in the accounting system (step 3) is **A2** only if `business-context.md` (`FIN-A`) explicitly allows it and the user approves that exact match list. Voiding/deleting ledger entries and signing off the monthly reconciliation stay human-only.
 
 **Long-running connector work.** Exporting full-month transaction feeds can run as a background task; don't re-trigger an active export, and never report a reconciliation as tied from partial data.
 
@@ -412,7 +412,7 @@ Every balance-sheet account needs a clear owner and a supporting schedule that p
 ### Decision rules
 - **Materiality floor for accruals:** set a sensible de-minimis floor in `business-context.md` (`FIN-4`) (for example, don't spend 20 minutes accruing a $40 utility overlap).
 - **Accruals reverse on Day 1 of the new month** so when the real supplier bill arrives it doesn't double-count the expense.
-- **Never unlock a closed period lightly:** errors discovered after lock that are below materiality adjust in the current open month; material prior-period errors require written `finance-manager` (and, past year-end, `external-accountant`) approval before reopening.
+- **Never unlock a closed period lightly:** errors discovered after lock that are below materiality adjust in the oldest month still open; material prior-period errors require written `finance-manager` (and, past year-end, `external-accountant`) approval before reopening.
 - **Never delete or void historical entries:** correct errors with a documented reversing or reclassifying journal (`A1` draft).
 
 ### Quality checks
@@ -496,7 +496,7 @@ Good variance notes never stop at "spent more on marketing". State which of thes
 | Situation | What to do | Escalate to |
 |---|---|---|
 | Revenue falls >15% below plan two months running, or cash buffer drops into Amber/Red | Trigger an immediate out-of-cycle reforecast and hiring/spend review | owner-ceo |
-| Variance turns out to be a missing accrual or misposted entry after close | Log it; reclassify in the current month (or follow FIN-SOP-006 materiality rule) | finance-manager |
+| Variance turns out to be a missing accrual or misposted entry after close | Log it. Below the materiality limit, correct it in the oldest month still open. If it is material, `finance-manager` must approve in writing before the locked month is reopened, per FIN-SOP-006 | finance-manager |
 | Department owner repeatedly commits unbudgeted tools or contractors | Require pre-approval on all new POs for that cost center | finance-manager → owner-ceo |
 
 ### Records
@@ -531,7 +531,7 @@ Run every week after Monday's bank reconciliation ([FIN-SOP-005](https://github.
 | 8 | When any week enters **Amber** or **Red**, review levers and approve specific cash actions | owner-ceo | A0 | Approved cash action plan |
 
 ### Cash forecasting rules
-- **Model cash dates, not invoice dates.** A Net 30 invoice issued in Week 2 to a customer who historically pays 10 days late lands in Week 8, not Week 6. Disputed invoices ([FIN-SOP-002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-002-collections-and-overdue-accounts.md)) are excluded from near-term inflows until resolved.
+- **Model cash dates, not invoice dates.** A Net 30 invoice issued in Week 2 to a customer who historically pays 10 days late lands in Week 8, not Week 6. If a date falls on a weekend or holiday, put a receipt on the next business day and a payment on the business day before. Disputed invoices ([FIN-SOP-002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-002-collections-and-overdue-accounts.md)) are excluded from near-term inflows until resolved.
 - **Unclosed sales deals:** never put early-stage pipeline into Weeks 1–8 cash. Include only **Commit** deals from [SAL-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-005-pipeline-review-and-forecast.md) with realistic signature + billing + payment-term lag, or show them on a separate upside line.
 - **Lumpy obligations first:** anchor payroll dates, quarterly/annual tax payments, insurance renewals and annual software renewals before discretionary AP.
 
@@ -603,8 +603,8 @@ Ask your `external-accountant` to confirm which of these apply to your business 
 - **Business insurance & regulatory renewals:** workers' compensation audits, professional indemnity/general liability renewals and industry-specific permits.
 
 ### Starter countdown milestones
-Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audits need longer lead times than monthly indirect tax):
-- **T − 20 business days** *(or T − 45 for annual returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md)).
+Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audits need longer lead times than monthly indirect tax; agree them with your `external-accountant`):
+- **T − 20 business days** *(or T − 45 business days for annual tax returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md)). If the period ends too late for that, as with a monthly return, lock it as soon as its close is done and by T − 10.
 - **T − 10 business days:** deliver complete workpapers to `external-accountant`.
 - **T − 5 business days:** receive draft return, tie numbers to the ledger and confirm cash in [FIN-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-008-cash-flow-forecast.md).
 - **T − 2 business days:** sign off, submit filing, download official confirmation receipt and release payment before cutoff.
@@ -655,7 +655,7 @@ Run transaction matching every **Monday** (before [FIN-SOP-002](https://github.c
 | 4 | Split payment-processor payouts into gross customer settlements, processor fees, refunds and chargebacks so revenue is never recorded net of fees | bookkeeper | A1 | Payout split entry |
 | 5 | List every unmatched, duplicate or unexplained line with age in days, and route queries to `accounts-receivable-specialist`, `accounts-payable-specialist` or cardholders | bookkeeper | A1 | Unexplained-items log |
 | 6 | Draft journal entries for verified bank charges, interest and realized foreign-exchange differences | bookkeeper | A1 | Draft adjustment journals |
-| 7 | At month-end, verify that statement closing balance equals ledger balance (adjusted only for documented in-transit items under 5 business days old) and prepare the reconciliation pack | bookkeeper | A1 | Monthly reconciliation pack |
+| 7 | At month-end, verify that statement closing balance equals ledger balance (adjusted only for deposits in transit up to 5 business days old and documented uncleared payments, with payments over 30 days old listed separately for `finance-manager` to decide) and prepare the reconciliation pack | bookkeeper | A1 | Monthly reconciliation pack |
 | 8 | Review the official PDF statement against the ledger reconciliation report, inspect uncleared items and sign off | finance-manager | A0 | Signed reconciliation |
 
 ### Matching rules
