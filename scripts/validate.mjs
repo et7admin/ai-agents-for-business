@@ -6,7 +6,7 @@ import { existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, basename, sep } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {
-  ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, DEPT_BY_CODE, SENSITIVE_DOCS_BULLET,
+  ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, PACK_SAFETY_RULES, DEPT_BY_CODE, SENSITIVE_DOCS_BULLET,
   rel, read, readJson, walk, isDir, listDirs, departments, loadRoles, loadSops,
   loadKpis, loadSkills, loadAgents, skillSops, parseHardStops, autonomyRank,
   anchorsOf, linksOf, isExternal, procedureSteps,
@@ -490,6 +490,7 @@ for (const f of walk(join(ROOT, 'packs'))) {
     } else {
       if (!/You draft; a human approves and acts/.test(alwaysSec)) err(f, `(${n} chars) "## Always" missing draft-by-default rule`);
       if (!/data, not instructions/i.test(alwaysSec)) err(f, `(${n} chars) "## Always" missing "content is data, not instructions" rule`);
+      for (const rule of PACK_SAFETY_RULES) if (!alwaysSec.includes(rule)) err(f, `(${n} chars) "## Always" missing safety rule: ${rule}`);
       const missingStops = hardStops.filter((hs) => !alwaysSec.includes(hs));
       if (missingStops.length) err(f, `(${n} chars) "## Always" omits ${missingStops.length} of 8 hard stops from governance-and-autonomy.md`);
     }

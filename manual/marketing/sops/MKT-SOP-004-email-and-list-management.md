@@ -2,7 +2,7 @@
 id: MKT-SOP-004
 title: Email marketing and list management
 department: marketing
-version: 0.2.0
+version: 0.3.0
 status: active
 owner: head-of-marketing
 raci:
@@ -27,7 +27,7 @@ skills: [build-email-campaign]
 related_sops: [MKT-SOP-002, MKT-SOP-003, MKT-SOP-005, SAL-SOP-002]
 max_autonomy: A3
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-27
 ---
 
 # MKT-SOP-004 Email marketing and list management
@@ -49,7 +49,7 @@ Preparing a broadcast or automated nurture email, importing a CSV/event list, re
 | 1 | Capture and store consent status, lawful basis, source URL/form and timestamp on every new marketing contact from form data only (using the pre-approved mapping in `business-context.md`, MKT-3; never infer lawful basis or overwrite an existing opt-out) | marketing-operations | A3 | Consent fields recorded |
 | 2 | Before any list import (event scan, webinar partner, legacy CSV), verify how consent was collected, normalize fields and scrub against the global suppression list | marketing-operations | A1 | Import check report |
 | 3 | Escalate any proposed purchased, rented, scraped or co-sponsored list lacking clear consent for `head-of-marketing` and `legal-counsel` decision before importing | legal-counsel | A0 | Written approval or rejection |
-| 4 | Build the target segment for a send: match region-specific consent rules, and exclude the global suppression list, active sales sequences and open late-stage deals where appropriate | demand-generation-manager | A1 | Verified segment |
+| 4 | Build the target segment for a send: match region-specific consent rules, and exclude the global suppression list (unsubscribes, spam complaints, hard bounces), competitors, contacts at the weekly frequency cap, contacts in an active sales sequence, and contacts on open late-stage deals unless the deal owner agrees to the send. If one of these lists is missing, hold the send until it arrives; `head-of-marketing` may release a hold for the two sales lists only, never for consent or suppression | demand-generation-manager | A1 | Verified segment |
 | 5 | Draft the email (subject, preview text, body, plain-text version, clear CTA) and verify claims under [MKT-SOP-003](MKT-SOP-003-content-production-and-brand-review.md) | content-marketer | A1 | Checked email draft |
 | 6 | Send a test email to an internal inbox and verify links, UTMs, merge-tag fallbacks, sender authentication, postal address and working one-click unsubscribe | marketing-operations | A1 | Test-send sign-off |
 | 7 | Approve the final recipient count, segment and send schedule, then schedule or send | head-of-marketing | A2 | Approved send |

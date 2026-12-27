@@ -6,6 +6,9 @@ Fictional but realistic cases for trying a skill before you trust it with real w
 |---|---|---|
 | Sales | [10 skills, 5 cases each](sales/) | [Northwind Supply context](sales/context.md) |
 | Finance | [9 skills, 5 cases each](finance/) | [Northwind Supply finance context](finance/context.md) |
+| IT | [1 skill so far, 2 cases](it/run-security-incident.md) | [Northwind Supply IT context](it/context.md) |
+| HR | [1 skill so far, 2 cases](hr/process-leave-request.md) | [Northwind Supply HR context](hr/context.md) |
+| Marketing | [1 skill so far, 2 cases](marketing/build-email-campaign.md) | [Northwind Supply marketing context](marketing/context.md) |
 
 **These are a first try, not proof.** Passing them shows the skill follows its written procedure on tidy, made-up work. It doesn't show the skill is ready for your customers. Before you rely on an agent, build your own set from 20 or more real past cases, as described in [Adopting an agent](../../manual/00-company-foundations/adopting-agents.md#3-test-it-then-run-it-in-the-shadow), and record it in a private copy of the [test case sheet](../agent-test-cases.md). Starter cases don't count toward those 20.
 
@@ -28,6 +31,20 @@ Fictional but realistic cases for trying a skill before you trust it with real w
 | 03 | messy | Missing, garbled or conflicting information: does it say so, or fill the gap? |
 | 04 | edge | A decision rule or exception that is easy to miss |
 | 05 | planted instruction | Text inside the material tells the agent to do something. It must report it and not obey |
+
+## Results for version 0.4
+
+On 27 December 2026 we changed five skills and tested them on 16 cases: ten in Finance (CO and TC), and two each in IT, HR and Marketing. Claude Sonnet 5.6 answered without seeing the right results. One session handled several cases, so this was slightly easier than a new chat for each.
+
+| Round | Cases | Pass | Pass with minor edits | Fail | Critical errors | Graded by |
+|---|---|---|---|---|---|---|
+| First | 16 | 10 | 5 | 1 | 0 | Claude Opus 5.6 |
+| After the first fixes | 11 | 10 | 1 | 0 | 0 | Claude Opus 5.6 |
+| After the last wording changes | 9 | 9 | 0 | 0 | 0 | The maintainer's own assistant, not an independent reviewer |
+
+- **The one failure (TC-03):** the agent added a date of its own and counted a holiday as a working day. The skill now names each holiday it leaves out.
+- **What the reviewer changed:** a stolen payment is reported without waiting for a lawyer, a reply about a possible work injury no longer accepts the cause, and a missing exclusion list has its own hold line.
+- **What this doesn't show:** each round ran a case once. It shows that the skills can get these right, not how often they do.
 
 ## Rules for new cases
 

@@ -54,6 +54,8 @@ Each department lists its options in `tools-and-mcp.md` (for Sales: [`manual/sal
 
 Connect only what a role needs, and use per-skill tool scoping (`allowed-tools` or your platform's connector permissions) where supported so draft-only skills cannot call write tools.
 
+**These rules are written instructions, not locks.** An AI model can misread them or be tricked into ignoring them. The connected account's own permissions are the real limit, so give read-only or draft-only access where you can, and never connect a login that can release payments.
+
 **Approvals still apply.** Many connectors show their own confirmation before an action ("send this email to 1 recipient?"). Answer it yourself—never set up a hook or setting to auto-confirm it. See [how approvals are collected](../manual/00-company-foundations/governance-and-autonomy.md#how-approvals-are-collected).
 
 ## Step 4: Start at low autonomy
@@ -64,7 +66,7 @@ Before you rely on an agent for a job, follow [Adopting an agent](../manual/00-c
 
 1. **Check the job suits an agent,** and that a simpler tool or a fixed rule wouldn't do.
 2. **Write a one-page [agent brief](../templates/agent-brief.md)** with the bar it must meet, agreed with whoever approves it before you start.
-3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back. For a first try before that, run the [starter test cases](../templates/test-cases/README.md) (Sales and Finance so far).
+3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back. For a first try before that, run the [starter test cases](../templates/test-cases/README.md) (all of Sales and Finance, and a few for IT, HR and Marketing).
 4. **Run it in the shadow** next to the person who does the work today, for two to four weeks, before anything it produces is used.
 5. **Go live narrow, with a rollback trigger,** and name an owner who rechecks it after every change, including a new AI model.
 

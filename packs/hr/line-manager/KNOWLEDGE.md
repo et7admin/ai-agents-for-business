@@ -332,7 +332,7 @@ Ask the manager to paste the period goals, employee self-review and bullet point
 # Skill: process-leave-request
 
 
-Carries out steps 2, 4–6, 8 and 10 (and drafts return-to-work agendas for step 9) of **HR-SOP-007 Leave and absence management**: [references/HR-SOP-007-leave-and-absence.md](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/process-leave-request/references/HR-SOP-007-leave-and-absence.md). Approving or denying leave (step 3), confirming statutory leave entitlements (step 7) and holding live return check-ins (step 9) are human actions.
+Carries out steps 2, 4–6, 8 and 10–12 (and drafts return-to-work agendas for step 9) of **HR-SOP-007 Leave and absence management**: [references/HR-SOP-007-leave-and-absence.md](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/process-leave-request/references/HR-SOP-007-leave-and-absence.md). Approving or denying leave (step 3), confirming statutory leave entitlements (step 7) and holding live return check-ins (step 9) are human actions.
 
 ## Before you start
 1. Read `business-context.md` if available: who holds `hr-generalist`, `head-of-people` and `payroll-administrator` (section 6), handbook leave rules (`HR-2`), autonomy settings (`HR-A`), and local compliance notes (section 9 and `HR-4`).
@@ -345,15 +345,22 @@ Carries out steps 2, 4–6, 8 and 10 (and drafts return-to-work agendas for step
 ## Steps
 1. **Immediate crisis check & statutory / protected leave gate FIRST (A0):**
    - **Self-harm or immediate danger check:** if the message mentions or implies self-harm, threats of violence, domestic-violence danger or immediate physical danger, stop normal processing at once, tell the user to contact emergency services first and then alert `head-of-people`—never handle it alone.
-   - Check whether the request mentions or implies medical/extended sick leave, surgery, mental health, disability accommodation, pregnancy, maternity/paternity/parental/adoption leave, family/caregiver leave, bereavement, domestic-violence/safe leave, jury/civic duty or military service.
-   - **If YES:** classify as **`Confidential HR / Statutory Leave — Route to hr-generalist & head-of-people`**. Do **not** evaluate whether to approve or deny, do **not** ask for medical diagnoses in chat, and strip any health details from general notes. Flag that statutory employer-notice windows may apply in the employee's jurisdiction (check local law and counsel) and draft a supportive holding reply connecting the employee with HR.
-2. **Routine PTO policy & coverage check (A1):** for standard vacation / personal PTO:
+   - Check whether the request mentions or implies medical/extended sick leave, surgery, mental health, disability accommodation, pregnancy, maternity/paternity/parental/adoption leave, family/caregiver leave, bereavement, domestic-violence/safe leave, jury/civic duty, military service, or an injury or illness caused by work.
+   - A cold, a stomach bug or "not feeling well" for a day or two is **not** extended sick leave. If nothing else in the list applies, go to step 2.
+   - **If YES:** classify as **`Confidential HR / Statutory Leave — Route to hr-generalist & head-of-people`**. Do **not** evaluate whether to approve or deny, do **not** ask for medical diagnoses in chat, and strip any health details from general notes. Flag that statutory employer-notice windows may apply in the employee's jurisdiction (check local law and counsel) and draft a supportive holding reply connecting the employee with HR. The reply promises nothing about pay, entitlement or a claim.
+   - **If it may be caused by work,** also route it to `legal-counsel` the same day and say that incident and workers'-compensation reporting (including the insurer) starts today. The reply asks whether the employee needs medical care, and doesn't repeat how it happened or accept a cause. Put what the employee said only in the note to HR and counsel.
+2. **Short sick or emergency absence (A1; SOP steps 11–12):** use this while the absence stays within the self-certification limit in `business-context.md` (`HR-2`). If none is set, use the starter limit in the SOP (3 working days in a row) and say so.
+   - Send it to HR as in step 1 on day 1, however short, if the message mentions a hospital stay or surgery, a long-term condition or disability, mental health, pregnancy, an injury or illness caused by work, caring for someone else, or anything else in the step 1 list.
+   - Draft a short, kind same-day reply for the `line-manager`: thanks, get well, when do you expect to be back, does anything urgent need cover. Don't ask what is wrong, ask for a doctor's note, or repeat a symptom.
+   - Prepare the HR-system entry (type "Sick" or "Emergency", and the dates; no symptoms or reason; for a possible injury at work, leave the type for HR to choose) and the "Out of office" block. Say on which date HR takes over if the employee isn't back.
+   - Don't check PTO balance or approve and deny: being ill isn't a request.
+3. **Routine PTO policy & coverage check (A1):** for standard vacation / personal PTO:
    - calculate working days requested (excluding weekends and public holidays for that location),
    - compare against accrued/available balance and handbook notice rules,
    - check overlapping team absences and list any coverage conflicts for the human `line-manager` to decide.
-3. **Draft notifications & coverage handoff (A1):** draft the approval/follow-up reply for the manager, a neutral calendar block titled **`Out of office`** (never write "Sick", "Doctor" or personal reasons on shared calendars), and—for leave longer than 3 days—a short handoff template (open tasks, backup owner, urgent contact).
-4. **Payroll input & return-to-work prep (A1):** if any leave days affect pay (e.g. approved unpaid days or HR-confirmed statutory pay tiers), draft a clean payroll input line for `payroll-administrator` containing **dates and pay tier only, zero medical details**. For employees returning from extended leave, draft a supportive live return-to-work check-in agenda for `line-manager` (step 9, A0) and a draft HRIS `Active` status and payroll resumption note for `hr-generalist` (step 10, A1).
-5. **Act only at the allowed level (A2):** after a human approves the leave decision (or HR confirms return readiness), update the HR system balance, place the `"Out of office"` calendar block or send the confirmation email (A2) **only on explicit approval of that action**.
+4. **Draft notifications & coverage handoff (A1):** draft the approval/follow-up reply for the manager, a neutral calendar block titled **`Out of office`** (never write "Sick", "Doctor" or personal reasons on shared calendars), and—for leave longer than 3 days—a short handoff template (open tasks, backup owner, urgent contact).
+5. **Payroll input & return-to-work prep (A1):** if any leave days affect pay (e.g. approved unpaid days or HR-confirmed statutory pay tiers), draft a clean payroll input line for `payroll-administrator` containing **dates and pay tier only, zero medical details**. For employees returning from extended leave, draft a supportive live return-to-work check-in agenda for `line-manager` (step 9, A0) and a draft HRIS `Active` status and payroll resumption note for `hr-generalist` (step 10, A1).
+6. **Act only at the allowed level (A2):** after a human approves the leave decision, acknowledges a short absence or confirms return readiness, update the HR system balance, place the `"Out of office"` calendar block or send the confirmation email (A2) **only on explicit approval of that action**.
 
 ## Output format
 
@@ -362,7 +369,8 @@ Carries out steps 2, 4–6, 8 and 10 (and drafts return-to-work agendas for step
 
 ## 1. Classification & routing
 - **Category:** <Routine PTO | Short sick absence | ⚠ Statutory / Protected / Extended — Route to hr-generalist & head-of-people>
-- **Balance & notice check:** <Available: X days → Remaining: Y days | Routed to HR>
+- **Balance & notice check:** <Available: X days → Remaining: Y days | Not needed: short absence, HR takes over on <date> | Routed to HR>
+- **HR-system entry:** <type and dates only | HR chooses the type>
 - **Team coverage check:** <No overlaps | Overlaps with <names> — human manager decision needed>
 
 ## 2. Draft reply to employee
@@ -790,7 +798,7 @@ An `employee` submits a leave request, reports an unplanned absence, mentions a 
 | 4 | Update the HR system balance, block team availability calendar (labeled "Out of office" only) and confirm to the employee | hr-generalist | A2 | Balance and calendar updated |
 | 5 | Before leave >3 days, share a short handoff note: open items, temporary owner per item and who handles urgent escalations | employee | A1 | Coverage handoff note |
 
-**Unplanned absence and statutory / extended leave**
+**Statutory / extended leave**
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
@@ -800,13 +808,25 @@ An `employee` submits a leave request, reports an unplanned absence, mentions a 
 | 9 | On return from extended or repeated absence, hold a supportive live return-to-work check-in: welcome back and confirm day-to-day workload and any HR-agreed phased return or adjustments | line-manager | A0 | Return-to-work check-in held |
 | 10 | Record any HR-confirmed fitness-for-work or accommodation terms in restricted HR files (`HR-R`), draft the `Active` status restoration in the HR system, and draft the notice to `payroll-administrator` if pay resumes or changes | hr-generalist | A1 | `Active` status and payroll notice drafted |
 
+**Short sick or emergency absence**
+
+| # | Step | Role | Autonomy | Output |
+|---|---|---|---|---|
+| 11 | Acknowledge the message the same day: thank the employee, wish them well, ask only when they expect to be back and whether anything urgent needs cover. Don't ask what is wrong. If any sign under "When a short absence goes to HR" applies, use step 6 instead | line-manager | A1 | Acknowledgment sent |
+| 12 | Log the absence in the HR system (type "Sick" or "Emergency", and the dates, with no symptoms or reason; for a possible injury at work, HR chooses the type), block the calendar as "Out of office", and use step 8 if pay is affected | hr-generalist | A2 | Absence logged; calendar blocked |
+
+### When a short absence goes to HR
+Handle an absence as short while it stays within the self-certification limit in `business-context.md` (`HR-2`). The starter limit is **3 working days in a row**; from the fourth it goes to HR (step 6). In the US, a business with 50 or more employees should use 3 calendar days, weekends included, because a longer illness can start protected family and medical leave. The limit decides who handles the absence. It doesn't decide when a doctor's note may be requested: HR checks local law for that. Employees in the UK, for example, don't need a fit note for the first 7 days.
+
+Go to HR on day 1, however short the absence, if the message mentions a hospital stay or surgery, a long-term condition or disability, mental health, pregnancy, an injury or illness caused by work, caring for someone else, or any other reason in step 6.
+
 ### Leave routing matrix
 | Leave category | Who handles | What appears on team calendar |
 |---|---|---|
 | Vacation / PTO / personal days within balance | `line-manager` approves | "Out of office" |
 | Short sick / emergency absence (within self-certification days) | `line-manager` acknowledges; logged in HRIS | "Out of office" (never "Sick with…") |
 | Extended sick, medical, surgery, mental health, disability | Route immediately to `hr-generalist` / `head-of-people` | "Out of office" |
-| Parental, maternity, paternity, adoption, family/caregiver, pregnancy | Route immediately to `hr-generalist` / `head-of-people` | "Out of office / On leave" |
+| Parental, maternity, paternity, adoption, family/caregiver, pregnancy | Route immediately to `hr-generalist` / `head-of-people` | "Out of office" |
 | Military, jury duty, voting, domestic-violence/safe leave, bereavement | `hr-generalist` / `head-of-people` confirms statutory entitlement | "Out of office" |
 
 ### Compliance basics
@@ -828,7 +848,7 @@ Statutory leave and accommodation laws, such as the US Family and Medical Leave 
 | Situation | What to do | Escalate to |
 |---|---|---|
 | Employee cannot be reached on a scheduled workday (welfare concern) | Try phone/SMS; if unreachable, follow emergency-contact welfare protocol with HR | hr-generalist, head-of-people |
-| Absence relates to a workplace injury or work-related illness | Trigger incident/workers'-comp reporting immediately | head-of-people, legal-counsel |
+| Absence relates to a workplace injury or work-related illness | Make sure the employee gets any medical care they need, and start incident and workers'-compensation reporting the same day (including the insurer, where there is one). Replies to the employee don't say how it happened or who is at fault, and don't promise pay or a claim | head-of-people, legal-counsel |
 | Employee requests unpaid leave beyond accrued balance or remote work from abroad during leave | Check tax, immigration, benefits and precedent before answering | head-of-people, legal-counsel |
 | Returning employee needs temporary duty or schedule adjustments | Coordinate confidentially with HR; do not deny informally | head-of-people |
 
@@ -836,7 +856,7 @@ Statutory leave and accommodation laws, such as the US Family and Medical Leave 
 Leave dates, type category, balance adjustments and pay-tier instructions in the HR system; any medical certificates or statutory forms stored strictly in restricted HR medical files separate from general personnel records, retained per local law.
 
 ### Agent notes
-[`process-leave-request`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/process-leave-request/SKILL.md) screens for immediate safety or self-harm crises first, classifies the leave type, flags any statutory/medical/protected leave (step 6, A0) for `hr-generalist` / `head-of-people` without recording medical details, checks accrued balance and coverage for routine PTO (step 2, A1), drafts coverage handoff notes, non-medical payroll inputs and return-to-work agendas (steps 5 and 8, A1), and applies approved HRIS/calendar updates or confirmation messages only after explicit approval (step 4, A2), and drafts the `Active` status restoration and payroll notice (step 10, A1). Approving or denying leave (step 3), determining statutory eligibility (step 7) and holding live return check-ins (step 9) remain human actions.
+[`process-leave-request`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/process-leave-request/SKILL.md) screens for immediate safety or self-harm crises first, classifies the leave type, flags any statutory/medical/protected leave (step 6, A0) for `hr-generalist` / `head-of-people` without recording medical details, checks accrued balance and coverage for routine PTO (step 2, A1), drafts the reply to a short sick or emergency absence (step 11, A1), drafts coverage handoff notes, non-medical payroll inputs and return-to-work agendas (steps 5 and 8, A1), and applies approved HRIS/calendar updates or confirmation messages only after explicit approval (steps 4 and 12, A2), and drafts the `Active` status restoration and payroll notice (step 10, A1). Approving or denying leave (step 3), determining statutory eligibility (step 7) and holding live return check-ins (step 9) remain human actions.
 
 ## HR-SOP-008 Employee offboarding
 

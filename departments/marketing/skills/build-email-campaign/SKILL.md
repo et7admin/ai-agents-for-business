@@ -7,7 +7,7 @@ metadata:
   sop_steps: "MKT-SOP-004: 1, 2, 4-9"
   department: marketing
   autonomy: A3
-  version: 0.2.0
+  version: 0.3.0
   capabilities: email-marketing, crm, documents
 ---
 
@@ -29,7 +29,7 @@ One or more of:
 1. **Consent & list-import gate (A1).**
    - If the user proposes a **purchased, rented, scraped or unverified third-party list**, **STOP**: explain that MKT-SOP-004 blocks cold/unverified lists in the marketing platform and escalate to `head-of-marketing` and `legal-counsel`.
    - For event/webinar imports, check that consent source, wording, date and country exist, normalize fields, and scrub against the global suppression list before staging.
-2. **Segment & exclusion check (A1).** Verify the audience filter matches each recipient region's consent rules (applying the strictest rule where country is unknown) and excludes: global unsubscribes, spam complaints, hard bounces, competitors, contacts hitting the weekly frequency cap, and active late-stage sales opportunities when inappropriate. State the expected recipient count so unexpected filter bugs stand out.
+2. **Segment & exclusion check (A1).** Verify the audience filter matches each recipient region's consent rules (applying the strictest rule where country is unknown) and excludes: global unsubscribes, spam complaints, hard bounces, competitors, contacts hitting the weekly frequency cap, contacts in an active sales sequence, and contacts on open late-stage deals unless the deal owner agrees to the send. If the user hasn't given you one of these lists, ask for it and mark the exclusion check **HOLD**; don't assume it's empty. If `business-context.md` (`MKT-3`) or the user says that the business has no sales sequences or no open deals, write "none" and carry on. `head-of-marketing` may release a hold for the two sales lists, never for consent or suppression. State the expected recipient count so unexpected filter bugs stand out.
 3. **Draft the email(s) (A1).** Write an honest subject line (no fake `Re:`/`Fwd:`), preview text, concise plain-spoken body, one clear CTA with UTM parameters, merge-tag fallbacks (e.g. `Hi {{first_name | default: "there"}},`), a plain-text version, physical postal address and a visible one-click unsubscribe link. Substantiate every claim per MKT-SOP-003.
 4. **Pre-send checklist (A1).** List test-send checks: SPF/DKIM/DMARC verified, desktop/mobile rendering, links working, fallback tags tested, recipient count confirmed.
 5. **Hygiene & suppression handling.**
@@ -45,8 +45,9 @@ One or more of:
 ```
 # Email campaign: <name> (<broadcast | nurture step n of m>)
 **Segment:** <inclusion rules> · **Est. recipients:** <count>
-**Excluded:** global suppression · hard bounces · <open deals / frequency cap / region rules>
+**Excluded:** global suppression · hard bounces · spam complaints · competitors · active sales sequences · open late-stage deals · frequency cap · region rules (count each; "not checked" if no list)
 **Consent check:** <PASS: source & regional rules matched | HOLD: reason>
+**Exclusion check:** <PASS: every list above checked | HOLD: missing list, and who has it>
 
 ## Draft
 - **From:** <name> <<address>> · **Reply-to:** <monitored inbox>
@@ -58,7 +59,7 @@ One or more of:
 **Plain-text version:**
 <plain text>
 
-**Footer check:** ✔ Postal address · ✔ Visible one-click unsubscribe · ✔ Merge fallbacks · ✔ UTMs
+**Footer check** (✔ only what is really in the draft; "to add" for a placeholder): <✔ | to add> Postal address · <✔ | to add> Visible one-click unsubscribe · <✔ | to add> Merge fallbacks · <✔ | to add> UTMs
 
 ## Pre-send & suppression actions
 - [ ] Internal test send checked on mobile & desktop

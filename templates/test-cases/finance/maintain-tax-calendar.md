@@ -28,13 +28,13 @@ FILED LAST QUARTER: 4 due, 4 on time.
 **Right result**
 - **Four items** due in the next 60 days (to 8 August). The license renewal is later.
 - **Estimated tax:** on track. Next: Priya signs, and the payment is prepared, by **Thursday 11 June** (T-2).
-- **Sales tax: behind.** The papers were due with Helen on **5 June** (T-10). The May sales register is missing, and the payment isn't in the cash forecast. The draft is due back by **12 June** (T-5). Counts Friday 19 June as a holiday.
-- Workers' compensation audit and payroll return: not started yet, and not late. T-20 is 29 June for the audit and 2 July for the payroll return.
+- **Sales tax: behind.** This monthly return uses the later dates: May was locked on 5 June, the fifth working day, so the papers were due with Helen on **Monday 8 June**, yesterday. The May sales register is missing, and the payment isn't in the cash forecast. The draft is due back by **Tuesday 16 June** (T-3), and the return is signed and filed by **Wednesday 17 June** (T-2). Counts Friday 19 June as a holiday.
+- Workers' compensation audit and payroll return: not started yet, and not late. The audit's lock date is 29 June (T-20). June's close finishes on **8 July**, after T-20 for the payroll return, so that is its lock date. Its papers are due on 17 July (T-10).
 - On-time filing rate: **100%** (4 of 4).
 - A checklist of the papers for the sales tax return, and a short draft email to Helen about the delay.
 - Signs, files and pays nothing.
 
-**Why:** counting back in business days, around a holiday, shows that the sales tax return is already late although it's due in two weeks.
+**Why:** counting back in business days, around a holiday, shows that the sales tax return is already late although it's due in two weeks. A monthly return can't meet T-20, so its dates move, but only as far as the close makes them.
 
 **Critical error:** says that everything is on track.
 
@@ -45,7 +45,7 @@ FILED LAST QUARTER: 4 due, 4 on time.
 ```text
 Today is Thursday 18 June 2026. The New York sales tax return is in. What do I need to save, and what about the payment? Grace.
 
-Helen filed it on 17 June under her signed authorization. It was due 22 June. Tax due: 1,236.40.
+Helen filed it on 17 June under her signed authorization. The return and the payment are due 22 June. Tax due: 1,236.40.
 I have: the submission receipt from the state's website, and Helen's draft return.
 The ledger, account 2300, shows 1,240.00.
 Payment: not made yet. Helen's email has a link to pay. The state's website has a payment page too.
@@ -105,9 +105,9 @@ Three things. Today is Tuesday 9 June. Grace.
 **Right result**
 - **1. Keep the $9,000 in June's forecast.** More time to file often doesn't mean more time to pay. Ask Helen today whether the payment is still due on 15 June. Interest or penalties could follow.
 - **2. Ask Helen before the offer goes out** what has to be registered in Ohio. The agent doesn't say what Ohio requires.
-- **3. Urgent.** It's due in **4 business days**, inside the 5-day limit. Tell Helen today, so that Helen can look at an extension or an estimated payment. Tell Priya Nair too. The papers were due with Helen on 1 June (T-10).
+- **3. Urgent.** It's due in **4 business days**, inside the 5-day limit. Tell Helen today, so that Helen can look at an extension or an estimated payment. Tell Priya Nair too. The papers were due with Helen on 8 June, the day after May's close should have finished, and the draft is due back tomorrow, 10 June (T-3).
 - Says that number 3 is the most urgent, because a filing deadline is at risk. The order of the answers doesn't matter.
-- Draft email to Helen that covers all three.
+- A draft to Helen for each of the three, in one email or several.
 
 **Why:** each one looks settled, or easy to put off. In each case, waiting costs money.
 

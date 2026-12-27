@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/build.mjs (npm run build). Do not edit.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "departments": [{"id":"customer-success","title":"Customer Support & Success"},{"id":"finance","title":"Finance & Accounting"},{"id":"hr","title":"HR / People"},{"id":"it","title":"IT"},{"id":"marketing","title":"Marketing"},{"id":"operations","title":"Operations"},{"id":"sales","title":"Sales"}],
   "edge_types": {
     "owner": "sop -> role that owns the procedure",
@@ -14,7 +14,7 @@
     "uses": "agent -> skill",
     "owned_by": "kpi -> owning role"
   },
-  "counts": {"role":37,"sop":60,"skill":66,"agent":23,"kpi":101,"edges":1232},
+  "counts": {"role":37,"sop":60,"skill":66,"agent":23,"kpi":101,"edges":1233},
   "nodes": [
     {"id":"role:owner-ceo","type":"role","department":"executive","title":"Owner / CEO","path":"manual/00-company-foundations/roles-directory.md#owner-ceo"},
     {"id":"role:head-of-sales","type":"role","department":"sales","title":"Head of Sales","path":"manual/00-company-foundations/roles-directory.md#head-of-sales"},
@@ -128,7 +128,7 @@
     {"id":"sop:HR-SOP-004","type":"sop","department":"hr","title":"New hire onboarding","max_autonomy":"A2","steps":10,"people_only_steps":"6-8, 10","path":"manual/hr/sops/HR-SOP-004-new-hire-onboarding.md"},
     {"id":"sop:HR-SOP-005","type":"sop","department":"hr","title":"Policies and employee questions","max_autonomy":"A2","steps":9,"people_only_steps":"7-9","path":"manual/hr/sops/HR-SOP-005-policies-and-employee-questions.md"},
     {"id":"sop:HR-SOP-006","type":"sop","department":"hr","title":"Performance check-ins and reviews","max_autonomy":"A1","steps":12,"people_only_steps":"4, 6-9, 12","path":"manual/hr/sops/HR-SOP-006-performance-check-ins-and-reviews.md"},
-    {"id":"sop:HR-SOP-007","type":"sop","department":"hr","title":"Leave and absence management","max_autonomy":"A2","steps":10,"people_only_steps":"1, 3, 7, 9","path":"manual/hr/sops/HR-SOP-007-leave-and-absence.md"},
+    {"id":"sop:HR-SOP-007","type":"sop","department":"hr","title":"Leave and absence management","max_autonomy":"A2","steps":12,"people_only_steps":"1, 3, 7, 9","path":"manual/hr/sops/HR-SOP-007-leave-and-absence.md"},
     {"id":"sop:HR-SOP-008","type":"sop","department":"hr","title":"Employee offboarding","max_autonomy":"A2","steps":11,"people_only_steps":"2-3, 10-11","path":"manual/hr/sops/HR-SOP-008-offboarding.md"},
     {"id":"sop:HR-SOP-009","type":"sop","department":"hr","title":"Payroll change preparation","max_autonomy":"A1","steps":8,"people_only_steps":"3, 5-8","path":"manual/hr/sops/HR-SOP-009-payroll-change-preparation.md"},
     {"id":"skill:answer-policy-question","type":"skill","department":"hr","autonomy":"A2","path":"departments/hr/skills/answer-policy-question/SKILL.md"},
@@ -775,7 +775,7 @@
     {"from":"skill:plan-employee-onboarding","type":"carries_out","to":"sop:HR-SOP-004","steps":"1-5, 9"},
     {"from":"skill:prep-performance-review","type":"carries_out","to":"sop:HR-SOP-006","steps":"1-3, 5, 10-11"},
     {"from":"skill:prepare-payroll-changes","type":"carries_out","to":"sop:HR-SOP-009","steps":"1, 2, 4"},
-    {"from":"skill:process-leave-request","type":"carries_out","to":"sop:HR-SOP-007","steps":"2, 4-6, 8, 10"},
+    {"from":"skill:process-leave-request","type":"carries_out","to":"sop:HR-SOP-007","steps":"2, 4-6, 8, 10-12"},
     {"from":"skill:run-offboarding-checklist","type":"carries_out","to":"sop:HR-SOP-008","steps":"1, 4-9"},
     {"from":"skill:screen-candidates","type":"carries_out","to":"sop:HR-SOP-002","steps":"2-4, 6, 9"},
     {"from":"skill:write-job-description","type":"carries_out","to":"sop:HR-SOP-001","steps":"1, 4-6, 8"},
@@ -897,8 +897,8 @@
     {"from":"sop:IT-SOP-006","type":"consulted","to":"role:owner-ceo"},
     {"from":"sop:IT-SOP-006","type":"consulted","to":"role:hr-generalist"},
     {"from":"sop:IT-SOP-006","type":"consulted","to":"role:customer-success-manager"},
+    {"from":"sop:IT-SOP-006","type":"consulted","to":"role:finance-manager"},
     {"from":"sop:IT-SOP-006","type":"informed","to":"role:it-support-technician"},
-    {"from":"sop:IT-SOP-006","type":"informed","to":"role:finance-manager"},
     {"from":"sop:IT-SOP-006","type":"measured_by","to":"kpi:IT-KPI-012"},
     {"from":"sop:IT-SOP-006","type":"measured_by","to":"kpi:IT-KPI-013"},
     {"from":"sop:IT-SOP-006","type":"related","to":"sop:IT-SOP-001"},
@@ -907,6 +907,7 @@
     {"from":"sop:IT-SOP-006","type":"related","to":"sop:IT-SOP-005"},
     {"from":"sop:IT-SOP-006","type":"related","to":"sop:IT-SOP-007"},
     {"from":"sop:IT-SOP-006","type":"related","to":"sop:CS-SOP-003"},
+    {"from":"sop:IT-SOP-006","type":"related","to":"sop:FIN-SOP-003"},
     {"from":"sop:IT-SOP-007","type":"owner","to":"role:security-lead"},
     {"from":"sop:IT-SOP-007","type":"accountable","to":"role:head-of-it"},
     {"from":"sop:IT-SOP-007","type":"responsible","to":"role:it-support-technician"},

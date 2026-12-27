@@ -260,9 +260,9 @@ Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009
 - Any operational changes (new hire location, new customer region, new product, entity change) or government/registry letters received.
 
 ## Steps
-1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, `T-10` send workpapers, `T-5` review draft & cash, `T-2` sign, file & stage payment). Flag any overdue milestone and compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
+1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, or `T-45` for an annual tax return; `T-10` send workpapers; `T-5` review draft & cash; `T-2` sign, file & stage payment). When a period's normal close finishes after `T-20`, as with most monthly returns, use the later dates in the SOP: lock when the close finishes, send workpapers at `T-10` or the next business day after that lock date (whichever is later), and have the draft back at `T-3` if the workpapers were due after `T-10`. Count business days, leaving out weekends and company holidays, and give each milestone's date, naming any holiday you left out of the count. If the draft would be due less than 2 business days after the workpapers go out, propose closing only the accounts that return needs first, with dates to agree with the `external-accountant`. Flag any overdue milestone. If a return can't meet even the later dates, or its workpapers are already late, say so first and draft a same-day message to the `external-accountant` and `owner-ceo`. Then compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
 2. **Cash cross-check.** Confirm every upcoming tax payment has an estimated provision in the rolling 13-week cash forecast (`FIN-SOP-008`). Remind the user that filing extensions often do not extend payment deadlines (confirm with `external-accountant`).
-3. **Assemble the workpaper checklist** for obligations entering `T-20` or `T-10` (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
+3. **Assemble the workpaper checklist** for obligations at or past their lock or workpaper milestone (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
 4. **Spot registration triggers & scam notices.**
    - If the business mentions hiring, opening an office or selling into a new state/country, draft a question to the `external-accountant` to check registration/nexus before starting.
    - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to verify directly with the `external-accountant` or official government portal before paying anything.
@@ -604,10 +604,25 @@ Ask your `external-accountant` to confirm which of these apply to your business 
 
 ### Starter countdown milestones
 Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audits need longer lead times than monthly indirect tax; agree them with your `external-accountant`):
-- **T − 20 business days** *(or T − 45 business days for annual tax returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md)). If the period ends too late for that, as with a monthly return, lock it as soon as its close is done and by T − 10.
+- **T − 20 business days** *(or T − 45 business days for annual tax returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md)).
 - **T − 10 business days:** deliver complete workpapers to `external-accountant`.
 - **T − 5 business days:** receive draft return, tie numbers to the ledger and confirm cash in [FIN-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-008-cash-flow-forecast.md).
 - **T − 2 business days:** sign off, submit filing, download official confirmation receipt and release payment before cutoff.
+
+**When the period ends too late for those dates,** as with most monthly returns, the books can't be locked by T − 20. Each milestone then moves only as far as it has to:
+
+| Milestone | Due on the later of |
+|---|---|
+| Lock the books | T − 20, or the day the period's normal close finishes (starter: 5 working days after month-end) |
+| Send workpapers | T − 10, or the next business day after that lock date |
+| Draft return back and checked | T − 5, or T − 3 if the workpapers were due after T − 10 |
+| Sign, file and stage payment | T − 2, always |
+
+*Example:* a December return is due on Wednesday 20 January 2027, with 1 and 18 January as holidays. The close finishes on Friday 8 January, workpapers go out on Monday 11 January, the draft is back by Thursday 14 January (T − 3), and it is signed and filed on Friday 15 January (T − 2).
+
+**The accountant needs time:** the draft is due at the earliest 2 business days after the workpapers go out. If a return that comes round every month or quarter is due too early for that, agree its own dates once with the `external-accountant` and write them in the calendar: close the accounts that return needs first (for a sales tax return, the sales register and the tax account), and leave the rest of the close until later.
+
+If a return can't meet even these dates, tell the `external-accountant` and `owner-ceo` the same day, so there is time to look at an extension or an estimated payment.
 
 ### Decision rules
 - **Never guess a deadline or tax rule:** if a deadline, nexus/registration threshold or deductibility question isn't confirmed in writing by the `external-accountant`, route the question to them rather than assuming. When routine indirect-tax returns are prepared internally by `bookkeeper`, `finance-manager` reconciles and reviews the draft in step 6 before submission.

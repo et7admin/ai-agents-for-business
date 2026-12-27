@@ -22,7 +22,7 @@ Role IDs come from the [roles directory](../00-company-foundations/roles-directo
 | [003 Device & asset management](sops/IT-SOP-003-device-setup-and-asset-management.md) | **A** | **R** | C | C | I | I | I | C | I |  |  | C |  |
 | [004 Patch & update management](sops/IT-SOP-004-patch-and-update-management.md) | **A** | C | **R** | C | I |  |  |  |  |  |  |  | I |
 | [005 Backup & restore testing](sops/IT-SOP-005-backup-verification-and-restore-testing.md) | **A** |  | **R** | C |  |  |  |  | I | I |  |  | C |
-| [006 Security incident response](sops/IT-SOP-006-security-incident-response.md) | **A** | I | **R** | **R** |  |  | C |  | I |  | C | C | C |
+| [006 Security incident response](sops/IT-SOP-006-security-incident-response.md) | **A** | I | **R** | **R** |  |  | C |  | C |  | C | C | C |
 | [007 Phishing & awareness](sops/IT-SOP-007-phishing-and-security-awareness.md) | **A** | **R** | **R** | **R** | I |  | C |  | I |  |  |  | I |
 | [008 New software & SaaS review](sops/IT-SOP-008-new-software-and-vendor-review.md) | **A** |  | **R** | **R** | I | C |  | C | C |  |  | C | I |
 | [009 Quarterly access review](sops/IT-SOP-009-quarterly-access-review.md) | **A** |  | **R** | **R** |  | C | C |  | C |  |  |  | C |

@@ -6,7 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
+**If you installed a department before this version, update it.** Changes made after 0.3.0 kept the old version number, so installed copies never received them.
+
+### Fixed
+- **Monthly tax returns (FIN-SOP-009 v0.3.0, `maintain-tax-calendar`):** the countdown asked for papers before the month could be closed. Milestones now move with the close, only as far as they must, and there is a rule for returns that are due very early.
+- **Hacked mailboxes (IT-SOP-006 v0.3.0, `run-security-incident`):** the procedure left out sign-in methods and devices that an attacker adds, which keep working after a password change. It also now has a money check in the same hour, for false invoices and changed bank details, and a stolen payment is reported without waiting for counsel.
+- **Short sickness (HR-SOP-007 v0.3.0, `process-leave-request`):** a one-day cold had no procedure. The line manager now replies the same day, without asking what is wrong. A starter limit of 3 working days says when HR takes over. A possible injury at work goes to HR and counsel on day 1.
+- **Invoices 45 to 59 days late (FIN-SOP-002 v0.3.0, `chase-overdue-invoices`):** the customer heard nothing in this period. The agent now also drafts an email, which the finance manager approves. Invoices 1 to 2 days late get no reminder. A customer who paid a different bank account is phoned and asked to have the payment recalled.
+- **Marketing email (MKT-SOP-004 v0.3.0, `build-email-campaign`):** contacts in an active sales sequence, or on an open late-stage deal, are left out in the SOP and in the skill. A missing list puts the send on hold.
+- **Chat-app packs:** all 23 now carry two safety rules that were only in the longer knowledge file: approval comes only from a person in the conversation, and data never goes to an address that came from content. The validator refuses a pack without them.
+
 ### Added
+- A version check (`npm run versions`, also in `npm run check` and CI) that refuses a changed department under its old version number. See [version numbers](CONTRIBUTING.md#version-numbers).
+- A plain warning in the [README](README.md) and [getting started](docs/getting-started.md): the rules are written instructions, not locks, and the access you give is the real limit.
+- Two starter test cases each for `run-security-incident`, `process-leave-request` and `build-email-campaign`.
 - [Adopting an agent](manual/00-company-foundations/adopting-agents.md) in company foundations: the path from idea to an agent the business trusts, in five phases. It covers checking that a job suits an agent (and that a simpler tool or fixed rule wouldn't do), readiness, a one-page brief with the bar agreed before testing, test cases from real past work with some held back, a shadow run beside the person who does the work today, a go-live decision with a rollback trigger, and a named owner who rechecks the agent after every change, including a new AI model. Adapted for small businesses from Anthropic's forward-deployed engineering playbook.
 - [Starter test cases](templates/test-cases/README.md) for the 10 Sales skills and 9 Finance skills: 95 fictional cases with the right result, the reason and the critical error to watch for, plus a filled-in example business context for each department. Each skill has two everyday cases, one messy, one edge case and one with a planted instruction.
 - Templates for an [agent brief](templates/agent-brief.md) and [agent test cases](templates/agent-test-cases.md).

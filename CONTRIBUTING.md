@@ -23,11 +23,15 @@ Thanks for helping. The most valuable contributions come from people who have ac
 8. **No real data or invented statistics.** Use fictional examples only (`Northwind Supply`, `Jordan Lee`). Starter KPI targets are labeled as starting points to calibrate, not industry benchmarks, unless a primary source is cited.
 9. **Closed schemas and generated files.** All schemas enforce `additionalProperties: false`. Never hand-edit generated files: `departments/*/.claude-plugin/`, `departments/*/skills/*/references/`, `.claude-plugin/marketplace.json`, `packs/`, `manual/*/kpis.md`, `manual/*/map.md`, `manual/00-company-foundations/roles-directory.md`, `manual/00-company-foundations/company-map.md` and `manual/00-company-foundations/graph.json`. Run `npm run check` instead.
 
+## Version numbers
+
+Plugins compare version numbers to decide whether there is anything new. If you change a file in `departments/<dept>/` (including its generated copies), raise `version` in `departments/<dept>/plugin.json`, or people who already installed that department never receive the change. Use the last number for clearer wording, the middle one for a new or changed step or skill, and the first one for a change that breaks how people use it. `npm run check` and CI refuse a changed department under its old number.
+
 ## Workflow
 
 ```bash
 npm install
-npm run check      # runs `npm run build` and `npm run validate`
+npm run check      # builds, validates, checks version numbers and runs the tests
 ```
 
 Open a pull request with:

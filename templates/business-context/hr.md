@@ -12,7 +12,7 @@
 - **Employee handbook and regional addenda:** document link or location, current version and effective date
 - **Independent complaints and whistleblowing contact:** outside employment counsel, independent board member or external adviser who receives any complaint or whistleblowing report implicating `owner-ceo` or whoever holds `head-of-people` (never the person implicated)
 - **Onboarding baseline and required trainings:** week-one orientation owner, standard role tool baseline (with IT), 14-day security awareness training (`IT-SOP-007`), and mandatory local harassment or safety trainings
-- **Leave and absence rules:** annual PTO allowance, notice window, sick self-certification threshold (starter: days before HR/medical certification applies), and public holiday calendars by location
+- **Leave and absence rules:** annual PTO allowance, notice window, sick self-certification limit (starter: 3 working days in a row, then HR takes over; 3 calendar days for US businesses with 50 or more employees; check local law), and public holiday calendars by location
 - **Performance review cadence and rating scale:** review cycle timing (semiannual or annual) and rating labels (starter: `Exceeds expectations`, `Meets expectations`, `Developing / inconsistent`, `Below expectations`)
 
 ## HR-3 Payroll and offboarding rules
@@ -35,7 +35,7 @@
 | Mark Stage Hired and send approved finalist updates (HR-SOP-003 step 11) | A1 | A2 | head-of-people |
 | Create HR pre-start record, checklist, welcome email and IT starter request (HR-SOP-004 steps 1–3) | A1 | A2 | hr-generalist |
 | Send routine cited handbook replies and publish approved handbook announcements (HR-SOP-005 steps 5, 9) | A1 | A2 | head-of-people |
-| Update routine PTO balances and "Out of office" calendar blocks (HR-SOP-007 step 4) | A1 | A2 | hr-generalist |
+| Update routine PTO balances and "Out of office" calendar blocks, and log short absences (HR-SOP-007 steps 4 and 12) | A1 | A2 | hr-generalist |
 | Send IT leaver schedule, transition notices, asset-return instructions and exit-interview invites (HR-SOP-008 steps 4, 6, 8, 9) | A1 | A2 | head-of-people |
 
 ## HR-R Restricted fields (do NOT paste here)

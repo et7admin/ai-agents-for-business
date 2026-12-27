@@ -33,4 +33,6 @@ On 26 December 2026 we ran every case once with Claude Sonnet 5.6, without showi
 - **What we changed:** the wording behind that failure and many of the minor misses, plus some right results that were wrong or too strict. The [changelog](../../../CHANGELOG.md) lists the skill and SOP changes.
 - **Retest:** we ran 19 affected cases again, including the failure. Seventeen passed and two had a minor miss (CO-04 and CF-02). We clarified those two skills, and both cases passed when run again. The maintainer graded the retests, not an independent reviewer.
 
+**Later changes:** two of these skills, `chase-overdue-invoices` and `maintain-tax-calendar`, got new rules in version 0.4, and their right results changed with them. See the [version 0.4 results](../README.md#results-for-version-04).
+
 Your results will vary with the model, so run the cases on the one you use.

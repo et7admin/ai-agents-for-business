@@ -39,12 +39,12 @@ flowchart LR
 |---|---|---|---|---|---|---|
 | [Customer Support & Success](../customer-success/README.md) | 8 | 8 | 3 | 14 | 62 of 65 | [map](../customer-success/map.md) |
 | [Finance & Accounting](../finance/README.md) | 9 | 9 | 4 | 14 | 56 of 79 | [map](../finance/map.md) |
-| [HR / People](../hr/README.md) | 9 | 10 | 3 | 14 | 48 of 89 | [map](../hr/map.md) |
+| [HR / People](../hr/README.md) | 9 | 10 | 3 | 14 | 50 of 91 | [map](../hr/map.md) |
 | [IT](../it/README.md) | 9 | 10 | 3 | 15 | 60 of 90 | [map](../it/map.md) |
 | [Marketing](../marketing/README.md) | 8 | 9 | 3 | 14 | 51 of 70 | [map](../marketing/map.md) |
 | [Operations](../operations/README.md) | 9 | 10 | 3 | 15 | 57 of 81 | [map](../operations/map.md) |
 | [Sales](../sales/README.md) | 8 | 10 | 4 | 15 | 60 of 76 | [map](../sales/map.md) |
-| **Total** | **60** | **66** | **23** | **101** | **394 of 550** | |
+| **Total** | **60** | **66** | **23** | **101** | **396 of 552** | |
 
 Steps without agent help are done by people. Each SOP's Procedure table says who does them, and each department map lists them per procedure.
 

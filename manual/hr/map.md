@@ -4,7 +4,7 @@
 
 How this department's role agents, skills and procedures connect. Every line comes from a field in the source files (agent `skills`, skill `metadata.sop_steps`, SOP `raci`, `kpis` and `related_sops`), so the map is as current as the last build.
 
-**9** procedures · **10** skills · **3** role agents · **14** KPIs · agent skills help with **48 of 89** procedure steps
+**9** procedures · **10** skills · **3** role agents · **14** KPIs · agent skills help with **50 of 91** procedure steps
 
 ## Agents, skills and procedures
 
@@ -40,7 +40,7 @@ flowchart LR
     sop_HR_SOP_004["HR-SOP-004<br/>New hire onboarding<br/>6 of 10 steps"]:::sop
     sop_HR_SOP_005["HR-SOP-005<br/>Policies and employee questions<br/>6 of 9 steps"]:::sop
     sop_HR_SOP_006["HR-SOP-006<br/>Performance check-ins and reviews<br/>6 of 12 steps"]:::sop
-    sop_HR_SOP_007["HR-SOP-007<br/>Leave and absence management<br/>6 of 10 steps"]:::sop
+    sop_HR_SOP_007["HR-SOP-007<br/>Leave and absence management<br/>8 of 12 steps"]:::sop
     sop_HR_SOP_008["HR-SOP-008<br/>Employee offboarding<br/>7 of 11 steps"]:::sop
     sop_HR_SOP_009["HR-SOP-009<br/>Payroll change preparation<br/>3 of 8 steps"]:::sop
   end
@@ -66,7 +66,7 @@ flowchart LR
   sk_plan_employee_onboarding -->|"steps 1-5, 9"| sop_HR_SOP_004
   sk_prep_performance_review -->|"steps 1-3, 5, 10-11"| sop_HR_SOP_006
   sk_prepare_payroll_changes -->|"steps 1, 2, 4"| sop_HR_SOP_009
-  sk_process_leave_request -->|"steps 2, 4-6, 8, 10"| sop_HR_SOP_007
+  sk_process_leave_request -->|"steps 2, 4-6, 8, 10-12"| sop_HR_SOP_007
   sk_run_offboarding_checklist -->|"steps 1, 4-9"| sop_HR_SOP_008
   sk_screen_candidates -->|"steps 2-4, 6, 9"| sop_HR_SOP_002
   sk_write_job_description -->|"steps 1, 4-6, 8"| sop_HR_SOP_001
@@ -82,7 +82,7 @@ flowchart LR
 | [HR-SOP-004](sops/HR-SOP-004-new-hire-onboarding.md) New hire onboarding | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist), [`line-manager`](../00-company-foundations/roles-directory.md#line-manager) | [`plan-employee-onboarding`](../../departments/hr/skills/plan-employee-onboarding/SKILL.md) (1-5, 9) | [hr-generalist](../../departments/hr/agents/hr-generalist.md), [line-manager](../../departments/hr/agents/line-manager.md) | 6 of 10<br>people: 6-8, 10 | [HR-KPI-006](kpis.md#hr-kpi-006), [HR-KPI-007](kpis.md#hr-kpi-007), [HR-KPI-008](kpis.md#hr-kpi-008), [HR-KPI-010](kpis.md#hr-kpi-010) | A2 |
 | [HR-SOP-005](sops/HR-SOP-005-policies-and-employee-questions.md) Policies and employee questions | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist) | [`answer-policy-question`](../../departments/hr/skills/answer-policy-question/SKILL.md) (1-6) | [hr-generalist](../../departments/hr/agents/hr-generalist.md) | 6 of 9<br>people: 7-9 | [HR-KPI-009](kpis.md#hr-kpi-009), [HR-KPI-010](kpis.md#hr-kpi-010) | A2 |
 | [HR-SOP-006](sops/HR-SOP-006-performance-check-ins-and-reviews.md) Performance check-ins and reviews | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`line-manager`](../00-company-foundations/roles-directory.md#line-manager), [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist) | [`prep-performance-review`](../../departments/hr/skills/prep-performance-review/SKILL.md) (1-3, 5, 10-11) | [hr-generalist](../../departments/hr/agents/hr-generalist.md), [line-manager](../../departments/hr/agents/line-manager.md) | 6 of 12<br>people: 4, 6-9, 12 | [HR-KPI-011](kpis.md#hr-kpi-011), [HR-KPI-012](kpis.md#hr-kpi-012) | A1 |
-| [HR-SOP-007](sops/HR-SOP-007-leave-and-absence.md) Leave and absence management | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist), [`line-manager`](../00-company-foundations/roles-directory.md#line-manager) | [`process-leave-request`](../../departments/hr/skills/process-leave-request/SKILL.md) (2, 4-6, 8, 10) | [hr-generalist](../../departments/hr/agents/hr-generalist.md), [line-manager](../../departments/hr/agents/line-manager.md) | 6 of 10<br>people: 1, 3, 7, 9 | [HR-KPI-014](kpis.md#hr-kpi-014) | A2 |
+| [HR-SOP-007](sops/HR-SOP-007-leave-and-absence.md) Leave and absence management | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist), [`line-manager`](../00-company-foundations/roles-directory.md#line-manager) | [`process-leave-request`](../../departments/hr/skills/process-leave-request/SKILL.md) (2, 4-6, 8, 10-12) | [hr-generalist](../../departments/hr/agents/hr-generalist.md), [line-manager](../../departments/hr/agents/line-manager.md) | 8 of 12<br>people: 1, 3, 7, 9 | [HR-KPI-014](kpis.md#hr-kpi-014) | A2 |
 | [HR-SOP-008](sops/HR-SOP-008-offboarding.md) Employee offboarding | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`hr-generalist`](../00-company-foundations/roles-directory.md#hr-generalist), [`line-manager`](../00-company-foundations/roles-directory.md#line-manager) | [`run-offboarding-checklist`](../../departments/hr/skills/run-offboarding-checklist/SKILL.md) (1, 4-9) | [hr-generalist](../../departments/hr/agents/hr-generalist.md), [line-manager](../../departments/hr/agents/line-manager.md) | 7 of 11<br>people: 2-3, 10-11 | [HR-KPI-012](kpis.md#hr-kpi-012), [HR-KPI-013](kpis.md#hr-kpi-013), [HR-KPI-014](kpis.md#hr-kpi-014) | A2 |
 | [HR-SOP-009](sops/HR-SOP-009-payroll-change-preparation.md) Payroll change preparation | [`head-of-people`](../00-company-foundations/roles-directory.md#head-of-people) | [`payroll-administrator`](../00-company-foundations/roles-directory.md#payroll-administrator) | [`prepare-payroll-changes`](../../departments/hr/skills/prepare-payroll-changes/SKILL.md) (1, 2, 4) | [hr-generalist](../../departments/hr/agents/hr-generalist.md) | 3 of 8<br>people: 3, 5-8 | [HR-KPI-014](kpis.md#hr-kpi-014) | A1 |
 

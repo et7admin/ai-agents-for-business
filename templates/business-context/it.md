@@ -21,6 +21,7 @@
 ## IT-4 Incident response and security awareness
 - **Out-of-band incident channel:** pre-agreed fallback channel (e.g. phone bridge, SMS tree or secondary chat) if primary email, chat or SSO may be compromised
 - **Cyber-insurance and external incident contacts:** cyber-insurance carrier, 24/7 breach hotline, policy reference and approved incident-response counsel
+- **Warning script for a hacked mailbox:** two or three sentences for phoning customers and suppliers, approved in advance by `owner-ceo` and `legal-counsel` (for example: "Please don't pay any invoice or use any new bank details from us until we've confirmed them with you by phone.")
 - **Security awareness and phishing simulations:** training tool/cadence (starter: within 14 days of joining and annually) and any simulation window signed off by `head-of-it` and `owner-ceo`
 
 ## IT-A Autonomy raises

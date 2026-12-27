@@ -89,7 +89,7 @@ Each KPI needs a formula someone could compute from a spreadsheet, a data source
 
 ## Validation (`npm run check`)
 
-`npm run check` runs `npm run build` and `npm run validate`, checking JSON schemas (`additionalProperties: false`), role/KPI/SOP references, `metadata.sop_steps` step existence and autonomy parity, RACI matrix reconciliation against SOP frontmatter, `**Approvals:**` and `**Sensitive documents:**` guardrails, `business-context` core section (`1`–`10`) and `<CODE>-*` references, chat-pack length and hard-stop completeness, skill self-containment (including `templates/skill/`), and Markdown links and anchors across the repository (including `templates/`).
+`npm run check` runs `npm run build`, `npm run validate`, the [version check](../CONTRIBUTING.md#version-numbers) and the tests. The validator checks JSON schemas (`additionalProperties: false`), role/KPI/SOP references, `metadata.sop_steps` step existence and autonomy parity, RACI matrix reconciliation against SOP frontmatter, `**Approvals:**` and `**Sensitive documents:**` guardrails, `business-context` core section (`1`–`10`) and `<CODE>-*` references, chat-pack length and hard-stop completeness, skill self-containment (including `templates/skill/`), and Markdown links and anchors across the repository (including `templates/`).
 
 ## Style
 

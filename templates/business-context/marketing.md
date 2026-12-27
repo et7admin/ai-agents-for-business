@@ -19,6 +19,7 @@
 - **Sending domain and reply-to inbox:** authenticated marketing sending domain (SPF, DKIM and DMARC verified with IT) and monitored reply address (MKT-SOP-004; physical postal address lives in core section 1)
 - **Form-to-consent mapping:** exact form or capture source → consent status and lawful basis by recipient region, used verbatim for form-data capture (MKT-SOP-004 step 1)
 - **Weekly marketing email frequency cap:** max marketing emails any contact may receive per week across all campaigns (starter: 2 per week, MKT-SOP-004)
+- **Sales lists to leave out of sends:** who holds the list of contacts in active sales sequences, and the list of contacts on open late-stage deals. Write "none" for a list you don't have because nothing goes on it (MKT-SOP-004 step 4)
 - **Unengaged contact sunset window:** inactivity window without clicks or form submissions before running a re-permission check or sunsetting (starter: 90–180 days, MKT-SOP-004)
 - **Cookie and tag consent rules:** visitor regions requiring prior opt-in before non-essential analytics or ad pixels fire, plus your approved tag manager (MKT-SOP-006)
 

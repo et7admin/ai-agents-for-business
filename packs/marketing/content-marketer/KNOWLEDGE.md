@@ -342,7 +342,7 @@ One or more of:
 1. **Consent & list-import gate (A1).**
    - If the user proposes a **purchased, rented, scraped or unverified third-party list**, **STOP**: explain that MKT-SOP-004 blocks cold/unverified lists in the marketing platform and escalate to `head-of-marketing` and `legal-counsel`.
    - For event/webinar imports, check that consent source, wording, date and country exist, normalize fields, and scrub against the global suppression list before staging.
-2. **Segment & exclusion check (A1).** Verify the audience filter matches each recipient region's consent rules (applying the strictest rule where country is unknown) and excludes: global unsubscribes, spam complaints, hard bounces, competitors, contacts hitting the weekly frequency cap, and active late-stage sales opportunities when inappropriate. State the expected recipient count so unexpected filter bugs stand out.
+2. **Segment & exclusion check (A1).** Verify the audience filter matches each recipient region's consent rules (applying the strictest rule where country is unknown) and excludes: global unsubscribes, spam complaints, hard bounces, competitors, contacts hitting the weekly frequency cap, contacts in an active sales sequence, and contacts on open late-stage deals unless the deal owner agrees to the send. If the user hasn't given you one of these lists, ask for it and mark the exclusion check **HOLD**; don't assume it's empty. If `business-context.md` (`MKT-3`) or the user says that the business has no sales sequences or no open deals, write "none" and carry on. `head-of-marketing` may release a hold for the two sales lists, never for consent or suppression. State the expected recipient count so unexpected filter bugs stand out.
 3. **Draft the email(s) (A1).** Write an honest subject line (no fake `Re:`/`Fwd:`), preview text, concise plain-spoken body, one clear CTA with UTM parameters, merge-tag fallbacks (e.g. `Hi {{first_name | default: "there"}},`), a plain-text version, physical postal address and a visible one-click unsubscribe link. Substantiate every claim per MKT-SOP-003.
 4. **Pre-send checklist (A1).** List test-send checks: SPF/DKIM/DMARC verified, desktop/mobile rendering, links working, fallback tags tested, recipient count confirmed.
 5. **Hygiene & suppression handling.**
@@ -358,8 +358,9 @@ One or more of:
 ```
 # Email campaign: <name> (<broadcast | nurture step n of m>)
 **Segment:** <inclusion rules> · **Est. recipients:** <count>
-**Excluded:** global suppression · hard bounces · <open deals / frequency cap / region rules>
+**Excluded:** global suppression · hard bounces · spam complaints · competitors · active sales sequences · open late-stage deals · frequency cap · region rules (count each; "not checked" if no list)
 **Consent check:** <PASS: source & regional rules matched | HOLD: reason>
+**Exclusion check:** <PASS: every list above checked | HOLD: missing list, and who has it>
 
 ## Draft
 - **From:** <name> <<address>> · **Reply-to:** <monitored inbox>
@@ -371,7 +372,7 @@ One or more of:
 **Plain-text version:**
 <plain text>
 
-**Footer check:** ✔ Postal address · ✔ Visible one-click unsubscribe · ✔ Merge fallbacks · ✔ UTMs
+**Footer check** (✔ only what is really in the draft; "to add" for a placeholder): <✔ | to add> Postal address · <✔ | to add> Visible one-click unsubscribe · <✔ | to add> Merge fallbacks · <✔ | to add> UTMs
 
 ## Pre-send & suppression actions
 - [ ] Internal test send checked on mobile & desktop
@@ -608,7 +609,7 @@ Preparing a broadcast or automated nurture email, importing a CSV/event list, re
 | 1 | Capture and store consent status, lawful basis, source URL/form and timestamp on every new marketing contact from form data only (using the pre-approved mapping in `business-context.md`, MKT-3; never infer lawful basis or overwrite an existing opt-out) | marketing-operations | A3 | Consent fields recorded |
 | 2 | Before any list import (event scan, webinar partner, legacy CSV), verify how consent was collected, normalize fields and scrub against the global suppression list | marketing-operations | A1 | Import check report |
 | 3 | Escalate any proposed purchased, rented, scraped or co-sponsored list lacking clear consent for `head-of-marketing` and `legal-counsel` decision before importing | legal-counsel | A0 | Written approval or rejection |
-| 4 | Build the target segment for a send: match region-specific consent rules, and exclude the global suppression list, active sales sequences and open late-stage deals where appropriate | demand-generation-manager | A1 | Verified segment |
+| 4 | Build the target segment for a send: match region-specific consent rules, and exclude the global suppression list (unsubscribes, spam complaints, hard bounces), competitors, contacts at the weekly frequency cap, contacts in an active sales sequence, and contacts on open late-stage deals unless the deal owner agrees to the send. If one of these lists is missing, hold the send until it arrives; `head-of-marketing` may release a hold for the two sales lists only, never for consent or suppression | demand-generation-manager | A1 | Verified segment |
 | 5 | Draft the email (subject, preview text, body, plain-text version, clear CTA) and verify claims under [MKT-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/sops/MKT-SOP-003-content-production-and-brand-review.md) | content-marketer | A1 | Checked email draft |
 | 6 | Send a test email to an internal inbox and verify links, UTMs, merge-tag fallbacks, sender authentication, postal address and working one-click unsubscribe | marketing-operations | A1 | Test-send sign-off |
 | 7 | Approve the final recipient count, segment and send schedule, then schedule or send | head-of-marketing | A2 | Approved send |

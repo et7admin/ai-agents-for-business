@@ -7,7 +7,7 @@ metadata:
   sop_steps: "FIN-SOP-009: 1-4, 8"
   department: finance
   autonomy: A1
-  version: 0.2.0
+  version: 0.3.0
   capabilities: calendar, documents, payroll, email
 ---
 
@@ -25,9 +25,9 @@ Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009
 - Any operational changes (new hire location, new customer region, new product, entity change) or government/registry letters received.
 
 ## Steps
-1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, `T-10` send workpapers, `T-5` review draft & cash, `T-2` sign, file & stage payment). Flag any overdue milestone and compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
+1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, or `T-45` for an annual tax return; `T-10` send workpapers; `T-5` review draft & cash; `T-2` sign, file & stage payment). When a period's normal close finishes after `T-20`, as with most monthly returns, use the later dates in the SOP: lock when the close finishes, send workpapers at `T-10` or the next business day after that lock date (whichever is later), and have the draft back at `T-3` if the workpapers were due after `T-10`. Count business days, leaving out weekends and company holidays, and give each milestone's date, naming any holiday you left out of the count. If the draft would be due less than 2 business days after the workpapers go out, propose closing only the accounts that return needs first, with dates to agree with the `external-accountant`. Flag any overdue milestone. If a return can't meet even the later dates, or its workpapers are already late, say so first and draft a same-day message to the `external-accountant` and `owner-ceo`. Then compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
 2. **Cash cross-check.** Confirm every upcoming tax payment has an estimated provision in the rolling 13-week cash forecast (`FIN-SOP-008`). Remind the user that filing extensions often do not extend payment deadlines (confirm with `external-accountant`).
-3. **Assemble the workpaper checklist** for obligations entering `T-20` or `T-10` (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
+3. **Assemble the workpaper checklist** for obligations at or past their lock or workpaper milestone (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
 4. **Spot registration triggers & scam notices.**
    - If the business mentions hiring, opening an office or selling into a new state/country, draft a question to the `external-accountant` to check registration/nexus before starting.
    - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to verify directly with the `external-accountant` or official government portal before paying anything.
