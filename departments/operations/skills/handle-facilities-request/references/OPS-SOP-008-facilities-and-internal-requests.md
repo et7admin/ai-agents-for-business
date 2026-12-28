@@ -2,7 +2,7 @@
 id: OPS-SOP-008
 title: Facilities and internal requests
 department: operations
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-operations
 raci:
@@ -47,8 +47,8 @@ A request, maintenance reminder, hazard report or workplace incident arrives thr
 
 | Priority | Examples | First response | Resolution / containment target |
 |---|---|---|---|
-| **P0 Emergency** | Immediate danger to life or health: fire, gas leak, live electrical hazard, severe injury, active violence | **Immediate:** call emergency services and on-site responsible person first | Immediate make-safe by emergency services / trained responder |
-| **P1 Urgent / Safety** | Contained safety hazard, workplace injury or illness, near miss, broken exterior lock/access, power/water outage stopping site work | Within 1 hour | Contained same day; incident routed immediately |
+| **P0 Emergency** | Immediate danger to life or health: fire, gas leak, live electrical hazard, active severe injury, unconscious person, active violence | **Immediate:** call emergency services and on-site responsible person first | Immediate make-safe by emergency services / trained responder |
+| **P1 Urgent / Safety** | Contained safety hazard, workplace injury or illness once immediate danger is contained (phone leadership immediately if serious or beyond first aid), near miss, broken exterior lock/access, power/water outage stopping site work | Within 1 hour | Contained same day; incident routed immediately |
 | **P2 Standard maintenance** | HVAC fault, non-urgent plumbing/lighting repair, faulty non-IT tool, visitor/site logistics | Within 1 business day | Within 5 business days (or confirmed contractor date) |
 | **P3 Routine request** | Office/site supplies, desk or room setup, signage, mail/courier handling | Within 1 business day | Within 3 business days |
 
@@ -59,7 +59,7 @@ A request, maintenance reminder, hazard report or workplace incident arrives thr
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | Check for immediate danger first: if **P0**, stop administrative intake and instruct the person to call emergency services and the on-site responsible person immediately | employee | A0 | Emergency response triggered |
-| 2 | Check whether the request belongs to IT or HR (redirecting cleanly if so), route any workplace injury, illness, serious hazard or near miss directly to Step 5 (never to a shared board or channel), and log routine P2–P3 facilities or preventive maintenance tasks | operations-coordinator | A3 | Triaged P2–P3 ticket or safety handoff |
+| 2 | Check whether the request belongs to IT or HR (redirecting cleanly if so), route any workplace injury, illness, serious hazard or near miss directly to Step 5 (never to a shared board or channel), escalate non-injury P1 site outages or exterior lock failures within 1 hour to `head-of-operations` (and building management if landlord-owned) as a draft rather than auto-logging at A3, and log routine P2–P3 facilities or preventive maintenance tasks | operations-coordinator | A3 | Triaged P2–P3 ticket or urgent/safety handoff |
 | 3 | Carry out routine fixes, or prepare a contractor call-out / purchase request using an approved supplier ([OPS-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md), [OPS-SOP-002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)), confirming site safety credentials and insurance | operations-coordinator | A1 | Work order or PR draft |
 | 4 | Confirm the work is completed safely, update the preventive maintenance log if applicable, and verify with the requester before closing | operations-coordinator | A2 | Request closed |
 
@@ -68,7 +68,7 @@ A request, maintenance reminder, hazard report or workplace incident arrives thr
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 5 | Once anyone injured has medical care and the area is made safe, record objective facts in the restricted safety log (`OPS-5`—never a shared ticket board or group chat): date, time, exact location, people involved, witnesses, what happened and immediate make-safe steps taken | operations-coordinator | A1 | Factual incident / hazard record |
-| 6 | Route every injury, illness, serious hazard or near miss the same hour to `head-of-operations` (the responsible person) and `head-of-people`—and for any fatality, hospitalization, amputation, eye loss, unconsciousness or serious injury, have a person phone `head-of-operations` and `owner-ceo` immediately after emergency services | operations-coordinator | A2 | Urgent escalation sent; immediate phone call made for serious injury |
+| 6 | Route every injury, illness, serious hazard or near miss the same hour to `head-of-operations` (the responsible person), `head-of-people` and any HR safety contact named in `OPS-5`. For any fatality, hospitalization, amputation, eye loss, unconsciousness, serious injury, or workplace injury requiring medical treatment beyond first aid (or any potential reportable event), have a person phone `head-of-operations` and `owner-ceo` immediately after emergency services | operations-coordinator | A2 | Urgent escalation sent; immediate phone call made for serious or medical-treatment injury |
 | 7 | Review whether statutory recordkeeping, insurer notification or regulatory reporting is required in that site's jurisdiction, consulting `legal-counsel` as needed, and file any required report (human decision and action—hard stop) | head-of-operations | A0 | Human regulatory decision & filing |
 | 8 | Investigate root cause and track corrective and preventive actions under [OPS-SOP-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-007-quality-and-corrective-action.md) until verified | head-of-operations | A1 | Safety CAPA tracked |
 
@@ -78,14 +78,14 @@ Workplace health and safety reporting rules depend on where the work takes place
 ## Decision rules
 - **Life safety comes before forms:** never delay calling emergency services or evacuating a hazard to fill out a ticket.
 - **Never log injuries or near misses to shared boards or channels:** workplace injuries, illnesses and near misses involve personal health data—never auto-log them at `A3` or post them to shared ticket boards or group channels; store them only in the restricted safety log (`OPS-5`).
-- **Facts only, minimal medical detail:** record what happened ("slipped on wet loading-bay ramp at 09:15; first aid given; taken to clinic"), not speculation about fault or unnecessary private medical diagnoses.
+- **Facts only, no medical details in AI tools:** record operational facts and minimum high-level care status ("slipped on wet loading-bay ramp at 09:15; first aid given; taken to clinic"), not speculation about fault or private medical diagnoses, symptoms, procedures or treatment records. Keep medical details out of AI tools and in the restricted safety log only.
 - **Physical security changes** (new keys, badge access, alarm codes, CCTV) require human approval from `head-of-operations` (and `head-of-it` where access systems connect to IT)—changing access settings is a [hard stop](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/00-company-foundations/governance-and-autonomy.md#hard-stops).
 - **Preserve the scene** after a serious incident (once safe) until `head-of-operations` confirms whether an insurer or regulator inspection applies.
 
 ## Quality checks
 - [ ] Preventive maintenance tasks (fire extinguishers, emergency lighting, first-aid kits, HVAC/equipment servicing) are logged on schedule.
 - [ ] Every contractor working on site has current insurance on file ([OPS-SOP-002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md)).
-- [ ] Every hazard, near miss or injury was routed to `head-of-operations` the same day and linked to a CAPA where needed.
+- [ ] Every hazard, near miss or injury was routed to `head-of-operations` and `head-of-people` within the hour and linked to a CAPA where needed.
 - [ ] Tickets are closed only after completion is confirmed, not when a contractor is booked.
 
 ## Exceptions & escalation
@@ -100,4 +100,4 @@ Workplace health and safety reporting rules depend on where the work takes place
 Internal request tickets, preventive maintenance logs, contractor sign-ins and statutory incident/hazard logs (stored with restricted access for personal/health privacy and kept for the statutory retention period in your jurisdiction—often 5+ years for safety logs).
 
 ## Agent notes
-[`handle-facilities-request`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/operations/skills/handle-facilities-request/SKILL.md) checks for immediate danger first—if **P0** or ongoing danger is present, it tells the user at the top of its reply to contact emergency services and the on-site responsible person immediately, and for any serious injury (fatality, hospitalization, amputation, eye loss, unconsciousness) it instructs the user to phone `head-of-operations` and `owner-ceo` immediately even if the scene is contained. For routine P2–P3 facilities items it logs tickets at **A3** (step 2, if `business-context.md` `OPS-A` allows)—never logging injuries or near misses at A3 or to shared boards—drafts maintenance requests and factual restricted incident records at **A1** (steps 3 and 5), and sends approved escalations at **A2** (step 6). It **never** decides whether an incident is legally reportable, never contacts regulators or insurers, never approves contractor spend and never changes physical or digital access permissions.
+[`handle-facilities-request`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/operations/skills/handle-facilities-request/SKILL.md) checks for immediate danger first: if **P0** or ongoing danger is present, it tells the user at the top of its reply to contact emergency services and the on-site responsible person immediately, and for any serious injury (fatality, hospitalization, amputation, eye loss, unconsciousness) or workplace injury requiring medical treatment beyond first aid (or potential reportable event) it instructs the user to phone `head-of-operations` and `owner-ceo` immediately even if the scene is contained. For routine P2–P3 facilities items it logs tickets at **A3** (step 2, if `business-context.md` `OPS-A` allows)—never logging injuries or near misses at A3 or to shared boards—drafts maintenance requests and factual restricted incident records at **A1** (steps 3 and 5), and sends approved escalations at **A2** (step 6). It **never** decides whether an incident is legally reportable, never contacts regulators or insurers, never approves contractor spend and never changes physical or digital access permissions.

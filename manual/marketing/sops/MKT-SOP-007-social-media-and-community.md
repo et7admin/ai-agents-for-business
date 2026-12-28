@@ -2,7 +2,7 @@
 id: MKT-SOP-007
 title: Social media publishing and community response
 department: marketing
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-marketing
 raci:
@@ -51,7 +51,7 @@ Friday planning for the following week's social calendar, plus daily inbox and m
 | 4 | Schedule or publish the approved posts in the social tool | content-marketer | A2 | Scheduled / live posts |
 | 5 | Check comments, brand mentions and direct messages each business day and classify each item using the response matrix below | content-marketer | A0 | Triaged social inbox |
 | 6 | Draft and post approved replies to routine questions, positive mentions and buying inquiries; route buying inquiries into [MKT-SOP-005](MKT-SOP-005-lead-management-and-handoff.md) | content-marketer | A2 | Replies posted; leads routed |
-| 7 | Acknowledge customer complaints politely without admitting legal liability or sharing account data, and hand off to `customer-success-manager` within [MKT-KPI-014](../kpis.md#mkt-kpi-014) | customer-success-manager | A0 | Support handoff active |
+| 7 | Acknowledge customer complaints politely without admitting legal liability or sharing account data, and hand off to `customer-success-manager` within [MKT-KPI-014](../kpis.md#mkt-kpi-014) | content-marketer | A0 | Support handoff active |
 | 8 | Route press/media inquiries, crisis events or legal/regulatory messages immediately without replying publicly; `owner-ceo` decides and issues any press or crisis statement | owner-ceo | A0 | Executive / legal handling |
 
 ## Inbound response and escalation matrix
@@ -60,7 +60,7 @@ Friday planning for the following week's social calendar, plus daily inbox and m
 |---|---|---|---|
 | **Genuine product question or buying signal** | Answer plainly from approved facts; invite to DM or booking link if they want specifics | `sales-development-rep` via [MKT-SOP-005](MKT-SOP-005-lead-management-and-handoff.md) | Same business day |
 | **Customer complaint or support request** | Short empathetic acknowledgment ("Sorry you're running into this—we'd like to fix it right away; please DM your email or ticket # so our team can reach out"); never share account details publicly | `customer-success-manager` or `support-lead` | Within 4 business hours ([MKT-KPI-014](../kpis.md#mkt-kpi-014)) |
-| **Journalist, podcast host, analyst or press request** | **Do not reply as the company** (speaking to press is a hard stop). Capture outlet, deadline and question | `owner-ceo` and `head-of-marketing` | Immediately (same business day) |
+| **Journalist, podcast host, analyst or press request** | **Do not reply as the company** (speaking to press is a hard stop). Capture outlet, deadline and question | `owner-ceo` and `head-of-marketing` | Immediately |
 | **Legal threat, regulator, takedown or defamation claim** | **Do not reply, delete evidence or argue.** Screenshot with URL and timestamp | `legal-counsel` and `owner-ceo` | Immediately |
 | **Security vulnerability or data-breach claim** | **Do not confirm or deny publicly.** Screenshot and escalate at once | `security-lead`, `head-of-it`, `head-of-marketing` and `owner-ceo` ([IT-SOP-006](../../it/sops/IT-SOP-006-security-incident-response.md)) | Immediately |
 | **Trolls, abuse, hate speech, phishing/scam links** | Do not engage; hide/remove spam or abusive links per platform rules after screenshotting if threatening | `head-of-marketing` if targeted | Same day |
@@ -75,7 +75,7 @@ Friday planning for the following week's social calendar, plus daily inbox and m
 ## Quality checks
 - [ ] Every scheduled post passed brand, claim, permission and UTM checks before scheduling.
 - [ ] Video posts include captions, and image posts include alt text where the platform supports it.
-- [ ] Every customer complaint and press/risk item met the escalation path and [MKT-KPI-014](../kpis.md#mkt-kpi-014) window.
+- [ ] Customer complaints were handed to support within 4 business hours ([MKT-KPI-014](../kpis.md#mkt-kpi-014)), and press, legal, security and crisis items were escalated immediately.
 - [ ] Scheduled posts were paused immediately during any outage or crisis.
 
 ## Exceptions & escalation

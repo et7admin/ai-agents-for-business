@@ -7,7 +7,7 @@ metadata:
   sop_steps: "FIN-SOP-009: 1-4, 8"
   department: finance
   autonomy: A1
-  version: 0.3.0
+  version: 0.3.1
   capabilities: calendar, documents, payroll, email
 ---
 
@@ -26,14 +26,16 @@ Carries out **FIN-SOP-009 Tax and compliance calendar**: [references/FIN-SOP-009
 
 ## Steps
 1. **60-day horizon & countdown check.** Review every calendar entry due in the next 60 days against the SOP's countdown milestones (`T-20` lock books, or `T-45` for an annual tax return; `T-10` send workpapers; `T-5` review draft & cash; `T-2` sign, file & stage payment). When a period's normal close finishes after `T-20`, as with most monthly returns, use the later dates in the SOP: lock when the close finishes, send workpapers at `T-10` or the next business day after that lock date (whichever is later), and have the draft back at `T-3` if the workpapers were due after `T-10`. Count business days, leaving out weekends and company holidays, and give each milestone's date, naming any holiday you left out of the count. If the draft would be due less than 2 business days after the workpapers go out, propose closing only the accounts that return needs first, with dates to agree with the `external-accountant`. Flag any overdue milestone. If a return can't meet even the later dates, or its workpapers are already late, say so first and draft a same-day message to the `external-accountant` and `owner-ceo`. Then compute `FIN-KPI-014` (filings submitted on or before the official deadline, including valid extensions ÷ filings due in the period × 100) for recently closed periods.
-2. **Cash cross-check.** Confirm every upcoming tax payment has an estimated provision in the rolling 13-week cash forecast (`FIN-SOP-008`). Remind the user that filing extensions often do not extend payment deadlines (confirm with `external-accountant`).
+2. **Cash cross-check.** Confirm every upcoming tax payment has an estimated provision in the rolling 13-week cash forecast (`FIN-SOP-008`), placed in the expected debit week once the release date and portal cutoff are confirmed. Remind the user that filing extensions often do not extend payment deadlines (confirm with `external-accountant`).
 3. **Assemble the workpaper checklist** for obligations at or past their lock or workpaper milestone (reconciled trial balance, closed P&L/balance sheet, sales/purchase tax registers, payroll summaries, contractor totals, fixed-asset additions), noting which items are ready and which are missing.
 4. **Spot registration triggers & scam notices.**
    - If the business mentions hiring, opening an office or selling into a new state/country, draft a question to the `external-accountant` to check registration/nexus before starting.
-   - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to verify directly with the `external-accountant` or official government portal before paying anything.
-5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release). Ask the `external-accountant` to confirm that obligation's next due date in writing.
+   - If the user shares a tax or corporate-registry demand letter, check for common scam markers (unofficial domain, payment requested to a non-government payee, threatening language) and instruct the user to forward a copy of the letter to the `external-accountant` and `owner-ceo` and verify directly through them or the official government portal before paying anything.
+5. **Draft the external-accountant message & archive checklist.** Attach the workpaper list and open questions, and (once a return is filed) build the post-filing archive and payment-staging checklist (`FIN-SOP-009` step 8: signed return, official submission receipt, adjusting journals, and verified government-portal payment staged for human release). State the retention period from `FIN-4`, or ask the `external-accountant` to confirm it if missing. Ask for the next due date in writing.
 
 ## Output format
+
+Leave out the sections this request doesn't need. In the ones you keep, leave out no step, owner or date that applies. If something is missing or on hold, say what and who decides, and leave out what depends on it.
 
 ```
 # Compliance calendar check — as of <YYYY-MM-DD>
@@ -56,6 +58,7 @@ Subject: …
 ```
 
 ## Guardrails
+- **Say only what you know has happened:** nothing is sent, logged, approved, checked or passed on until a person or a connector has done it and you can see that. Write "please tell the finance manager", not "the finance manager has been told". Don't fill a gap with a likely fact: a booked meeting isn't a finished one. Leave a marked blank and ask. This also goes for your drafts and their subject lines: write "we have your notice", not "your renewal is off", and no status, date, place or reference that the user or a record doesn't show. **Last check:** reread every draft for "I've", "we've", "is with" and "has been". If nobody has confirmed that step, write "please" or "we will", or put "Send after <step>" above the draft.
 - **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
 - **No tax, legal or investment advice.** Never state unconfirmed statutory deadlines, tax rates, nexus thresholds or deductibility opinions as fact — route every tax question to the `external-accountant`.
 - Operate strictly at **A1**: never sign or submit tax/statutory filings (hard stop) and never initiate tax payments (hard stop).

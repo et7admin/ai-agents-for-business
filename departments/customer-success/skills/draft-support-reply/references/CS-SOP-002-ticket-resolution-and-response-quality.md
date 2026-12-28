@@ -2,7 +2,7 @@
 id: CS-SOP-002
 title: Ticket resolution and response quality
 department: customer-success
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: support-lead
 raci:
@@ -74,9 +74,9 @@ A triaged ticket is assigned, a customer replies on an active thread, or `suppor
 
 ## Closing criteria
 - Mark **Resolved** only when: (a) a complete answer or verified fix has been delivered, **and** (b) every question in the thread is addressed.
-- Use **Waiting on customer** only when you asked a specific question or test needed to proceed (never use `Resolved` to pause the SLA clock while still investigating). If the customer does not reply within **3 business days** (starter default in `business-context.md` CS-1), send one polite follow-up reminder; if there is still no reply after **5 more business days**, close the ticket as `closed-no-response` without triggering the CSAT survey (reopening automatically if the customer replies within 7 days).
+- Use **Waiting on customer** only when you asked a specific question or test needed to proceed (never use `Resolved` to pause the SLA clock while still investigating). If the customer does not reply within **3 business days** (starter default in `business-context.md` CS-1), send one polite follow-up reminder; if there is still no reply after **5 more business days**, close the ticket as `closed-no-response` without triggering the CSAT survey (reopening automatically if the customer replies within 7 calendar days, or the window in CS-1).
 - Move **Resolved → Closed** when the customer confirms the fix, or after **5 business days** with no reply following a complete resolution.
-- Trigger the one-question **CSAT survey** automatically on `Resolved`/`Closed` for substantive tickets (skip spam, duplicates and automated notifications).
+- Trigger the one-question **CSAT survey** automatically on `Closed` for substantive tickets (skip spam, duplicates and automated notifications).
 
 ## Weekly QA rubric (10 points total, 2 points each: 0 = missed, 1 = partial, 2 = met)
 1. **Accuracy & policy:** technical/process answer is right; identity rules and hard stops respected.
@@ -86,7 +86,7 @@ A triaged ticket is assigned, a customer replies on an active thread, or `suppor
 5. **Internal notes:** another agent could pick up the ticket in 60 seconds from the note alone.
 
 ## Decision rules
-- If a customer replies "still broken" within 7 days of `Resolved`, the ticket reopens to `In progress` ([CS-KPI-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/kpis.md#cs-kpi-007)) and keeps its original history.
+- If a customer replies "still broken" within 7 calendar days of `Resolved` (or the window in `business-context.md` CS-1), the ticket reopens to `In progress` ([CS-KPI-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/kpis.md#cs-kpi-007)) and keeps its original history.
 - If no KB article covers a question you just solved—or an existing article was wrong—flag it for [CS-SOP-004](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-004-knowledge-base-maintenance.md) before closing.
 - Any negative CSAT response gets a review by `support-lead` within 2 business days, and `customer-success-manager` is informed if it belongs to a managed account.
 
@@ -100,7 +100,7 @@ A triaged ticket is assigned, a customer replies on an active thread, or `suppor
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Issue cannot be reproduced or exceeds Tier 1 scope after 30 minutes of troubleshooting | Log reproduction steps in internal note and escalate under CS-SOP-003 | support-lead |
+| A reproduction attempt has failed, or Tier 1 remains unable to diagnose the issue by the priority threshold in `business-context.md` CS-1 (starter: 30 minutes for a P2, 2 hours for a P3) | Send the reproduction notes to `support-lead` under CS-SOP-003 and collect missing customer details in parallel | support-lead |
 | Customer becomes abusive or threatens staff | Stay factual, warn or pause per company policy, hand thread to lead | support-lead |
 | Customer asks for a refund, credit or fee waiver because of the issue | Solve the underlying issue first; route the commercial ask under CS-SOP-008 | customer-success-manager, support-lead |
 | Ticket reveals a systemic operational or technical defect | Escalate with reproduction steps; link related tickets | head-of-operations or head-of-it |

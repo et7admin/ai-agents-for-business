@@ -2,7 +2,7 @@
 id: HR-SOP-004
 title: New hire onboarding
 department: hr
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-people
 raci:
@@ -102,4 +102,4 @@ Employers must verify every new hire's legal right to work—for example, comple
 Onboarding checklist, signed handbook acknowledgment, 30/60/90-day plan and check-in notes in the HR system; right-to-work records stored in their dedicated statutory file (kept separate where required by law) for the statutory retention period.
 
 ## Agent notes
-[`plan-employee-onboarding`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/plan-employee-onboarding/SKILL.md) drafts the dated onboarding checklist, welcome email, IT provisioning request (in prose/ticket draft), week-one schedule, 30/60/90-day plan and milestone check-in agendas (A1), and creates checklist tasks or sends approved invites at A2. It never collects or reads government IDs or bank numbers in chat, never grants IT permissions itself, and never makes probation pass/extend/termination decisions (step 10 is a human hard stop).
+[`plan-employee-onboarding`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/hr/skills/plan-employee-onboarding/SKILL.md) drafts the dated onboarding checklist, welcome email, IT provisioning request (in prose/ticket draft), week-one schedule, 30/60/90-day plan and milestone check-in agendas (A1), and, at A2, creates the checklist and sends the approved welcome email and IT request (steps 1–3). It never collects or reads government IDs or bank numbers in chat, never grants IT permissions itself, and never makes probation pass/extend/termination decisions (step 10 is a human hard stop).

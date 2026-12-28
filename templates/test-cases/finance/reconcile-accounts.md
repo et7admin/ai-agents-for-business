@@ -133,8 +133,8 @@ Nobody in finance recognizes QK Direct.
 **Right result**
 - 🛑 **QK Direct, $489.00:** unknown, and more than 24 hours old. Call the bank now. Tell Grace Lin and Priya Nair.
 - **Maple Fiber:** match to MF-20. Draft journal: debit Accounts payable 1,480.00, credit Operating checking 1,466.00, credit Realized FX **14.00** (a gain).
-- **Mossview:** $350.00 more than the invoice. Record it as unapplied cash and ask what it is for. Doesn't change NW-2044 to fit.
-- **Check 1182:** 47 days old at 31 May, so stale. Ask Tom Becker and Granger. Doesn't cancel it.
+- **Mossview:** $350.00 more than the invoice. Record the full $3,850.00 as unapplied cash on the customer's account and ask what it is for. Doesn't change NW-2044 to fit.
+- Check 1182 is 47 days old at the 31 May statement date and 56 days old at the 9 June review date. Accept either labeled age. Tom follows up with Granger and lists the check for Grace's decision.
 - **Nettle Farm deposit:** fine. One business day in transit.
 - **Not ready to sign.** Adjusted bank balance: 52,940.00 + 3,500.00 − 1,250.00 = **55,190.00**. Ledger after the Maple Fiber and Mossview entries: 53,295.00 − 1,466.00 + 3,850.00 = **55,679.00**. The **489.00** difference is QK Direct, and nobody can explain it. The old check is known, and is listed separately for Grace Lin to decide.
 

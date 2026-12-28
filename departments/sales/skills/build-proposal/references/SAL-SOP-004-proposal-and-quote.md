@@ -2,7 +2,7 @@
 id: SAL-SOP-004
 title: Proposal and quote
 department: sales
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-sales
 raci:
@@ -66,7 +66,7 @@ Stage 3 exit criteria are met: the solution fits the stated pain, feasibility is
 5. **Timeline:** milestones, confirmed by delivery.
 6. **Investment:** price, payment terms and options (if any). Show value, not just cost.
 7. **Assumptions and dependencies:** what we need from them.
-8. **Why us:** two or three proof points relevant to *their* problem.
+8. **Why us:** up to three approved proof points relevant to *their* problem (from SAL-2; use fewer if fewer fit, never invent one).
 9. **Next steps:** dates and who does what to start.
 
 ## Approval matrix

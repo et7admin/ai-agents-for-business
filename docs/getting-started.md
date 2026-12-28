@@ -1,9 +1,13 @@
 # Getting started
 
+**New here? Start with [Chase late invoices in ten minutes](../start-here/late-invoices.md).** You paste one text into a chat app. There is nothing to install and no form to fill in.
+
+This page is the next step: it sets up whole departments with your own business details.
+
 ## Step 1: Write your business context (10–20 minutes)
 
 1. Copy [`templates/business-context.md`](../templates/business-context.md) to a new file named **`business-context.md`**, and paste in the department files you use from `templates/business-context/<dept>.md` under section `10. Department settings`.
-2. Leave anything you don't know blank—agents will ask only when a task needs it.
+2. **Fill in these eight first,** and leave the rest blank until a task needs it: company name and address, what you do, what you sell and for how much, who may give a discount and how much, your payment terms, how you like to sound, your email sign-off, and who approves what (in a small business, often just you). Agents ask for anything else when they need it.
 3. **Keep it private.** Store your filled-in `business-context.md` **outside any cloned copy of this repository** (for example in your own private company folder or working directory). As a safety net, `.gitignore` also ignores `business-context.md`, `business-context.local.md` and `business-context.restricted.md` if you ever place one inside a local clone.
 4. **Separate restricted details.** Confidential settings marked `<CODE>-R` in department templates (such as HR pay bands and individual pay, IT break-glass accounts, and Finance bank details or cash floors) belong in a separate **`business-context.restricted.md`** that only the named roles can open—never in the shared `business-context.md`, and **never** uploaded to a shared chat project or custom GPT.
 
@@ -52,7 +56,7 @@ Each department lists its options in `tools-and-mcp.md` (for Sales: [`manual/sal
 
 > **Claude Code `.mcp.json` note:** the `mcp.example.json` files follow the Agent Plugins 1.0 schema and set `"type": "streamable-http"` on remote servers. In Claude Code's `.mcp.json`, set `"type": "http"` for remote HTTP MCP servers (Claude Code also accepts `"streamable-http"` as an alias, whereas a URL entry with no `"type"` field is treated as `stdio` and skipped).
 
-Connect only what a role needs, and use per-skill tool scoping (`allowed-tools` or your platform's connector permissions) where supported so draft-only skills cannot call write tools.
+Connect only what a role needs, with an account that can only read or draft. Switch off write and send tools in your platform's connector settings where you can. The `allowed-tools` field in a skill is not a lock: it lets the skill use those tools without asking you.
 
 **These rules are written instructions, not locks.** An AI model can misread them or be tricked into ignoring them. The connected account's own permissions are the real limit, so give read-only or draft-only access where you can, and never connect a login that can release payments.
 
@@ -66,7 +70,7 @@ Before you rely on an agent for a job, follow [Adopting an agent](../manual/00-c
 
 1. **Check the job suits an agent,** and that a simpler tool or a fixed rule wouldn't do.
 2. **Write a one-page [agent brief](../templates/agent-brief.md)** with the bar it must meet, agreed with whoever approves it before you start.
-3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back. For a first try before that, run the [starter test cases](../templates/test-cases/README.md) (all of Sales and Finance, and a few for IT, HR and Marketing).
+3. **Test it on 20 or more real past cases** in a [test case sheet](../templates/agent-test-cases.md), holding some back. For a first try before that, run the [starter test cases](../templates/test-cases/README.md).
 4. **Run it in the shadow** next to the person who does the work today, for two to four weeks, before anything it produces is used.
 5. **Go live narrow, with a rollback trigger,** and name an owner who rechecks it after every change, including a new AI model.
 

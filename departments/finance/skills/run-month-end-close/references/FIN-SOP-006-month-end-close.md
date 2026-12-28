@@ -2,7 +2,7 @@
 id: FIN-SOP-006
 title: Month-end close
 department: finance
-version: 0.2.1
+version: 0.2.2
 status: active
 owner: finance-manager
 raci:
@@ -53,7 +53,7 @@ Starts on the final business day of the month. Starter target: sign off and lock
 | 2 | **Day 2 — Cash & clearing:** complete all bank, card and processor reconciliations ([FIN-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-005-bank-and-card-reconciliation.md)) with zero unexplained suspense items ready for `finance-manager` sign-off | bookkeeper | A1 | Reconciled cash accounts |
 | 3 | **Day 2 — Payroll & tax control:** prepare the payroll journal from HR's approved summary (gross pay, employer taxes, pension/benefits, net pay clearing) and tie net pay to bank outflows | bookkeeper | A1 | Draft payroll journal |
 | 4 | **Day 3 — Accruals, prepayments, revenue & stock:** update schedules and draft journals for unbilled supplier costs (accruals), multi-month upfront bills (prepayments), deferred/accrued revenue, doubtful-accounts allowance, fixed-asset depreciation, and (if the business holds stock) Cost of Goods Sold (COGS) and approved inventory write-offs from [OPS-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-006-inventory-and-reordering.md) | bookkeeper | A1 | Close schedules and draft journals |
-| 5 | **Day 3 — Post approved entries:** post reviewed close journals into the ledger | bookkeeper | A2 | Journals posted |
+| 5 | **Day 3 — Post approved entries:** `finance-manager` approves the draft journals and estimates, then the bookkeeper posts the approved ones into the ledger | bookkeeper | A2 | Journals posted |
 | 6 | **Day 4 — Balance-sheet tie-out:** verify aged AR, aged AP, tax control, payroll clearing, prepaid, accrual, deferred-revenue and (if holding stock) inventory sub-schedules equal the general ledger balances | bookkeeper | A0 | Balance-sheet tie-out pack |
 | 7 | **Day 4 — Analytical review:** compare P&L, balance sheet and cash flow statement line by line against prior month and expectations (confirming cash flow statement ending cash ties to reconciled bank balances); investigate anomalies, misclassifications or negative balances | finance-manager | A0 | Flux-review notes |
 | 8 | **Day 5 — Sign-off & lock:** review the complete close checklist, workpapers, and the audit log of credit notes, voided invoices and manual journals, sign off the close and **lock the period** in the accounting system | finance-manager | A0 | Period locked |
@@ -76,7 +76,7 @@ Every balance-sheet account needs a clear owner and a supporting schedule that p
 - **Materiality floor for accruals:** set a sensible de-minimis floor in `business-context.md` (`FIN-4`) (for example, don't spend 20 minutes accruing a $40 utility overlap).
 - **Accruals reverse on Day 1 of the new month** so when the real supplier bill arrives it doesn't double-count the expense.
 - **Never unlock a closed period lightly:** errors discovered after lock that are below materiality adjust in the oldest month still open; material prior-period errors require written `finance-manager` (and, past year-end, `external-accountant`) approval before reopening.
-- **Never delete or void historical entries:** correct errors with a documented reversing or reclassifying journal (`A1` draft).
+- **Never delete or void historical entries:** preserve historical entries and trace the error to its source. For a duplicate customer invoice, draft a billing-error credit note for approval and application to the duplicate. For a duplicate journal, draft a documented reversal of that journal. Verify that the customer's open items and the receivables control account agree after correction.
 
 ## Quality checks
 - [ ] Trial balance is in balance and suspense/clearing accounts are zero or fully explained.

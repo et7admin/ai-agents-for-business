@@ -2,7 +2,7 @@
 id: OPS-SOP-004
 title: Project status, change control and closure
 department: operations
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-operations
 raci:
@@ -69,7 +69,7 @@ Every week before the operations review for active projects; within **one busine
 |---|---|---|---|---|
 | 8 | Verify all deliverables passed their quality checks ([OPS-SOP-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-007-quality-and-corrective-action.md)) and submit them to the customer or sponsor against the acceptance criteria | project-manager | A2 | Acceptance pack sent (Stage 4) |
 | 9 | Obtain written acceptance sign-off from the customer or sponsor (human confirmation) | project-manager | A0 | Written acceptance on file |
-| 10 | Notify `finance-manager` to trigger final/milestone invoicing, hand ongoing context to `customer-success-manager`, and notify `operations-coordinator` to release remaining capacity | project-manager | A2 | Billing & CS handoff sent |
+| 10 | Notify `finance-manager` of acceptance within one business day. Identify the contractual billing event and whether it has occurred. If it is still scheduled, ask Finance to prepare billing and wait for confirmation before invoicing. Hand ongoing context to `customer-success-manager` and remaining hours to `operations-coordinator` | project-manager | A2 | Finance, CS and capacity handoffs |
 | 11 | Hold a short closure review: variance vs baseline ([OPS-KPI-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/kpis.md#ops-kpi-003)), what worked, what slipped, and raise any process fix via [OPS-SOP-009](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-009-process-improvement-and-sop-changes.md) | project-manager | A1 | Closure review; Closed complete |
 
 ## RAID log definitions
@@ -79,7 +79,7 @@ Every week before the operations review for active projects; within **one busine
 - **Dependency:** an input or milestone owned by the customer, another team or a supplier—needs a due date and a named contact.
 
 ## Decision rules
-- **No work starts on out-of-scope asks** before a change request is approved (and signed by the customer if commercial). Small zero-cost swaps inside baseline hours still require written email confirmation from both the PM and customer.
+- **No work starts on out-of-scope asks** before a change request is approved (and signed by the customer if commercial). Small zero-cost swaps permitted by signed scope inside baseline hours, dates and price still require written email confirmation from both the PM and customer.
 - **Missed customer dependencies shift dependent dates:** notify the customer in the weekly update the week a dependency slips, not at the end of the project.
 - **Objective RAG wins over optimism:** if a project meets an Amber or Red criterion, mark it Amber or Red even if the team hopes to catch up.
 - **Deemed acceptance:** invoke a contract's "deemed accepted after *N* days" clause only if written in the signed contract and cleared with `head-of-operations` and `customer-success-manager`.
@@ -88,7 +88,7 @@ Every week before the operations review for active projects; within **one busine
 - [ ] Every active project has an updated RAG status, burn-to-baseline figure and RAID review each week.
 - [ ] Every baseline date or budget change traces to an approved change request.
 - [ ] Deliverables passed [OPS-SOP-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-007-quality-and-corrective-action.md) before going to the customer for acceptance.
-- [ ] Finance received written confirmation of milestone or final acceptance within 1 business day.
+- [ ] Finance received written confirmation of milestone or final acceptance within 1 business day (where billing or recurring-fee start depends on acceptance).
 
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |

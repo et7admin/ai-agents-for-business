@@ -2,7 +2,7 @@
 id: CS-SOP-004
 title: Knowledge base maintenance
 department: customer-success
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: support-lead
 raci:
@@ -58,7 +58,7 @@ Weekly Friday review of KB gap flags from [CS-SOP-002](CS-SOP-002-ticket-resolut
 Every article covers **one job or one specific problem** and follows this structure:
 1. **Title in the customer's words:** how a user searches for it ("How to export monthly invoices as CSV" or "Fix 'Permission denied' when inviting a team member"), not internal project names.
 2. **Who this applies to (1 line):** plan tier, user role or prerequisites needed before starting.
-3. **Numbered steps:** one action per step, exact button/field names in **bold**, 5–10 steps at most (split long workflows into linked articles).
+3. **Numbered steps:** one action per step, exact button/field names in **bold**, up to 10 steps (typically 5 to 10; shorter is fine for simple tasks, and split longer workflows into linked articles).
 4. **Expected result:** how the reader knows it worked.
 5. **If it still doesn't work:** the 1–2 common edge cases and what details to include if contacting support.
 6. **Metadata:** audience (`public` or `internal-only`), category, owner, `last_reviewed` date, and related articles.
@@ -72,7 +72,7 @@ Every article covers **one job or one specific problem** and follows this struct
 - **Update beats create:** if two articles explain 70% of the same workflow, merge them into one canonical article and redirect the retired URL.
 - **Public vs internal-only:** security runbooks, fraud checks, escalation phone numbers and admin-tool workarounds stay `internal-only`—never publish internal admin URLs or security thresholds publicly.
 - **Retire, don't hard-delete:** obsolete articles are set to `Archived / Retired` (preserving history and redirecting inbound links), because permanent deletion of records is a [hard stop](../../00-company-foundations/governance-and-autonomy.md#hard-stops).
-- Zero real customer data in screenshots or examples: use fictional names (`Northwind Supply`, `Jordan Lee`) and sample numbers.
+- Zero real customer data in screenshots or examples: use fictional names that do not match your company, staff or customers (for example, `Example Co`, `Alex Rivera`) and sample numbers.
 
 ## Quality checks
 - [ ] No existing article already answers the same question.

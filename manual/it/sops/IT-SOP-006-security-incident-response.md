@@ -2,7 +2,7 @@
 id: IT-SOP-006
 title: Security incident response
 department: it
-version: 0.3.0
+version: 0.3.1
 status: active
 owner: security-lead
 raci:
@@ -54,8 +54,8 @@ Start immediately when any detection alert, employee report, MSP alert, vendor n
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | **Detect & log:** open a restricted security incident record with discovery timestamp, reporter, affected assets/accounts and initial indicators | security-lead | A1 | Incident record opened |
-| 2 | **Triage & switch channel:** classify severity S1–S4; if email, chat or SSO may be compromised, move response coordination immediately to the pre-agreed out-of-band channel | security-lead | A1 | Severity & safe channel |
-| 3 | **Contain (non-destructive):** isolate affected endpoints from the network in EDR, disable compromised accounts and end their active sessions at once, revoke OAuth tokens (record them under step 4 first; if revoking removes the app entry, save a screenshot or an export), block malicious indicators, or remotely lock (do not wipe) a lost device | systems-administrator | A0 | Containment executed (human hard stop) |
+| 2 | **Triage & switch channel:** classify severity S1–S4; if email, chat or SSO may be compromised (or an insider/MSP admin is suspected), move response coordination immediately to the pre-agreed out-of-band channel, excluding any suspected insider or MSP contact | security-lead | A1 | Severity & safe channel |
+| 3 | **Contain (non-destructive):** isolate affected endpoints from the network in EDR, disable compromised accounts and end their active sessions at once, revoke OAuth tokens (record them under step 4 first; if revoking removes the app entry, save a screenshot or an export), block malicious indicators, or cut off (do not wipe) a lost device: lock it remotely, or use the replacement steps in the decision rules | systems-administrator | A0 | Containment executed (human hard stop) |
 | 4 | **Preserve evidence:** capture volatile logs, sign-in history, mail forwarding/delegate rules, sent and deleted mail, OAuth grants, sign-in (MFA) methods, registered devices and host snapshots (in parallel with step 3 containment, and **always before** any wipe, reimage, reboot or rule deletion) | systems-administrator | A0 | Preserved evidence log |
 | 5 | **Legal, insurer & breach review:** for any S1/S2 incident or any suspected exposure of personal, regulated or customer data, brief `legal-counsel`, `owner-ceo` and cyber-insurance contacts immediately (within 1 hour on S1 or data-touching S2, and before engaging unapproved external vendors). If a mailbox, or an account that can see invoices or payments, may be compromised, alert `finance-manager` in the same hour to run the [money check](#money-check-after-a-mailbox-compromise) | security-lead | A1 | Legal & executive brief |
 | 6 | **Decide notification duties:** determine statutory, regulatory, insurer and customer-contract notification requirements, deadlines and approved wording | legal-counsel | A0 | Notification decision (human hard stop) |
@@ -82,6 +82,7 @@ Many jurisdictions and contracts require organizations to report qualifying pers
 This is general information, not legal advice: route every suspected breach of personal, regulated or customer data to `legal-counsel` immediately, and never let an agent or technician decide on their own whether to notify regulators, customers or the public.
 
 ## Decision rules
+- **Lost device that can't be locked remotely:** many tools can't lock a Windows PC (Microsoft Intune locks phones, tablets and Macs only). Then block the user's sign-in and end their sessions, disable the device in the directory, and isolate it in EDR for when it next comes online. Check the last known encryption status. None of these steps erases anything.
 - **Evidence before destructive cleanup:** run non-destructive containment (network isolation, account/session disablement, remote lock — step 3) right away, in parallel with capturing evidence (step 4), and **never** wipe, factory-reset or reimage a suspected compromised machine, or delete attacker-created logs, rules, sign-in methods, devices or app grants, before `security-lead` confirms evidence has been preserved.
 - **Counsel check on post-incident reports:** do not assume an incident report is legally privileged. Whenever `legal-counsel` is engaged under step 5, ask `legal-counsel` before writing candid root-cause or control-gap analysis, keep initial records strictly factual, and mark documents prepared at counsel's direction as such.
 - **Containment, access revocation, eradication, recovery and external communication are all human-only (`A0`).**

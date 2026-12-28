@@ -2,7 +2,7 @@
 id: HR-SOP-005
 title: Policies and employee questions
 department: hr
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-people
 raci:
@@ -47,7 +47,7 @@ An employee or `line-manager` submits a policy question, or the handbook reaches
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | Screen the message against the **mandatory escalation triggers** below before doing anything else | hr-generalist | A0 | Triage classification |
-| 2 | If any escalation trigger is present, stop regular Q&A, send a private brief neutral acknowledgment confirming confidential follow-up (never in a shared chat channel; include emergency/crisis info first if safety or self-harm is at risk), and route confidentially to `head-of-people`—or, if `owner-ceo` or whoever holds `head-of-people` is implicated, route **only** to the independent contact named in advance in `business-context.md` (`HR-2`) and record that routing | hr-generalist | A1 | Confidential escalation handoff |
+| 2 | If any escalation trigger is present, stop regular Q&A, draft a private neutral acknowledgment confirming confidential follow-up (never in a shared chat channel; include emergency/crisis info first if safety or self-harm is at risk) and confidential routing instructions for an authorized person to send to `head-of-people` (or, if `owner-ceo` or whoever holds `head-of-people` is implicated, **only** to the independent contact named in advance in `business-context.md` (`HR-2`), recording that routing) | hr-generalist | A1 | Confidential escalation handoff |
 | 3 | For routine policy questions, locate the exact section and version date in the current employee handbook (plus any regional addendum for the employee's location) | hr-generalist | A0 | Cited policy passage |
 | 4 | Draft a plain-English answer quoting or summarizing only what the handbook says, citing the section title and effective date, and pointing to the next self-service step if relevant | hr-generalist | A1 | Draft reply |
 | 5 | Send the reviewed reply (or escalate to `head-of-people` if the handbook does not cover the scenario) and log the topic category without sensitive personal details | hr-generalist | A2 | Reply sent; topic logged |
@@ -75,7 +75,7 @@ Employee handbooks set workplace expectations and, depending on how they are dra
 ## Decision rules
 - **Handbook silence means escalate, not invent:** if a policy question isn't answered by the current written handbook or regional addendum, say "Our handbook doesn't explicitly cover this; I'm checking with Head of People" rather than improvising a precedent.
 - **Check the employee's work location first:** a rule for one country or state often differs in another.
-- **Owner- or HR-implicated complaints never go to the person implicated:** if a complaint involves `hr-generalist`, route to `head-of-people`; if a complaint or whistleblowing report implicates `owner-ceo` (or whoever holds `head-of-people`), route it **only** to the independent contact named in advance in `business-context.md` (`HR-2` — outside employment counsel, or an independent board member or adviser), never to the person implicated. Keep the report confidential, record that routing in restricted employee-relations storage (`HR-R`), and never discourage protected disclosures to regulators. If `HR-2` names no independent contact, do not route the report to the person implicated: stop, tell the human operator that no independent contact is named, and ask them to name outside employment counsel or an independent adviser first (see [separation of duties](../roles-and-raci.md#separation-of-duties)).
+- **Owner- or HR-implicated complaints never go to the person implicated:** if a complaint involves `hr-generalist`, bypass `hr-generalist` and route to `head-of-people` and `legal-counsel`; if a complaint or whistleblowing report implicates `owner-ceo` (or whoever holds `head-of-people`), route it **only** to the independent contact named in advance in `business-context.md` (`HR-2` — outside employment counsel, or an independent board member or adviser), never to the person implicated. Keep the report confidential, record that routing in restricted employee-relations storage (`HR-R`), and never discourage protected disclosures to regulators. If `HR-2` names no independent contact, do not route the report to the person implicated: stop, tell the human operator that no independent contact is named, and ask them to name outside employment counsel or an independent adviser first (see [separation of duties](../roles-and-raci.md#separation-of-duties)).
 - **Three questions on the same ambiguity** go onto the backlog for the next handbook update (step 6).
 
 ## Quality checks

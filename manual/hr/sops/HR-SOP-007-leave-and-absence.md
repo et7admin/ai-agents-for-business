@@ -2,7 +2,7 @@
 id: HR-SOP-007
 title: Leave and absence management
 department: hr
-version: 0.3.0
+version: 0.3.1
 status: active
 owner: head-of-people
 raci:
@@ -36,7 +36,7 @@ Make taking routine time off straightforward and fair, keep team coverage and le
 
 ## Scope
 **In:** annual leave / vacation / PTO requests, unplanned sick or emergency absence, bereavement, jury/civic duty, routing and coordinating statutory or extended leave (medical, family, parental, caregiver, military), leave record-keeping and return-to-work check-ins.
-**Out:** public holiday calendars (set annually in the handbook), workplace injury workers'-compensation claims (escalate immediately to `head-of-people` and `legal-counsel`), calculating statutory leave pay in the payroll engine ([HR-SOP-009](HR-SOP-009-payroll-change-preparation.md) and the payroll provider).
+**Out:** public holiday calendars (set annually in the handbook), workplace injury workers'-compensation claims (escalate immediately to `hr-generalist`, `head-of-people` and `legal-counsel`), calculating statutory leave pay in the payroll engine ([HR-SOP-009](HR-SOP-009-payroll-change-preparation.md) and the payroll provider).
 
 ## Trigger
 An `employee` submits a leave request, reports an unplanned absence, mentions a need for medical/family/parental/military leave, or prepares to return from extended leave.
@@ -51,7 +51,7 @@ An `employee` submits a leave request, reports an unplanned absence, mentions a 
 | 2 | Check whether the request involves statutory/protected leave (route to step 6 if so); otherwise check accrued balance, handbook rules and team coverage | line-manager | A1 | Policy and coverage check |
 | 3 | Approve the request within 2 business days (or discuss alternative dates if critical coverage fails) | line-manager | A0 | Approval decision |
 | 4 | Update the HR system balance, block team availability calendar (labeled "Out of office" only) and confirm to the employee | hr-generalist | A2 | Balance and calendar updated |
-| 5 | Before leave >3 days, share a short handoff note: open items, temporary owner per item and who handles urgent escalations | employee | A1 | Coverage handoff note |
+| 5 | Before planned leave longer than 3 working days (or the threshold in `business-context.md`, `HR-2`), share a short handoff note: open items, temporary owner per item and who handles urgent escalations | employee | A1 | Coverage handoff note |
 
 **Statutory / extended leave**
 
@@ -103,7 +103,7 @@ Statutory leave and accommodation laws, such as the US Family and Medical Leave 
 | Situation | What to do | Escalate to |
 |---|---|---|
 | Employee cannot be reached on a scheduled workday (welfare concern) | Try phone/SMS; if unreachable, follow emergency-contact welfare protocol with HR | hr-generalist, head-of-people |
-| Absence relates to a workplace injury or work-related illness | Make sure the employee gets any medical care they need, and start incident and workers'-compensation reporting the same day (including the insurer, where there is one). Replies to the employee don't say how it happened or who is at fault, and don't promise pay or a claim | head-of-people, legal-counsel |
+| Absence relates to a workplace injury or work-related illness | Make sure the employee gets any medical care they need, and start incident and workers'-compensation reporting the same day (including the insurer, where there is one). Replies to the employee don't say how it happened or who is at fault, and don't promise pay or a claim | hr-generalist, head-of-people, legal-counsel |
 | Employee requests unpaid leave beyond accrued balance or remote work from abroad during leave | Check tax, immigration, benefits and precedent before answering | head-of-people, legal-counsel |
 | Returning employee needs temporary duty or schedule adjustments | Coordinate confidentially with HR; do not deny informally | head-of-people |
 
@@ -111,4 +111,4 @@ Statutory leave and accommodation laws, such as the US Family and Medical Leave 
 Leave dates, type category, balance adjustments and pay-tier instructions in the HR system; any medical certificates or statutory forms stored strictly in restricted HR medical files separate from general personnel records, retained per local law.
 
 ## Agent notes
-[`process-leave-request`](../../../departments/hr/skills/process-leave-request/SKILL.md) screens for immediate safety or self-harm crises first, classifies the leave type, flags any statutory/medical/protected leave (step 6, A0) for `hr-generalist` / `head-of-people` without recording medical details, checks accrued balance and coverage for routine PTO (step 2, A1), drafts the reply to a short sick or emergency absence (step 11, A1), drafts coverage handoff notes, non-medical payroll inputs and return-to-work agendas (steps 5 and 8, A1), and applies approved HRIS/calendar updates or confirmation messages only after explicit approval (steps 4 and 12, A2), and drafts the `Active` status restoration and payroll notice (step 10, A1). Approving or denying leave (step 3), determining statutory eligibility (step 7) and holding live return check-ins (step 9) remain human actions.
+[`process-leave-request`](../../../departments/hr/skills/process-leave-request/SKILL.md) screens for immediate safety or self-harm crises first, classifies the leave type, flags any statutory/medical/protected leave (step 6, A0) for `hr-generalist` / `head-of-people` without recording medical details, checks accrued balance and coverage for routine PTO (step 2, A1), drafts the reply to a short sick or emergency absence (step 11, A1), drafts coverage handoff notes (step 5, A1), non-medical payroll inputs (step 8, A1) and return-to-work check-in agendas to support step 9 (A1), and applies approved HRIS/calendar updates or confirmation messages only after explicit approval (steps 4 and 12, A2), and drafts the `Active` status restoration and payroll notice (step 10, A1). Approving or denying leave (step 3), determining statutory eligibility (step 7) and holding live return check-ins (step 9) remain human actions.

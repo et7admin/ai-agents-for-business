@@ -40,7 +40,7 @@ flowchart LR
 | Immediately on security alert, lost device or confirmed compromise | Coordinate severity, evidence log, containment checklist and post-incident review | IT-SOP-006 | `run-security-incident` |
 | Daily alert check; weekly summary | Check backup job logs against scope and 3-2-1 rules; flag failures | IT-SOP-005 | `check-backups` |
 | Weekly compliance check; monthly patch window | Check inventory against severity patch windows and expiring exceptions | IT-SOP-004 | `report-patch-compliance` |
-| Before adopting any new software, or 60 days before SaaS renewal | Assess data tier, security, SSO/MFA, DPA needs and duplicate tools | IT-SOP-008 | `review-saas-vendor` |
+| Before adopting any new software, or 60–90 days before a renewal's notice deadline | Assess data tier, security, SSO/MFA, DPA needs and duplicate tools | IT-SOP-008 | `review-saas-vendor` |
 | Quarterly | Cross-check user/admin exports against HR roster, collect owner sign-offs, verify removals | IT-SOP-009 | `run-access-review` |
 
 ## Where humans must act

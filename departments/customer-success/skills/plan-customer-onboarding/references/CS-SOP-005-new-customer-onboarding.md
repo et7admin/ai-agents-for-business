@@ -2,7 +2,7 @@
 id: CS-SOP-005
 title: New customer onboarding
 department: customer-success
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-customer-success
 raci:
@@ -47,7 +47,7 @@ The `account-executive` delivers the handoff package under [SAL-SOP-006](https:/
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Review the [SAL-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff package: goals, success criteria, sold scope, verbal promises, stakeholders, timeline and risks; flag any gap back to `account-executive` before contacting the customer | onboarding-specialist | A0 | Confirmed handoff (`1 Handoff received`) |
+| 1 | Review the [SAL-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff package: goals, success criteria, sold scope, verbal promises, stakeholders, timeline, commercial terms, risks and signed docs; flag any gap back to `account-executive` before contacting the customer | onboarding-specialist | A0 | Confirmed handoff (`1 Handoff received`) |
 | 2 | Draft the tailored onboarding plan, kickoff agenda and prerequisite checklist from what was sold (incorporating the internal delivery plan and dates from [OPS-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-003-project-intake-and-kickoff.md) when delivery work is involved) | onboarding-specialist | A1 | Draft onboarding plan |
 | 3 | Send the single customer-facing kickoff invite with times, agenda and the 2–3 things the customer should bring or prepare (including `project-manager` when delivery work is involved) | onboarding-specialist | A2 | Kickoff booked |
 | 4 | Run the customer-facing kickoff call (with `project-manager` attending when delivery work is involved): validate the customer's goals in their own words, confirm the **first-value milestone**, assign owners and dates to every milestone, and agree how you'll track progress | onboarding-specialist | A0 | Kickoff notes (`2 Onboarding`) |
@@ -67,10 +67,10 @@ Keep the customer-facing plan to one page so people actually read it:
 
 ## Decision rules
 - **Never ask the customer "so why did you buy us?" from scratch.** Open kickoff by restating what Sales handed over: *"Jordan shared that your top priority is cutting quote turnaround from four days to one before Q1—what has changed since you signed, if anything?"*
-- **Incomplete handoff:** if [SAL-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-006-closed-deal-handoff.md) is missing scope or promised dates, resolve it internally with `account-executive` first. Never expose internal handoff gaps to the customer.
+- **Incomplete handoff:** if [SAL-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-006-closed-deal-handoff.md) is missing required items such as scope or promised dates, resolve them internally with `account-executive` first. When the sponsor and day-to-day lead are reachable, collect optional attendee details in parallel with scheduling instead of blocking kickoff. Never expose internal handoff gaps to the customer.
 - **Unconfirmed sales promise discovered at kickoff:** log it immediately, pause before committing, and escalate to `head-of-customer-success` and `account-executive` to agree a plan.
-- **Stalled customer (7+ business days past a customer-owned dependency):** send one clear unblock email naming the impact on their target date; at **14 business days stalled**, mark health **Red** ([CS-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-006-customer-health-and-check-ins.md)) and ask the executive sponsor (via `customer-success-manager` or `account-executive`) to help unblock.
-- **Scope change requested during onboarding:** small configuration tweaks fit onboarding; new deliverables or extra licences/locations go back through `account-executive` ([SAL-SOP-004](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-004-proposal-and-quote.md)) or Operations approval.
+- **Stalled customer (7+ business days past a customer-owned dependency):** send one clear unblock email naming the impact on their target date; if a customer contact goes silent for **10+ business days**, escalate to the economic buyer or champion from the handoff package (`customer-success-manager`, `head-of-customer-success`); at **14 business days stalled**, mark health **Red** ([CS-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/customer-success/sops/CS-SOP-006-customer-health-and-check-ins.md)) and ask the executive sponsor (via `customer-success-manager` or `account-executive`) to help unblock.
+- **Scope change requested during onboarding:** small configuration tweaks fit onboarding; new deliverables or extra licences/locations go back through `account-executive` ([SAL-SOP-004](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-004-proposal-and-quote.md)) or Operations approval, unless `business-context.md` CS-4 explicitly lets `customer-success-manager` close standard add-ons during onboarding (ask if CS-4 is silent).
 
 ## Quality checks
 - [ ] Sales handoff was verified before the kickoff call.
@@ -83,7 +83,7 @@ Keep the customer-facing plan to one page so people actually read it:
 | Situation | What to do | Escalate to |
 |---|---|---|
 | Customer states Sales promised a feature or timeline we cannot deliver | Don't argue or improvise; document exact quote and align internally same day | head-of-customer-success, account-executive |
-| Customer contact goes silent for 10+ business days | Escalate to economic buyer / champion from handoff package; flag Red | customer-success-manager, head-of-customer-success |
+| Customer contact goes silent for 10+ business days | Escalate to economic buyer / champion from handoff package; at 14 business days, mark health Red | customer-success-manager, head-of-customer-success |
 | Technical integration or provisioning is blocked internally | Open P2 escalation with dates at risk | head-of-it or head-of-operations |
 | Customer asks to cancel during onboarding ("buyer's remorse") | Trigger CS-SOP-008 immediately alongside head-of-customer-success | head-of-customer-success |
 
@@ -91,4 +91,4 @@ Keep the customer-facing plan to one page so people actually read it:
 Confirmed handoff checklist, Success Plan, kickoff and check-in notes, original target dates, first-value date, and written completion sign-off stored on the CRM account record.
 
 ## Agent notes
-[`plan-customer-onboarding`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/customer-success/skills/plan-customer-onboarding/SKILL.md) audits the [SAL-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff for gaps (step 1, A0), drafts the onboarding plan, kickoff agenda, Success Plan, first-value verification and customer emails (steps 2 and 7 at A1; sending customer messages in steps 3, 5 and 8 is A2 after approval), and logs completed milestone updates in the tracker/CRM (step 6, A3 if `business-context.md` CS-A allows; customer emails stay A2). Step 4 (leading the live kickoff call) stays human. In small teams where one person holds both `customer-success-manager` and `onboarding-specialist`, the `customer-success-manager` agent runs this entire SOP.
+[`plan-customer-onboarding`](https://github.com/et7admin/ai-agents-for-business/blob/main/departments/customer-success/skills/plan-customer-onboarding/SKILL.md) audits the [SAL-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/sales/sops/SAL-SOP-006-closed-deal-handoff.md) handoff for gaps (step 1, A0), drafts the onboarding plan, kickoff agenda, Success Plan, first-value verification and customer emails (steps 2 and 7 at A1; sending customer messages in steps 3, 5 and 8 is A2 after approval when `business-context.md` CS-A allows), and logs completed milestone updates in the tracker/CRM (step 6, A3 if `business-context.md` CS-A allows; customer emails stay A2 at most). Step 4 (leading the live kickoff call) stays human. In small teams where one person holds both `customer-success-manager` and `onboarding-specialist`, the `customer-success-manager` agent runs this entire SOP.

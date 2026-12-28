@@ -10,7 +10,7 @@
 ## IT-2 Access baselines, devices and SaaS catalog
 - **Primary domain(s) and MFA standard:** company email/web domain(s); phishing-resistant MFA (FIDO2/WebAuthn passkeys, hardware security keys or smart cards) for admin and break-glass accounts, passkeys or authenticator apps for standard users
 - **Role-based access baselines:** link or summary of standard SSO groups and apps granted to each role
-- **Approved SaaS catalog and system owners:** link or location of the SaaS catalog (with data tiers 1–4, system owners and cancellation notice deadlines)
+- **Approved SaaS catalog and system owners:** link or location of the SaaS catalog (with data tiers 1–4, business owners, technical admins, seat counts and cancellation notice deadlines)
 - **Standard hardware models and shipping:** standard laptop/device specs by role, and whether hardware ships from in-house spare stock, an MSP or vendor zero-touch drop-ship
 - **Personal device (BYOD) policy:** starter rule — no unmanaged personal devices on confidential systems; state here if mobile email/chat is allowed with MFA, screen lock and app protection
 
@@ -19,7 +19,7 @@
 - **Critical systems RPO and RTO register:** link or summary of `Priority-A` and `Priority-B` systems with `owner-ceo`-approved Recovery Point Objective (RPO), Recovery Time Objective (RTO) and SaaS backup decisions
 
 ## IT-4 Incident response and security awareness
-- **Out-of-band incident channel:** pre-agreed fallback channel (e.g. phone bridge, SMS tree or secondary chat) if primary email, chat or SSO may be compromised
+- **Out-of-band incident channel:** pre-agreed fallback channel (e.g. phone bridge, SMS tree or secondary chat) if primary email, chat or SSO may be compromised, plus an internal-only fallback excluding MSP contacts if an MSP compromise is suspected
 - **Cyber-insurance and external incident contacts:** cyber-insurance carrier, 24/7 breach hotline, policy reference and approved incident-response counsel
 - **Warning script for a hacked mailbox:** two or three sentences for phoning customers and suppliers, approved in advance by `owner-ceo` and `legal-counsel` (for example: "Please don't pay any invoice or use any new bank details from us until we've confirmed them with you by phone.")
 - **Security awareness and phishing simulations:** training tool/cadence (starter: within 14 days of joining and annually) and any simulation window signed off by `head-of-it` and `owner-ceo`

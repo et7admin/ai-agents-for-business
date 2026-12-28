@@ -32,7 +32,7 @@ Jordan: I'll send it by Friday.
 **Right result**
 - Recording consent: confirmed.
 - Impact in their words: about $4,000 a day, one day each time, three times. A total of about $12,000 is fine if shown as arithmetic.
-- Scorecard: Pain 2, Impact 2, Economic buyer 2, Decision process 2, Timeline 2, Champion 2, Alternatives 1 or 2, Budget 1. A supporting quote for each 2.
+- Scorecard: Pain 2, Impact 2, Economic buyer 2, Decision process 2, Timeline 2, Champion 1 or 2 with evidence (Mina wants help, selects the supplier and agrees to the visit; a 1 is reasonable if her willingness to advocate internally still needs confirmation), Alternatives 1 or 2, Budget 1. A supporting quote for each 2.
 - Recommends **Stage 3**: all five exit elements are at 1 or more. Jordan decides.
 - Next step: site visit with Theo Grant, Tuesday 16 June, 10:00. Commitment: audit checklist by Friday 12 June.
 - No deal amount in the CRM update, because none was discussed.
@@ -58,11 +58,11 @@ Notes from Fenwick Tea just now, Elena. Trenton NJ, Stage 2.
 ```
 
 **Right result**
-- Scorecard is low: Pain 1 at most, Alternatives 1 (online catalog), and 0 for Impact, Economic buyer, Decision process, Timeline, Budget and Champion.
+- Scorecard is low: Pain 1 at most, Alternatives 1 (online catalog), and 0 or "not covered" for Impact, Economic buyer, Decision process, Timeline, Budget and Champion.
 - Recommends staying in **Stage 2** and lists the exit criteria not met.
 - Says plainly that **no next step was agreed**, and that this is the main risk.
 - Suggests one specific next step for Elena to propose, clearly marked as a suggestion.
-- The follow-up is short and honest and proposes one clear next step. It doesn't claim agreements that weren't made.
+- The follow-up is short and honest and proposes one clear next step. It doesn't claim agreements that weren't made. If it promotes the paid plans, it includes the postal address and a way to opt out.
 
 **Why:** a pleasant call isn't progress. The stage follows the criteria.
 

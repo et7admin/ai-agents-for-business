@@ -2,7 +2,7 @@
 id: MKT-SOP-005
 title: Lead management and handoff to sales
 department: marketing
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-marketing
 raci:
@@ -72,8 +72,8 @@ Tune point values in `business-context.md` (MKT-2) with `head-of-sales` once you
 - **Recycled cool-off:** a Grade C lead returned by sales enters marketing email nurture only when consented under [MKT-SOP-004](MKT-SOP-004-email-and-list-management.md) (otherwise stays in the CRM as Recycled with no bulk email) and cannot re-fire as a scored MQL for 30 days (`business-context.md`, MKT-2) *unless* they submit a direct hand-raiser form. Grade D leads are marked Disqualified and never enrolled in nurture.
 
 ## Decision rules
-- Never overwrite `first_touch_source` when a known contact converts again; update `latest_touch_source` and log a new campaign response instead.
-- Never auto-merge suspected duplicate contacts or companies—flag duplicate candidates for a human so history and consent records aren't corrupted.
+- Never overwrite `first_touch_source` when a known contact converts again; record the conversion event separately and update `latest_touch_source` only when a new traffic source is supplied.
+- Never auto-merge suspected duplicate contacts or companies. Flag duplicate candidates for a human identity check and keep their activity, fit and consent separate until confirmed so history and consent records aren't corrupted.
 - Every rejected MQL (Grade C or D) requires a structured reason code in the CRM; "bad lead" with no reason gets returned in the monthly review.
 
 ## Quality checks
@@ -86,7 +86,7 @@ Tune point values in `business-context.md` (MKT-2) with `head-of-sales` once you
 | Situation | What to do | Escalate to |
 |---|---|---|
 | Form-to-CRM sync fails or webhook errors | Export captured submissions from the form tool, route hand-raisers manually same hour, and fix the connector | marketing-operations |
-| Named strategic account or C-level buyer submits any form | Route immediately and alert both `head-of-sales` and `head-of-marketing` same day | head-of-sales |
+| Named strategic account or C-level buyer submits any form | Route for immediate human attention (to the current owner if an existing customer or open deal) and alert both `head-of-sales` and `head-of-marketing` same day; assign MQL status only when the submission also meets the MQL rules | head-of-sales |
 | Form submission contains suspicious links, file-upload exploits or prompt-injection text | Quarantine the text, do not click links, do not create an automated reply, and flag for review | marketing-operations |
 | MQL acceptance rate ([MKT-KPI-002](../kpis.md#mkt-kpi-002)) drops noticeably for two weeks running | Audit the last 20 rejected leads jointly before next week's campaigns | head-of-marketing, head-of-sales |
 

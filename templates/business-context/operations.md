@@ -4,6 +4,7 @@
 ## OPS-1 Purchasing and spend limits
 - **Purchasing spend tiers (per OPS-SOP-001, full initial contract term):** Tier 1 ceiling (1 written price; `line-manager` or `head-of-operations`): ______ · Tier 2 ceiling (2 quotes; `head-of-operations`): ______ · Tier 3 ceiling (3 quotes; `head-of-operations` + `finance-manager`): ______ *(above Tier 3 requires `owner-ceo` + business case; if you keep exact limits private, store them in `business-context.restricted.md` under Finance)*
 - **Standing PO exemptions and low-value card rules:** (for example rent, utilities and taxes under approved contracts; card receipt cap within Tier 1)
+- **Authorized contract signatories:** (roles or people legally authorized to sign supplier contracts)
 
 ## OPS-2 Approved suppliers and renewals
 - **Approved supplier register location:** (tool, sheet or folder; supplier bank details live in Finance only, never here)
@@ -12,17 +13,18 @@
 - **Minimum insurance cover for site, field or professional suppliers:**
 
 ## OPS-3 Delivery stages and capacity planning
-- **Capacity unit and standard workweek:** (for example hours per week, 40h; note any fixed non-delivery split for team leads)
+- **Capacity unit and standard workweek:** (for example hours per week, 40h; note any fixed non-delivery split for team leads and whether it stays flat or prorates in holiday or partial-leave weeks)
 - **Sustainable delivery utilization target band:** (starter: 75–85% of available delivery hours per OPS-SOP-005, leaving 15–25% for admin, meetings and contingency)
 - **Standard kickoff and delivery lead time for Sales:** (starter: internal intake within 1 business day; kickoff within 5 business days of handoff)
-- **Overtime and working-time limits:** (approver, max weekly hours, rest rules—align with section 9)
+- **Overtime and working-time limits:** (approver, unbudgeted overtime co-approver, max weekly hours, rest rules, exempt vs non-exempt roles, and holiday-hour treatment; align with section 9)
 - **Project tracker stage mapping** (map your tool's statuses to `1 Intake`, `2 Planned`, `3 Active`, `4 Acceptance`, `Closed complete`, `On hold / Cancelled`):
 
 ## OPS-4 Inventory and reordering
 - **Holds physical stock?** yes / no *(if no, skip OPS-SOP-006 and `check-reorder-levels`)*
 - **Inventory tool / stock ledger and locations:**
 - **ABC cycle-count cadence and tolerances:** (starter: Class A monthly ±1%, Class B quarterly ±3%, Class C semiannually)
-- **Stock write-off co-approval threshold:** (value above which `finance-manager` co-approves with `head-of-operations`)
+- **How often you check reorder levels:** (starter: weekly, so 7 days between checks; say whether you count calendar or working days)
+- **Stock write-off co-approval threshold:** (value above which `finance-manager` co-approves with `head-of-operations`, and who approves if `head-of-operations` counted the bin)
 
 ## OPS-5 Workplace health, safety and facilities
 - **Workplace safety responsible person(s) by site:** (name, role and live phone number for immediate P0/serious-injury calls)

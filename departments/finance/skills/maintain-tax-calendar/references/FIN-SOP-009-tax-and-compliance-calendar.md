@@ -2,7 +2,7 @@
 id: FIN-SOP-009
 title: Tax and compliance calendar
 department: finance
-version: 0.3.0
+version: 0.3.1
 status: active
 owner: finance-manager
 raci:
@@ -72,7 +72,7 @@ Adjust lead times in `business-context.md` (`FIN-4`) (annual income tax and audi
 - **T − 20 business days** *(or T − 45 business days for annual tax returns)*: confirm workpaper checklist and lock the relevant accounting periods ([FIN-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-006-month-end-close.md)).
 - **T − 10 business days:** deliver complete workpapers to `external-accountant`.
 - **T − 5 business days:** receive draft return, tie numbers to the ledger and confirm cash in [FIN-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-008-cash-flow-forecast.md).
-- **T − 2 business days:** sign off, submit filing, download official confirmation receipt and release payment before cutoff.
+- **T − 2 business days:** sign off, submit the filing, download the official receipt and stage the payment for human release. Confirm the release date and portal cutoff, and put the expected debit in that week's cash forecast.
 
 **When the period ends too late for those dates,** as with most monthly returns, the books can't be locked by T − 20. Each milestone then moves only as far as it has to:
 

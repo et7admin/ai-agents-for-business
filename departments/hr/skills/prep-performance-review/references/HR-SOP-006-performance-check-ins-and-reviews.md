@@ -2,7 +2,7 @@
 id: HR-SOP-006
 title: Performance check-ins and reviews
 department: hr
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-people
 raci:
@@ -102,7 +102,7 @@ Performance evaluations, promotions, pay decisions and PIPs must be based on job
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Employee raises a medical issue, burnout, accommodation need or complaint during a review or PIP | Pause the performance process on that point and route immediately to HR ([HR-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-005-policies-and-employee-questions.md), [HR-SOP-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-007-leave-and-absence.md)) | head-of-people |
+| Employee raises a medical issue, burnout, accommodation need or complaint during a review or PIP | Pause the affected part of the review or PIP and use the confidential routing rules in [HR-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-005-policies-and-employee-questions.md) or [HR-SOP-007](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/hr/sops/HR-SOP-007-leave-and-absence.md), including the independent contact in `HR-2` when `owner-ceo` or `head-of-people` is implicated | head-of-people (or independent contact in HR-2) |
 | Employee requests or is offered a move to another state or country | Pause before confirming; check payroll/tax registration ([FIN-SOP-009](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/finance/sops/FIN-SOP-009-tax-and-compliance-calendar.md)) and local employment law first | finance-manager, legal-counsel, head-of-people |
 | Employee disagrees in writing with their review | Attach the employee's written rebuttal to the review record and review facts with HR | head-of-people |
 | Manager completed fewer than two 1:1s before proposing a PIP | Require documented expectations and regular coaching first unless misconduct applies | head-of-people |

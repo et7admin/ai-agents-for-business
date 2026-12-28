@@ -2,7 +2,7 @@
 id: HR-SOP-003
 title: Interviews, selection and offer
 department: hr
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-people
 raci:
@@ -47,7 +47,7 @@ Before the first candidate enters [Stage 4 Interview](../README.md#standard-hiri
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Build the interview kit for the requisition: 2–4 stages, competencies assigned per interviewer, behavioral/work-sample prompts and 1–4 rating anchors | recruiter | A1 | Interview kit and scorecards |
+| 1 | Build the interview kit for the requisition: stage count from `business-context.md` (`HR-1`) (or 2 to 4 stages if none is set), competencies assigned per interviewer, behavioral/work-sample prompts and 1-4 rating anchors | recruiter | A1 | Interview kit and scorecards |
 | 2 | Approve the interview kit and brief interviewers on unlawful questions to avoid | line-manager | A0 | Approved interview kit |
 | 3 | Schedule interviews and send the candidate the agenda, interviewer names and any practical brief (paid or strictly time-boxed, never unpaid real production work) | recruiter | A2 | Interviews booked |
 | 4 | Conduct each interview (getting consent if recording/transcribing) and submit an independent scorecard within 24 hours, before viewing other scorecards | line-manager | A0 | Submitted scorecards ([HR-KPI-004](../kpis.md#hr-kpi-004)) |
@@ -58,7 +58,7 @@ Before the first candidate enters [Stage 4 Interview](../README.md#standard-hiri
 |---|---|---|---|---|
 | 5 | Compile all submitted scorecards into a debrief summary showing agreements, gaps and unprobed criteria | recruiter | A1 | Debrief summary |
 | 6 | Hold the panel debrief and make the human hiring decision: select finalist, hold for comparison, or decline | line-manager | A0 | Hiring decision (**hard stop**) |
-| 7 | With the candidate's explicit consent, complete reference checks; if policy and law require a background check for this role, initiate it through the approved provider with required disclosures | hr-generalist | A0 | Completed check records |
+| 7 | Complete consented reference checks at the permitted stage (current employer only after a conditional offer and explicit written consent where policy requires) and initiate any required background check through the approved provider with required disclosures at the stage set by local law and policy | hr-generalist | A0 | Completed or initiated check records |
 | 8 | Confirm proposed compensation, start date and terms against the approved band; get sign-off per the approval matrix below | head-of-people | A0 | Approved offer terms (**hard stop**) |
 | 9 | Draft the written offer pack—offer letter, employment contract (or written statement of particulars) and any IP/confidentiality agreement—from the approved templates and approved terms, plus draft finalist rejection messages | recruiter | A1 | Draft offer pack and finalist drafts |
 | 10 | Review, send for signature and countersign the offer and required contract/IP agreements; walk the candidate through them live | head-of-people | A0 | Offer pack extended (**hard stop**) |
@@ -77,7 +77,7 @@ Overall recommendation per interviewer: **Strong hire · Hire · Lean no hire ·
 | Offer element | Approver |
 |---|---|
 | Within the band and standard template approved in HR-SOP-001 | head-of-people |
-| Base, bonus, sign-on or equity above the approved band | finance-manager + owner-ceo |
+| Base, bonus, sign-on or equity outside the approved band (above or below) | finance-manager + owner-ceo |
 | Non-standard employment terms (custom notice, relocation, restrictive covenants, visa sponsorship) | legal-counsel + head-of-people |
 
 ## Compliance basics

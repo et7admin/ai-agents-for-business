@@ -78,7 +78,7 @@ kpis:
     owner: security-lead
     data_source: Identity provider user export and critical SaaS admin exports
     starter_target: "Starting point to calibrate: 100% of admin and privileged accounts, and 99%–100% of all active user accounts"
-    pitfalls: Checking only the main SSO directory hides standalone tools that are not behind SSO and shared mailboxes or logins.
+    pitfalls: Checking only the main SSO directory hides standalone tools that are not behind SSO and shared mailboxes or logins. Count an account with no owner until it is disabled, and say whether break-glass accounts are included.
 
   - id: IT-KPI-007
     name: Day-one device and access readiness
@@ -117,7 +117,7 @@ kpis:
     owner: systems-administrator
     data_source: Endpoint/server patch management reports and the approved patch exception log
     starter_target: "Starting point to calibrate: 95% or higher within the severity target window for critical and high updates"
-    pitfalls: Report active exception count and powered-off/long-leave devices alongside the percentage so exception sprawl or offline spares cannot hide overdue risk; expired exceptions remain in the denominator as non-compliant.
+    pitfalls: Report active exceptions, devices with no patch agent, devices offline for more than 14 days and unsupported software alongside the percentage, so they cannot hide overdue risk. All of them, and expired exceptions, count as non-compliant unless a current approved exception covers them.
 
   - id: IT-KPI-010
     name: Backup job success rate
@@ -130,7 +130,7 @@ kpis:
     owner: systems-administrator
     data_source: Backup console job logs and daily backup alert tickets
     starter_target: "Starting point to calibrate: 99% or higher first-run scheduled success, with 100% of failed runs investigated and remediated within 1 business day"
-    pitfalls: Counting next-day manual re-runs as scheduled successes masks chronic overnight backup failures and RPO gaps; track 1-business-day failure remediation alongside first-run success, and always pair with IT-KPI-011.
+    pitfalls: Counting next-day manual re-runs as scheduled successes masks chronic overnight backup failures and RPO gaps; track 1-business-day failure remediation alongside first-run success, and always pair with IT-KPI-011. A scheduled run that never reported counts as a failure. If you don't know how many were scheduled, list that system separately.
 
   - id: IT-KPI-011
     name: Restore test pass rate
@@ -191,8 +191,8 @@ kpis:
     formula: active staff current on required security awareness training ÷ total active staff with system access × 100
     unit: percent
     direction: higher
-    frequency: quarterly
+    frequency: monthly
     owner: security-lead
     data_source: Security training records and active HR/SSO roster under IT-SOP-007
     starter_target: "Starting point to calibrate: 95% or higher within 14 days of joining and annually thereafter"
-    pitfalls: Quiz completion alone does not prove habit change; review alongside real phishing-report rates from IT-SOP-007.
+    pitfalls: Quiz completion alone does not prove habit change; review alongside real phishing-report rates from IT-SOP-007. Leave people still inside their 14-day window out of both numbers and list them separately.

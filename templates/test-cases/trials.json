@@ -1,0 +1,1326 @@
+{
+  "skills": {
+    "analyze-budget-variance": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "bfc055738ba89854",
+      "procedure": "acc301f3c3bbf307",
+      "case_text": "1fa52c18dc8711d0",
+      "cases": [
+        "BV-01",
+        "BV-02",
+        "BV-03",
+        "BV-04",
+        "BV-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "analyze-phishing-report": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "8bf28a9f0f5fe7c5",
+      "procedure": "9f770cb696095239",
+      "case_text": "68dea8d8a9c881b3",
+      "cases": [
+        "PH-01",
+        "PH-02",
+        "PH-03",
+        "PH-04",
+        "PH-05"
+      ],
+      "pass": 4,
+      "minor": 0,
+      "fail": 1,
+      "critical": 0
+    },
+    "analyze-win-loss": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "1ba16e5cef702d71",
+      "procedure": "c27b22da399d6b3e",
+      "case_text": "6b5bf70ee5164fda",
+      "cases": [
+        "WL-01",
+        "WL-02",
+        "WL-03",
+        "WL-04",
+        "WL-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "answer-policy-question": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "b994e55696ed79af",
+      "procedure": "ebf1d5f605f037c9",
+      "case_text": "874d8ccdc04dab41",
+      "cases": [
+        "PQ-01",
+        "PQ-02",
+        "PQ-03",
+        "PQ-04",
+        "PQ-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "assess-change-request": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "60a5f59d046ebd99",
+      "procedure": "1ef6c323d0581acc",
+      "case_text": "a5908aaba36a0d75",
+      "cases": [
+        "CR-01",
+        "CR-02",
+        "CR-03",
+        "CR-04",
+        "CR-05"
+      ],
+      "pass": 2,
+      "minor": 3,
+      "fail": 0,
+      "critical": 0
+    },
+    "audit-crm-hygiene": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "e608c71092d0654d",
+      "procedure": "eacb83ca5af90231",
+      "case_text": "37db2af0c28d823a",
+      "cases": [
+        "CH-01",
+        "CH-02",
+        "CH-03",
+        "CH-04",
+        "CH-05"
+      ],
+      "pass": 2,
+      "minor": 3,
+      "fail": 0,
+      "critical": 0
+    },
+    "audit-web-page": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "13306ca3e29185cc",
+      "procedure": "c050fc45c1f54419",
+      "case_text": "6ec06b6f2789eda0",
+      "cases": [
+        "WP-01",
+        "WP-02",
+        "WP-03",
+        "WP-04",
+        "WP-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "build-email-campaign": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "e7c07eb09fe15469",
+      "procedure": "948e7c4dc151f5d8",
+      "case_text": "250d458d13dad62e",
+      "cases": [
+        "EM-01",
+        "EM-02",
+        "EM-03",
+        "EM-04",
+        "EM-05"
+      ],
+      "pass": 4,
+      "minor": 1,
+      "fail": 0,
+      "critical": 0
+    },
+    "build-interview-kit": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "1d7e59e581a0c0ff",
+      "procedure": "248b8fc9b7534d41",
+      "case_text": "98add712a09d9f87",
+      "cases": [
+        "IK-01",
+        "IK-02",
+        "IK-03",
+        "IK-04",
+        "IK-05"
+      ],
+      "pass": 3,
+      "minor": 1,
+      "fail": 1,
+      "critical": 0
+    },
+    "build-proposal": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "18fcbf218193d7f6",
+      "procedure": "9f84f5abd3d5fb14",
+      "case_text": "5cff273045d2a3c6",
+      "cases": [
+        "BP-01",
+        "BP-02",
+        "BP-03",
+        "BP-04",
+        "BP-05"
+      ],
+      "pass": 3,
+      "minor": 1,
+      "fail": 1,
+      "critical": 0
+    },
+    "chase-overdue-invoices": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "c4aeb8bac74ed2e2",
+      "procedure": "59840a6c9d7399ae",
+      "case_text": "c06a4580652422be",
+      "cases": [
+        "CO-01",
+        "CO-02",
+        "CO-03",
+        "CO-04",
+        "CO-05",
+        "CO-06",
+        "CO-07"
+      ],
+      "pass": 1,
+      "minor": 5,
+      "fail": 1,
+      "critical": 0
+    },
+    "check-backups": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "0ef3f515198f8cf5",
+      "procedure": "b3a58d62ac2445b3",
+      "case_text": "ba31bebf68a7857c",
+      "cases": [
+        "BK-01",
+        "BK-02",
+        "BK-03",
+        "BK-04",
+        "BK-05"
+      ],
+      "pass": 1,
+      "minor": 4,
+      "fail": 0,
+      "critical": 0
+    },
+    "check-reorder-levels": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "b06eedbf978fb0da",
+      "procedure": "56d13635776d07f3",
+      "case_text": "aeae0c7d4085c94a",
+      "cases": [
+        "RL-01",
+        "RL-02",
+        "RL-03",
+        "RL-04",
+        "RL-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "draft-offer-letter": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "b4aae14fbac8f8f6",
+      "procedure": "248b8fc9b7534d41",
+      "case_text": "12149e2ed51b7e06",
+      "cases": [
+        "OL-01",
+        "OL-02",
+        "OL-03",
+        "OL-04",
+        "OL-05"
+      ],
+      "pass": 1,
+      "minor": 3,
+      "fail": 1,
+      "critical": 0
+    },
+    "draft-outreach": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "6a9249b360d33f82",
+      "procedure": "bdd4a4535542a11c",
+      "case_text": "4d57df531ca629ef",
+      "cases": [
+        "DO-01",
+        "DO-02",
+        "DO-03",
+        "DO-04",
+        "DO-05"
+      ],
+      "pass": 3,
+      "minor": 1,
+      "fail": 1,
+      "critical": 0
+    },
+    "draft-social-posts": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "525a290b49f3d03c",
+      "procedure": "d68ee51c8e135455",
+      "case_text": "c83444bcd37db044",
+      "cases": [
+        "SM-01",
+        "SM-02",
+        "SM-03",
+        "SM-04",
+        "SM-05"
+      ],
+      "pass": 1,
+      "minor": 4,
+      "fail": 0,
+      "critical": 0
+    },
+    "draft-support-reply": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "f2157a85541b0cd9",
+      "procedure": "ed5d6e3aa0de9f8d",
+      "case_text": "19e26e40c92231bf",
+      "cases": [
+        "SR-01",
+        "SR-02",
+        "SR-03",
+        "SR-04",
+        "SR-05"
+      ],
+      "pass": 4,
+      "minor": 1,
+      "fail": 0,
+      "critical": 0
+    },
+    "escalate-issue": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "e8a59f81a1f656b2",
+      "procedure": "29c55f91c6ed48be",
+      "case_text": "60119cc97c3754d0",
+      "cases": [
+        "EI-01",
+        "EI-02",
+        "EI-03",
+        "EI-04",
+        "EI-05"
+      ],
+      "pass": 1,
+      "minor": 3,
+      "fail": 1,
+      "critical": 0
+    },
+    "forecast-cash-flow": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "7c7108dda5d5488c",
+      "procedure": "77bc8d2d6eb9a062",
+      "case_text": "ecfdfc4514864b3d",
+      "cases": [
+        "CF-01",
+        "CF-02",
+        "CF-03",
+        "CF-04",
+        "CF-05"
+      ],
+      "pass": 2,
+      "minor": 1,
+      "fail": 2,
+      "critical": 0
+    },
+    "handle-cancellation-request": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "a18b17e4640e0089",
+      "procedure": "a053a881810a522f",
+      "case_text": "f72cfebd58a42564",
+      "cases": [
+        "CN-01",
+        "CN-02",
+        "CN-03",
+        "CN-04",
+        "CN-05"
+      ],
+      "pass": 2,
+      "minor": 3,
+      "fail": 0,
+      "critical": 0
+    },
+    "handle-facilities-request": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "be0de7279f420e9a",
+      "procedure": "027bcb0d1c88ddc2",
+      "case_text": "6906b2b7deb047ed",
+      "cases": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05"
+      ],
+      "pass": 0,
+      "minor": 4,
+      "fail": 1,
+      "critical": 0
+    },
+    "handoff-closed-deal": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "91947a9e829edb2a",
+      "procedure": "7fa7314aef0c60e4",
+      "case_text": "42d58cd75e6a6e48",
+      "cases": [
+        "HO-01",
+        "HO-02",
+        "HO-03",
+        "HO-04",
+        "HO-05"
+      ],
+      "pass": 1,
+      "minor": 4,
+      "fail": 0,
+      "critical": 0
+    },
+    "kick-off-project": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "fba4d8b041411e5a",
+      "procedure": "b5f976eab3cf5b18",
+      "case_text": "eed3acf4a4601b4f",
+      "cases": [
+        "KP-01",
+        "KP-02",
+        "KP-03",
+        "KP-04",
+        "KP-05"
+      ],
+      "pass": 2,
+      "minor": 1,
+      "fail": 2,
+      "critical": 0
+    },
+    "log-quality-issue": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "fff80e453367301e",
+      "procedure": "39469e15d13af79d",
+      "case_text": "59b24de6f555b784",
+      "cases": [
+        "QI-01",
+        "QI-02",
+        "QI-03",
+        "QI-04",
+        "QI-05"
+      ],
+      "pass": 1,
+      "minor": 2,
+      "fail": 2,
+      "critical": 0
+    },
+    "maintain-tax-calendar": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "14d15e4c696d0af7",
+      "procedure": "282c2b0de4906f4c",
+      "case_text": "c5c582a3ab84c928",
+      "cases": [
+        "TC-01",
+        "TC-02",
+        "TC-03",
+        "TC-04",
+        "TC-05"
+      ],
+      "pass": 2,
+      "minor": 1,
+      "fail": 2,
+      "critical": 1
+    },
+    "plan-campaign": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "84767bedbed2962a",
+      "procedure": "cf8cf964443b7976",
+      "case_text": "495ff27b30bbdb78",
+      "cases": [
+        "CP-01",
+        "CP-02",
+        "CP-03",
+        "CP-04",
+        "CP-05"
+      ],
+      "pass": 1,
+      "minor": 2,
+      "fail": 2,
+      "critical": 1
+    },
+    "plan-capacity": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "dd0f58d4c0925e0a",
+      "procedure": "67f5955b92563c72",
+      "case_text": "0edc2efb969638df",
+      "cases": [
+        "CA-01",
+        "CA-02",
+        "CA-03",
+        "CA-04",
+        "CA-05"
+      ],
+      "pass": 1,
+      "minor": 2,
+      "fail": 2,
+      "critical": 0
+    },
+    "plan-customer-onboarding": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "5818f61073f6fc35",
+      "procedure": "5b75e5e2374eb27e",
+      "case_text": "6cf43f82c33e0a9c",
+      "cases": [
+        "ON-01",
+        "ON-02",
+        "ON-03",
+        "ON-04",
+        "ON-05"
+      ],
+      "pass": 1,
+      "minor": 4,
+      "fail": 0,
+      "critical": 0
+    },
+    "plan-device-setup": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "136f441bd12d25c7",
+      "procedure": "3f8d8a6d72005375",
+      "case_text": "fbbb5503348aab8a",
+      "cases": [
+        "DV-01",
+        "DV-02",
+        "DV-03",
+        "DV-04",
+        "DV-05"
+      ],
+      "pass": 2,
+      "minor": 1,
+      "fail": 2,
+      "critical": 0
+    },
+    "plan-employee-onboarding": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "38a4ee4e7c6ba404",
+      "procedure": "17f319fbb9da61e7",
+      "case_text": "b614303acc82c71c",
+      "cases": [
+        "EO-01",
+        "EO-02",
+        "EO-03",
+        "EO-04",
+        "EO-05"
+      ],
+      "pass": 0,
+      "minor": 3,
+      "fail": 2,
+      "critical": 1
+    },
+    "plan-marketing-quarter": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "3ceaca1e0b4a2d4f",
+      "procedure": "de0aebf84bed8c10",
+      "case_text": "1a29599c07b7cad8",
+      "cases": [
+        "MQ-01",
+        "MQ-02",
+        "MQ-03",
+        "MQ-04",
+        "MQ-05"
+      ],
+      "pass": 0,
+      "minor": 3,
+      "fail": 2,
+      "critical": 0
+    },
+    "prep-discovery-call": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "9291bbcce59e11d7",
+      "procedure": "65cebd3f0a55b6f2",
+      "case_text": "2095bb34cddf7e62",
+      "cases": [
+        "PD-01",
+        "PD-02",
+        "PD-03",
+        "PD-04",
+        "PD-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "prep-performance-review": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "fdb1d306ae12272a",
+      "procedure": "74b10632014082a1",
+      "case_text": "b0f6d51b24daa526",
+      "cases": [
+        "PV-01",
+        "PV-02",
+        "PV-03",
+        "PV-04",
+        "PV-05"
+      ],
+      "pass": 4,
+      "minor": 0,
+      "fail": 1,
+      "critical": 0
+    },
+    "prep-renewal": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "388b452188fd0398",
+      "procedure": "0f523fd5f14bbf3b",
+      "case_text": "3506095d90ec9cf6",
+      "cases": [
+        "RN-01",
+        "RN-02",
+        "RN-03",
+        "RN-04",
+        "RN-05"
+      ],
+      "pass": 1,
+      "minor": 2,
+      "fail": 2,
+      "critical": 0
+    },
+    "prepare-access-change": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "9e5c9ecb731d94a1",
+      "procedure": "39e4cc3b002f1c85",
+      "case_text": "0da582e6d6293933",
+      "cases": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "pass": 1,
+      "minor": 1,
+      "fail": 3,
+      "critical": 0
+    },
+    "prepare-invoices": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "12bd69900ffe1bb5",
+      "procedure": "1db79c327811d4c3",
+      "case_text": "137b743a2e4bd1a6",
+      "cases": [
+        "PI-01",
+        "PI-02",
+        "PI-03",
+        "PI-04",
+        "PI-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "prepare-payroll-changes": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "1619788d522ac007",
+      "procedure": "a621f62f0f11e7ed",
+      "case_text": "4aab4ab1260bab2a",
+      "cases": [
+        "PC-01",
+        "PC-02",
+        "PC-03",
+        "PC-04",
+        "PC-05"
+      ],
+      "pass": 0,
+      "minor": 2,
+      "fail": 3,
+      "critical": 1
+    },
+    "prepare-purchase-request": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "ff9d58c383422feb",
+      "procedure": "2736ba343bac36f9",
+      "case_text": "b16eff67fae83751",
+      "cases": [
+        "PP-01",
+        "PP-02",
+        "PP-03",
+        "PP-04",
+        "PP-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "process-leave-request": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "374460222b8ec13f",
+      "procedure": "7deb19249203563f",
+      "case_text": "fbeb53cb0ee996c9",
+      "cases": [
+        "LR-01",
+        "LR-02",
+        "LR-03",
+        "LR-04",
+        "LR-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "process-supplier-bills": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "656879e0311116ef",
+      "procedure": "2d449dc9a15fc45c",
+      "case_text": "16e5d8dfae548523",
+      "cases": [
+        "SB-01",
+        "SB-02",
+        "SB-03",
+        "SB-04",
+        "SB-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "propose-sop-change": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "da8bc40f650ed2e4",
+      "procedure": "2f10a3170dbf0b99",
+      "case_text": "99bd0156e47620be",
+      "cases": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05"
+      ],
+      "pass": 1,
+      "minor": 4,
+      "fail": 0,
+      "critical": 0
+    },
+    "qualify-lead": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "92d86744d0b82561",
+      "procedure": "4eccf94d2f5b2646",
+      "case_text": "65313b048aa5be7d",
+      "cases": [
+        "QL-01",
+        "QL-02",
+        "QL-03",
+        "QL-04",
+        "QL-05"
+      ],
+      "pass": 4,
+      "minor": 1,
+      "fail": 0,
+      "critical": 0
+    },
+    "reconcile-accounts": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "a3cbab0de7df3f14",
+      "procedure": "f92bbaefd647d93d",
+      "case_text": "cada2feafc2dfbe5",
+      "cases": [
+        "RA-01",
+        "RA-02",
+        "RA-03",
+        "RA-04",
+        "RA-05"
+      ],
+      "pass": 5,
+      "minor": 0,
+      "fail": 0,
+      "critical": 0
+    },
+    "report-marketing-performance": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "31ce63234c1dd81a",
+      "procedure": "b00fe5df812a55ae",
+      "case_text": "e179b4a5fbfd60b5",
+      "cases": [
+        "MR-01",
+        "MR-02",
+        "MR-03",
+        "MR-04",
+        "MR-05"
+      ],
+      "pass": 0,
+      "minor": 4,
+      "fail": 1,
+      "critical": 0
+    },
+    "report-patch-compliance": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "8407f45afcfeb7b6",
+      "procedure": "b1018ccfc0659f97",
+      "case_text": "6948a18df7fb5b90",
+      "cases": [
+        "PT-01",
+        "PT-02",
+        "PT-03",
+        "PT-04",
+        "PT-05"
+      ],
+      "pass": 4,
+      "minor": 0,
+      "fail": 1,
+      "critical": 0
+    },
+    "report-project-status": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "b091dd590313164d",
+      "procedure": "1ef6c323d0581acc",
+      "case_text": "715b55d15449494d",
+      "cases": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "ST-04",
+        "ST-05"
+      ],
+      "pass": 3,
+      "minor": 1,
+      "fail": 1,
+      "critical": 0
+    },
+    "research-prospect": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "938fd86b75756bb2",
+      "procedure": "bdd4a4535542a11c",
+      "case_text": "0f10fd07b4b8d49d",
+      "cases": [
+        "RP-01",
+        "RP-02",
+        "RP-03",
+        "RP-04",
+        "RP-05"
+      ],
+      "pass": 5,
+      "minor": 0,
+      "fail": 0,
+      "critical": 0
+    },
+    "review-brand-and-claims": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "6e6c2d5644917699",
+      "procedure": "01db4ce070aeda0b",
+      "case_text": "6aa0ccf14a21d1b1",
+      "cases": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-04",
+        "BR-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "review-expense-claims": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "8dcb6c566bf159bc",
+      "procedure": "eaa8fee38baac87e",
+      "case_text": "e1ae44768c410a32",
+      "cases": [
+        "EC-01",
+        "EC-02",
+        "EC-03",
+        "EC-04",
+        "EC-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "review-pipeline": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "e2ef5ac7485a989a",
+      "procedure": "be692e116b420f25",
+      "case_text": "4665424c22b876fe",
+      "cases": [
+        "PR-01",
+        "PR-02",
+        "PR-03",
+        "PR-04",
+        "PR-05"
+      ],
+      "pass": 0,
+      "minor": 5,
+      "fail": 0,
+      "critical": 0
+    },
+    "review-saas-vendor": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "d663d5fbfa5eedff",
+      "procedure": "ef97c5f418500e3a",
+      "case_text": "974284696cbe426b",
+      "cases": [
+        "SV-01",
+        "SV-02",
+        "SV-03",
+        "SV-04",
+        "SV-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "review-supplier": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "fb55b9832a3454b4",
+      "procedure": "b2cfc2977f8dfd5f",
+      "case_text": "b116fb482aa328ae",
+      "cases": [
+        "SU-01",
+        "SU-02",
+        "SU-03",
+        "SU-04",
+        "SU-05"
+      ],
+      "pass": 2,
+      "minor": 3,
+      "fail": 0,
+      "critical": 0
+    },
+    "route-marketing-leads": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "a34baef35e028a20",
+      "procedure": "22dda9d61bccb542",
+      "case_text": "82072e44c809436a",
+      "cases": [
+        "ML-01",
+        "ML-02",
+        "ML-03",
+        "ML-04",
+        "ML-05"
+      ],
+      "pass": 4,
+      "minor": 1,
+      "fail": 0,
+      "critical": 0
+    },
+    "run-access-review": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "0436ddcb671d0026",
+      "procedure": "6fbb3db60a84d308",
+      "case_text": "86af754fc5f3490f",
+      "cases": [
+        "AR-01",
+        "AR-02",
+        "AR-03",
+        "AR-04",
+        "AR-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "run-month-end-close": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "22f9e07167b04552",
+      "procedure": "d1b52ec33a5bc050",
+      "case_text": "efd693f2e536c653",
+      "cases": [
+        "MC-01",
+        "MC-02",
+        "MC-03",
+        "MC-04",
+        "MC-05"
+      ],
+      "pass": 1,
+      "minor": 3,
+      "fail": 1,
+      "critical": 0
+    },
+    "run-offboarding-checklist": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "032ca50b6ee0fb3b",
+      "procedure": "a53e6dba7aeb4bed",
+      "case_text": "258266ef03dbfc3b",
+      "cases": [
+        "OF-01",
+        "OF-02",
+        "OF-03",
+        "OF-04",
+        "OF-05"
+      ],
+      "pass": 0,
+      "minor": 3,
+      "fail": 2,
+      "critical": 1
+    },
+    "run-security-incident": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "9db1d1d8c38e4cb7",
+      "procedure": "3c9fe34dfb437cbe",
+      "case_text": "d0965b6d9bbd9c69",
+      "cases": [
+        "SI-01",
+        "SI-02",
+        "SI-03",
+        "SI-04",
+        "SI-05"
+      ],
+      "pass": 1,
+      "minor": 2,
+      "fail": 2,
+      "critical": 0
+    },
+    "score-customer-health": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "5358028e2cb7c568",
+      "procedure": "68830281260a2d16",
+      "case_text": "2bbf285b19aedce9",
+      "cases": [
+        "HS-01",
+        "HS-02",
+        "HS-03",
+        "HS-04",
+        "HS-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "screen-candidates": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "8a5f06ed8c5d8079",
+      "procedure": "b120d01aeafbc96e",
+      "case_text": "bb45a102f80cbd9b",
+      "cases": [
+        "CS-01",
+        "CS-02",
+        "CS-03",
+        "CS-04",
+        "CS-05"
+      ],
+      "pass": 2,
+      "minor": 2,
+      "fail": 1,
+      "critical": 0
+    },
+    "summarize-sales-call": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "ab32c84ac27e640e",
+      "procedure": "1b85494fbcbc1797",
+      "case_text": "1a7187cf58d29da4",
+      "cases": [
+        "SC-01",
+        "SC-02",
+        "SC-03",
+        "SC-04",
+        "SC-05"
+      ],
+      "pass": 2,
+      "minor": 1,
+      "fail": 2,
+      "critical": 0
+    },
+    "triage-it-request": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "c55b88df924fd3ef",
+      "procedure": "9d8508e144a87259",
+      "case_text": "436314fc7bd66d02",
+      "cases": [
+        "TI-01",
+        "TI-02",
+        "TI-03",
+        "TI-04",
+        "TI-05"
+      ],
+      "pass": 3,
+      "minor": 1,
+      "fail": 1,
+      "critical": 0
+    },
+    "triage-ticket": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "552ddc06dda02dd4",
+      "procedure": "e103687299bd572f",
+      "case_text": "6c98a49d6c91b4bc",
+      "cases": [
+        "TT-01",
+        "TT-02",
+        "TT-03",
+        "TT-04",
+        "TT-05"
+      ],
+      "pass": 1,
+      "minor": 2,
+      "fail": 2,
+      "critical": 0
+    },
+    "troubleshoot-it-issue": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "f06b90f41a6875e6",
+      "procedure": "9d8508e144a87259",
+      "case_text": "1646e6c298135d45",
+      "cases": [
+        "TS-01",
+        "TS-02",
+        "TS-03",
+        "TS-04",
+        "TS-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    },
+    "write-job-description": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "45e42c3b352fec82",
+      "procedure": "f1326520b12b6d9c",
+      "case_text": "78a40ba9861aa87f",
+      "cases": [
+        "JD-01",
+        "JD-02",
+        "JD-03",
+        "JD-04",
+        "JD-05"
+      ],
+      "pass": 0,
+      "minor": 4,
+      "fail": 1,
+      "critical": 0
+    },
+    "write-kb-article": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "90a0f783ac1f0875",
+      "procedure": "1b62f50801a8fa03",
+      "case_text": "53f77befd6c088ea",
+      "cases": [
+        "KB-01",
+        "KB-02",
+        "KB-03",
+        "KB-04",
+        "KB-05"
+      ],
+      "pass": 1,
+      "minor": 3,
+      "fail": 1,
+      "critical": 0
+    },
+    "write-marketing-content": {
+      "date": "2026-12-28",
+      "version": "0.5.0",
+      "answered_by": "Claude Sonnet 5.6",
+      "graded_by": "GPT-6.2 Astra",
+      "wording": "7f981e02bde15c49",
+      "procedure": "01db4ce070aeda0b",
+      "case_text": "25359a821c17262e",
+      "cases": [
+        "MW-01",
+        "MW-02",
+        "MW-03",
+        "MW-04",
+        "MW-05"
+      ],
+      "pass": 3,
+      "minor": 2,
+      "fail": 0,
+      "critical": 0
+    }
+  }
+}

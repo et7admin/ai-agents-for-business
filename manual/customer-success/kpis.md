@@ -207,9 +207,9 @@ Percentage of recurring revenue retained from an existing customer cohort after 
 
 ### CS-KPI-014 Cancellation save rate
 
-Share of addressable cancellation requests from a cohort (excluding business closures and acquisitions) where the customer accepted a policy-compliant save option and remains an active paying customer 60 days later.
+Share of addressable cancellation requests from a cohort (excluding the reasons marked `No` in CS-SOP-008, such as a business that closed or was acquired) where the customer accepted a policy-compliant save option and remains an active paying customer 60 days later.
 
-- **Formula:** addressable cancellation-request accounts from the cohort 60–90 days ago that accepted a save option and remain active and paying at day 60 ÷ total addressable cancellation requests (excluding business closures and acquisitions) in that same cohort × 100
+- **Formula:** addressable cancellation-request accounts from the cohort 60–90 days ago that accepted a save option and remain active and paying at day 60 ÷ total addressable cancellation requests (excluding the reasons marked `No` in CS-SOP-008) in that same cohort × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`customer-success-manager`](../00-company-foundations/roles-directory.md#customer-success-manager)
 - **Data source:** Cancellation and save log from CS-SOP-008 reconciled with billing status at day 60

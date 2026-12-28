@@ -2,7 +2,7 @@
 id: MKT-SOP-006
 title: Website and SEO updates
 department: marketing
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-marketing
 raci:
@@ -53,10 +53,10 @@ A request to create, update or unpublish a website page, or the monthly website 
 | 3 | Prepare responsive visuals in web-ready formats (compressed, sized properly, no tiny unreadable text baked into images) | creative-designer | A1 | Web-ready visuals |
 | 4 | Stage the page in the CMS and run the on-page SEO and accessibility checklists below | content-marketer | A1 | Staged preview and audit |
 | 5 | Verify forms, analytics events, consent-banner behavior and any 301 redirects in staging | marketing-operations | A1 | Tracking and redirect check |
-| 6 | Review staging on desktop and mobile and approve publication (confirming `legal-counsel` sign-off if pricing terms, legal pages or regulated claims changed) | head-of-marketing | A0 | Publish approval |
+| 6 | Review staging on desktop and mobile and approve publication (confirming `owner-ceo` sign-off if pricing changed and `legal-counsel` sign-off if pricing terms, legal pages or regulated claims changed) | head-of-marketing | A0 | Publish approval |
 | 7 | Publish the approved update to production | marketing-operations | A2 | Live page |
 | 8 | Verify the live URL immediately: HTTP 200 status, mobile layout, links, social-share preview and live form/conversion test | marketing-operations | A0 | Post-publish check logged |
-| 9 | Monthly: review search console errors (404s, indexing blocks), top-page conversion rates ([MKT-KPI-011](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/kpis.md#mkt-kpi-011)) and decaying organic pages ([MKT-KPI-012](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/kpis.md#mkt-kpi-012)) | content-marketer | A1 | Monthly web/SEO action list |
+| 9 | Monthly: review search console errors (404s, indexing blocks), conversion by page intent ([MKT-KPI-011](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/kpis.md#mkt-kpi-011)) and non-branded clicks by page ([MKT-KPI-012](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/kpis.md#mkt-kpi-012)). When one page dominates the change, show totals with and without it. Attribute sessions to a page or source only when analytics support that attribution. | content-marketer | A1 | Monthly web/SEO action list |
 
 ## On-page SEO checklist
 - [ ] **One search intent per indexable page:** don't create two pages competing for the exact same query (check existing URLs first).
@@ -64,7 +64,7 @@ A request to create, update or unpublish a website page, or the monthly website 
 - [ ] **Title tag & meta description:** unique, plain and specific (roughly 50–60 chars for title, 120–155 chars for description so search results don't truncate the point).
 - [ ] **Heading structure:** exactly one `<h1>` stating what the page is; `<h2>`/`<h3>` subheadings in logical order without skipping levels for styling.
 - [ ] **Internal links:** at least 2–3 contextual links from relevant existing pages *to* the new page, and clear links from the page to the relevant offer or contact step.
-- [ ] **Indexability:** campaign-only thank-you pages or duplicate paid-ad variants use `noindex` or a canonical tag as intended; public SEO pages are not accidentally left `noindex` from staging.
+- [ ] **Indexability:** campaign-only thank-you pages or duplicate paid-ad variants use `noindex` or a canonical tag as intended; keep staging protected through launch, and verify public SEO pages are indexable at their live URL.
 - [ ] **Redirects:** never change an existing live URL slug or delete a page without mapping a 301 redirect to the closest relevant page and updating internal links.
 
 ## Accessibility and privacy basics
@@ -79,7 +79,7 @@ Check on every page update:
 - [ ] Page URLs, query parameters and form redirect URLs never contain personal data (such as email addresses, names or phone numbers).
 
 ## Decision rules
-- Never publish unapproved pricing changes, legal/privacy page edits, or raw third-party JavaScript embeds without the accountable owner's sign-off (`owner-ceo`, `legal-counsel`, or `head-of-it` for scripts).
+- Obtain accountable owner sign-off before publishing pricing changes (`owner-ceo`), legal/privacy page edits (`legal-counsel`), or new third-party scripts (`legal-counsel` and `head-of-it`), and deploy approved third-party scripts only through the approved consent-managed tag setup, never pasted raw into page HTML.
 - Publishing to production CMS is **A2 at most** (explicit approval of that staged change) and never automated at A3.
 - Avoid doorway pages, hidden text, scraped/spun SEO filler or bought backlink schemes: they risk search penalties that hurt the entire domain.
 

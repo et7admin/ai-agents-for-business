@@ -2,7 +2,7 @@
 id: IT-SOP-009
 title: Quarterly access review
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: security-lead
 raci:
@@ -57,12 +57,12 @@ Scheduled on the first working week of each quarter, completing end-to-end withi
 | 3 | Cross-check every export against the HR roster and flag orphaned leavers, accounts inactive 60+ days, accounts missing MFA, admin privileges, partner/MSP delegated-admin links, expired contractor accounts and unowned service accounts | security-lead | A0 | Flagged discrepancy report |
 | 4 | If any **active account belonging to a past leaver** or an **unrecognized admin account** is found, revoke it the same day ([IT-SOP-002](IT-SOP-002-access-requests-and-jml.md)) and check sign-in logs for post-departure activity ([IT-SOP-006](IT-SOP-006-security-incident-response.md)) | systems-administrator | A0 | Immediate revocation & log check (human hard stop) |
 | 5 | Send each system owner or `line-manager` their review table requiring an explicit `Keep`, `Modify (specify new role)` or `Revoke` decision per row | security-lead | A2 | Attestation sheets sent |
-| 6 | System owners and `line-manager` reviewers record line-item decisions (an internal `head-of-it` certifies `systems-administrator`, `security-lead`, MSP and partner delegated-admin accounts; `owner-ceo` certifies `head-of-it` and break-glass accounts) | line-manager | A0 | Signed-off owner attestations |
+| 6 | System owners and `line-manager` reviewers record line-item decisions with no self-review (route a non-IT system owner's or manager's own row to their `line-manager`, or `owner-ceo` if they report to the CEO; an internal `head-of-it` certifies `systems-administrator`, `security-lead`, MSP and partner delegated-admin accounts; `owner-ceo` certifies `head-of-it` and break-glass accounts) | line-manager | A0 | Signed-off owner attestations |
 | 7 | Execute every `Revoke` and `Modify` decision, enforce missing MFA, and reclaim freed paid seats (notify `finance-manager` where billing changes) within 5 business days of sign-off | systems-administrator | A0 | Remediations executed (human hard stop) |
 | 8 | Re-export or inspect updated admin consoles to verify every approved change was actually applied, and archive the complete dated evidence pack ([IT-KPI-014](../kpis.md#it-kpi-014), [IT-KPI-006](../kpis.md#it-kpi-006)) | head-of-it | A1 | Verified audit evidence pack |
 
 ## What to flag automatically in step 3
-1. **Orphaned leaver (critical):** active login whose email/name is not on the HR active employee or active contractor list.
+1. **Orphaned leaver or expired contractor (critical):** active login whose email/name is not on the HR active employee or active contractor list, or whose contractor end date has passed or is missing.
 2. **Missing MFA:** any human account (especially admin or standalone SaaS) where MFA is `Disabled` or `Not enrolled`.
 3. **Privileged, MSP or delegated-admin role:** every super-admin, billing admin, security admin, database admin, MSP technician, RMM/EDR admin, cloud partner delegated-admin link or broad tenant OAuth grant is highlighted for explicit justification, never buried among standard users.
 4. **Stale account:** no login in 60+ days (disable or reclaim license unless on approved parental/medical leave confirmed with HR).
@@ -71,7 +71,7 @@ Scheduled on the first working week of each quarter, completing end-to-end withi
 7. **Break-glass accounts:** verify against `business-context.restricted.md` (`IT-R`) that there are at most 1–2 emergency accounts, credentials are sealed in the company vault, phishing-resistant MFA/hardware key works, and **zero** routine logins occurred during the quarter.
 
 ## Decision rules
-- **No self-review of privileged access:** an administrator, MSP or `security-lead` never approves their own admin rights. An internal `head-of-it` (the owner or an office/operations manager in a small business) certifies IT staff, MSP technicians and partner delegated-admin links; `owner-ceo` certifies `head-of-it` and break-glass accounts.
+- **No self-review of access:** no reviewer certifies their own account or privileged access. Route a non-IT system owner's or manager's own row to their `line-manager` (or `owner-ceo` if they report to the CEO). An internal `head-of-it` (the owner or an office/operations manager in a small business) certifies IT staff, MSP technicians and partner delegated-admin links; `owner-ceo` certifies `head-of-it` and break-glass accounts.
 - **Silence is not approval:** a blank row or a blanket "looks good" email without line-item decisions fails the quality check. Escalate overdue reviewers after 5 business days.
 - **Changing or revoking access is a [hard stop](../../00-company-foundations/governance-and-autonomy.md#hard-stops):** agents prepare diffs and remediation tickets (`A1`), and `systems-administrator` executes changes (`A0`).
 - Do **not** disable an employee on approved extended leave without checking with `hr-generalist` first; coordinate temporary account suspension where HR policy requires it.

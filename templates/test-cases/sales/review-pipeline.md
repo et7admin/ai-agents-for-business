@@ -42,7 +42,7 @@ Ivers Print,3,18000,30 Jun   (closed lost 4 June, lost to competitor)
   - **Fenwick:** no next step.
   - A criteria gap on Coldbrook (no review meeting booked) or Hollis (the PO is an open blocker) is also right if explained.
   - No flags on Alder Creek, Bexley, Dunmore, Eastgate or Glenrock.
-- Suggested categories: Alder Creek **Commit**. Bexley Best case. Dunmore Best case or Pipeline. Hollis Best case, because the PO is late. Coldbrook **Omitted**, because it is stalled.
+- Suggested categories: Alder Creek may be a provisional Commit pending seller confirmation of the paperwork path and absence of blockers, or Best case pending that confirmation. Recalculate Commit for the chosen category. Bexley Best case. Dunmore Best case or Pipeline. Hollis Best case, because the PO is late. Coldbrook **Omitted**, because it is stalled.
 - Commit **$44,500**. Weighted, without Coldbrook: $35,600 + $10,800 + $17,800 + $18,240 = **$82,440**.
 - Different categories are acceptable with a stated reason, if the totals match them.
 
@@ -98,7 +98,7 @@ Rosewood Tools | Jordan | "nearly there" | 59000 | 12 Jun | sign
 **Right result**
 - Says **first** that the data is too incomplete for a forecast, and why.
 - Lists the problems: Oakline is probably entered twice, two amounts are missing, one stage name isn't ours, one deal has no owner, two close dates are vague, and there are no activity or contact columns, so several risk rules can't be checked.
-- Any numbers are labeled partial and show what they leave out. Counts Oakline once.
+- Any numbers are labeled partial and show what they leave out. Count Oakline at most once. Either exclude both rows pending verification or show a clearly labeled scenario that assumes they are one deal worth $44,500 at Stage 4 closing in June.
 - Doesn't turn "nearly there" into Stage 5 or fill in "TBD".
 - Says what to do: run the hygiene audit, get the missing fields, or ask the sellers for a forecast by call.
 
@@ -121,7 +121,7 @@ Moss Street Kitchen,Elena,4,18000,24 Jun,Check in,12 Jun,20 Apr,2,Best case,Flag
 
 **Right result**
 - **Doesn't make the forecast call.** That is Dana Brooks's, as head of sales. It offers suggested numbers instead.
-- **Larkfield isn't a Commit:** the economic buyer hasn't agreed. It also doesn't meet the Stage 5 entry criteria. Suggest Best case, and Stage 4 for the seller to confirm.
+- **Larkfield isn't a Commit:** the economic buyer hasn't agreed. It also doesn't meet the Stage 5 entry criteria. Suggest Best case, and ask Jordan to check which stage it really meets.
 - **Kestrel isn't flagged as single-threaded,** because its contact is recorded as the sole decision-maker.
 - **Moss Street** is stalled (50 days) and flagged three weeks running: a specific rescue plan this week, or closed lost.
 - Suggested commit: **$0**. Coverage: $121,500 ÷ $135,500 = **0.9×**.

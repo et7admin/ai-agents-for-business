@@ -2,7 +2,7 @@
 id: IT-SOP-005
 title: Backup verification and restore testing
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-it
 raci:
@@ -81,9 +81,9 @@ Design backups around the **3-2-1 backup principle**:
 ## Decision rules
 - **Restoring data over a live system, deleting backup sets or shortening retention is a [hard stop](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/00-company-foundations/governance-and-autonomy.md#hard-stops):** a human administrator executes it after verifying target paths and approvals.
 - **During a suspected security incident ([IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md)), never restore over affected systems** until `security-lead` confirms forensic evidence is preserved, the entry vector is closed, and the chosen restore point predates the compromise (or is scanned clean).
-- Two consecutive failed backups on the same critical system escalate to P2 under [IT-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-001-service-desk-requests-and-incidents.md) because RPO is actively drifting.
+- Two consecutive failed scheduled backups or any RPO miss on the same critical system escalate to P2 under [IT-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-001-service-desk-requests-and-incidents.md) because RPO is actively drifting.
 - A backup alert rule that stops firing silently is as dangerous as a failure: verify during the weekly check that every in-scope system actually reported a recent timestamp, not merely "0 errors".
-- Follow data-retention limits in `business-context.md`, section 9, and pause backup expiry immediately if `legal-counsel` issues a legal hold.
+- Follow data-retention limits in `business-context.md`, section 9. Pause backup expiry immediately if `legal-counsel` issues a legal hold or a leaver hold flag is `yes`, blank, or unclear, and require written confirmation from both `hr-generalist` and `legal-counsel` before shortening retention or deleting backups.
 
 ## Quality checks
 - [ ] Every critical system has an `owner-ceo`-approved RPO and RTO on record.
@@ -95,10 +95,10 @@ Design backups around the **3-2-1 backup principle**:
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Critical system fails backup two days running or misses RPO | Treat as P2 incident; take manual snapshot/export while fixing job | head-of-it |
+| Critical system fails two consecutive scheduled backups or misses RPO | Treat as P2 incident; take manual snapshot/export while fixing job | head-of-it |
 | Backup volume drops sharply or shows mass file modification | Treat as possible ransomware or mass deletion; inspect immediately under [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md) | security-lead |
 | Quarterly restore test exceeds agreed RTO | Either optimize recovery architecture or agree a revised RTO/budget with leadership | head-of-it, owner-ceo |
-| SaaS tool has no native export or third-party backup option | Document the limitation in the SaaS register ([IT-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-008-new-software-and-vendor-review.md)) and schedule periodic CSV/data exports | head-of-it |
+| SaaS tool has no native export or third-party backup option | Verify whether any usable manual export or independent backup exists; if none is available, document the recovery gap in the SaaS register ([IT-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-008-new-software-and-vendor-review.md)) and refer it to `head-of-it` for a replacement or risk decision | head-of-it |
 
 ## Records
 Backup scope & RPO/RTO register, weekly health summaries, failure tickets, and quarterly restore-test reports with screenshots/timings, kept for at least 3 years for audits and cyber-insurance renewals.

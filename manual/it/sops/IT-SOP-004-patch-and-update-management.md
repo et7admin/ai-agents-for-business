@@ -2,7 +2,7 @@
 id: IT-SOP-004
 title: Patch and update management
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-it
 raci:
@@ -78,7 +78,7 @@ Every deferred patch needs a written entry in the exception register containing:
 - business reason patching would break operations right now,
 - **compensating control** (for example: network isolation, disabling the vulnerable feature, restricting access behind VPN/MFA, heightened EDR monitoring),
 - **expiry date** (maximum 30 days for Critical/High, 90 days for Medium) and remediation plan,
-- sign-off by both `security-lead` and an internal `head-of-it` (the owner or an office/operations manager in a small business; an MSP never approves its own patch exceptions).
+- sign-off by both `security-lead` and an internal `head-of-it` (the owner or an office/operations manager in a small business; an MSP never approves its own patch exceptions; if one person holds both roles, follow `business-context.md` on whether a second internal approver is required, and never allow self-approval).
 
 Expired exceptions automatically count as non-compliant in [IT-KPI-009](../kpis.md#it-kpi-009) until patched or re-approved.
 
@@ -87,7 +87,7 @@ Expired exceptions automatically count as non-compliant in [IT-KPI-009](../kpis.
 - **Browsers auto-update continuously:** configure managed browsers to apply security updates automatically and prompt for restart within 48 hours.
 - **No server patch without a verified backup or snapshot** from the past 24 hours ([IT-SOP-005](IT-SOP-005-backup-verification-and-restore-testing.md)).
 - If a pilot patch breaks a critical business app, halt broad rollout immediately, open an exception with compensating controls, and test the vendor's workaround.
-- **End-of-life (EOL) operating systems or hardware** that no longer receive security updates from the vendor must have a funded replacement or isolation plan within 30 days.
+- **End-of-life (EOL) operating systems or hardware** that no longer receive security updates from the vendor must be isolated from general network/internet access if kept running, with documented risk acceptance from `security-lead` and `owner-ceo` and a funded replacement plan within 30 days.
 - If threat intelligence or logs indicate an unpatched system may already have been exploited before patching, **stop before rebooting or wiping** and escalate to [IT-SOP-006](IT-SOP-006-security-incident-response.md) so evidence is preserved.
 
 ## Quality checks
@@ -100,7 +100,7 @@ Expired exceptions automatically count as non-compliant in [IT-KPI-009](../kpis.
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Zero-day actively exploited on an internet-facing VPN, firewall or server | Treat as P1; apply vendor mitigation/patch immediately and check logs for compromise under [IT-SOP-006](IT-SOP-006-security-incident-response.md) | security-lead, head-of-it |
+| Zero-day actively exploited on an internet-facing VPN, firewall or server | Treat as P1; check immediately for local compromise, and if indicators are present, contain and preserve evidence under [IT-SOP-006](IT-SOP-006-security-incident-response.md) before any firmware change or reboot; otherwise apply vendor mitigation or patch immediately | security-lead, head-of-it |
 | Patch causes outage or boot failure during rollout | Halt rollout, execute rollback plan, open P1/P2 incident under [IT-SOP-001](IT-SOP-001-service-desk-requests-and-incidents.md) | head-of-it |
 | Employee repeatedly postpones or blocks security restarts past deadline | Notify user and `line-manager`; enforce scheduled restart window | head-of-it |
 | Legacy software requires an unsupported EOL operating system | Isolate from general network/internet, document risk acceptance and replacement date | security-lead, owner-ceo |

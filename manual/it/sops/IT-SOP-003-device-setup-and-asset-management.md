@@ -2,7 +2,7 @@
 id: IT-SOP-003
 title: Device setup and asset management
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-it
 raci:
@@ -43,11 +43,11 @@ HR triggers a new-starter setup (target: at least 5 business days before day one
 
 ## Standard endpoint security baseline
 Every company computer must pass **all** of these before handover:
-1. **Mobile device management (MDM) enrolled** with remote lock and wipe capability tested/active.
+1. **Mobile device management (MDM) enrolled** with remote wipe, and remote lock where the tool offers it for that kind of device, tested/active. Many tools, Microsoft Intune among them, can lock phones, tablets and Macs but not Windows PCs. Write down which steps replace it ([IT-SOP-006](IT-SOP-006-security-incident-response.md#decision-rules)).
 2. **Full-disk encryption enabled** (using the operating system's built-in full-disk encryption) with recovery keys escrowed automatically in MDM/directory — never stored in plain text in tickets or spreadsheets.
 3. **Endpoint protection (EDR/antivirus) installed,** updating and reporting healthy to the console.
 4. **Host firewall enabled** and automatic screen lock set (starter baseline: 5–10 minutes idle, password/biometric required on wake).
-5. **Standard user account for daily work:** the employee does not run day-to-day apps as an unrestricted local administrator unless an exception is approved by `security-lead` and `head-of-it`.
+5. **Standard user account for daily work:** the employee does not run day-to-day apps as an unrestricted local administrator unless an exception is approved by `security-lead` and `head-of-it` (if one person holds both roles, follow `business-context.md` on whether a second internal approver is required, and never allow self-approval).
 6. **Current OS and browser updates installed** ([IT-SOP-004](IT-SOP-004-patch-and-update-management.md)) and bloatware removed.
 
 ## Procedure
@@ -78,8 +78,8 @@ Every company computer must pass **all** of these before handover:
 ## Decision rules
 - **No unencrypted or unmanaged device accesses confidential company systems.** If personal devices (BYOD) are allowed for email or chat, `business-context.md` (`IT-2`) must say so explicitly and require MFA, screen lock and containerization/app protection.
 - **Wiping, factory-resetting or destroying a device is a destructive [hard stop](../../00-company-foundations/governance-and-autonomy.md#hard-stops):** a human technician executes it only after confirming `"Legal or investigation hold: no"` in step 7. Preserve devices and records once litigation is reasonably foreseeable, and ask `legal-counsel` whenever the hold flag is `yes`, blank or uncertain (this is general information, not legal advice).
-- **Lost or stolen device = immediate security incident:** do not wait to see if it turns up. Escalate the same hour to [IT-SOP-006](IT-SOP-006-security-incident-response.md) so an admin can trigger **remote lock** and revoke sessions immediately (triggering a remote **wipe** only when authorized under [IT-SOP-006](IT-SOP-006-security-incident-response.md) after confirming no forensic capture or legal hold applies).
-- If a departing employee has not shipped their laptop within 5 business days after exit, remotely lock the device via MDM and escalate to `hr-generalist` and `head-of-it`.
+- **Lost or stolen device = immediate security incident:** do not wait to see if it turns up. Escalate the same hour to [IT-SOP-006](IT-SOP-006-security-incident-response.md) so an admin can **cut off the device** (remote lock, or the replacement steps for a Windows PC) and revoke sessions immediately (triggering a remote **wipe** only when authorized under [IT-SOP-006](IT-SOP-006-security-incident-response.md) after confirming no forensic capture or legal hold applies).
+- If a departing employee has not shipped their laptop within 5 business days after exit, cut off the device (remote lock, or the replacement steps in [IT-SOP-006](IT-SOP-006-security-incident-response.md#decision-rules)) and escalate to `hr-generalist` and `head-of-it`.
 - Never donate, sell or recycle a company device or drive without a recorded cryptographic wipe or physical destruction record.
 
 ## Quality checks
@@ -92,7 +92,7 @@ Every company computer must pass **all** of these before handover:
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Device reported lost or stolen (office, home, travel) | Open P1 security incident immediately ([IT-SOP-006](IT-SOP-006-security-incident-response.md)); admin locks device and revokes sessions | security-lead, head-of-it |
+| Device reported lost or stolen (office, home, travel) | Open a security incident immediately, with the severity from its table ([IT-SOP-006](IT-SOP-006-security-incident-response.md)); admin locks device and revokes sessions | security-lead, head-of-it |
 | Developer or specialist requests local admin rights | Require business justification, approve time-bound elevation or separate local admin account, log exception | security-lead, head-of-it |
 | Leaver refuses or fails to return company hardware | Lock device in MDM, keep encrypted, hand recovery follow-up to HR | hr-generalist, head-of-it |
 | Hardware lead times threaten a new starter's day one | Allocate a clean spare laptop temporarily while ordered unit ships | head-of-it |

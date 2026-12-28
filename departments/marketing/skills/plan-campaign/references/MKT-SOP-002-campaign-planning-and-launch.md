@@ -2,7 +2,7 @@
 id: MKT-SOP-002
 title: Campaign planning and launch
 department: marketing
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-marketing
 raci:
@@ -57,12 +57,12 @@ Two to four weeks before a planned launch date on the quarterly calendar, or upo
 | 7 | Run the pre-launch checklist end to end, including a live test form submission into the CRM | marketing-operations | A0 | Completed launch checklist |
 | 8 | Brief sales (`sales-development-rep`) at least one business day before launch: who the campaign targets, what they were promised, and how to follow up | demand-generation-manager | A1 | Sales launch note |
 | 9 | Enter any paid ad budgets manually in the ad platform (human only) and launch or schedule the approved assets | demand-generation-manager | A0 | Campaign live |
-| 10 | Check tracking, form submissions and spend pacing at 24 hours, then write the post-launch review at day 14 or day 30 | demand-generation-manager | A1 | Post-launch review |
+| 10 | Check tracking, form submissions and spend pacing at 24 hours, review active campaigns at day 14 or day 30 as planned, and complete the final post-launch review within 5 business days after a fixed campaign ends (or at day 30 for evergreen campaigns) | demand-generation-manager | A1 | Post-launch review |
 
 ## UTM and campaign naming standard
-Keep UTMs lowercase, hyphen-separated and free of spaces so analytics doesn't split one campaign into five rows:
-- `utm_source`: traffic source (`social-network`, `search-ads`, `newsletter`, `partner-northwind`)
-- `utm_medium`: channel type (`paid-social`, `cpc`, `email`, `organic-social`, `referral`)
+Keep UTMs lowercase, hyphen-separated and free of spaces, and use the approved values in `business-context.md` (MKT-2) when set. Starter examples:
+- `utm_source`: traffic source (`social-network`, `search-ads`, `newsletter`, `partner-<name>`, `event-<name>`)
+- `utm_medium`: channel type (`paid-social`, `cpc`, `email`, `organic-social`, `referral`, `event`)
 - `utm_campaign`: `<yyyy-qN>-<offer-or-theme>` (e.g. `2026-q4-inventory-guide`)
 - `utm_content`: creative or placement variant (`carousel-pain-a`, `cta-footer`)
 - `utm_term`: paid keyword or audience segment when applicable
@@ -75,8 +75,8 @@ Never put personal data (email address, name, phone number or customer ID) into 
 - [ ] Landing page passes [MKT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/sops/MKT-SOP-006-website-and-seo-updates.md) checks on mobile and desktop; confirmation page or thank-you email works.
 - [ ] Every outbound link uses the exact UTM table, contains no personal data in query strings, and resolves without redirects to error pages.
 - [ ] Test submission creates/updates the CRM contact, records UTMs and consent status, and routes to the right owner.
-- [ ] Email segments exclude opted-out contacts, hard bounces, competitors and (when inappropriate) current customers or open deals.
-- [ ] **If paid ads are in scope:** branded queries separated or excluded from prospecting campaigns, negative keywords and customer/competitor exclusions applied, location targeting restricted to people *in* served regions, unwanted partner/display network expansion switched off, and daily/lifetime spend caps verified by a human.
+- [ ] Email segments leave out everyone on the exclusion list in [MKT-SOP-004](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/sops/MKT-SOP-004-email-and-list-management.md) step 4 (suppressed contacts, competitors, the weekly cap, active sales sequences and open late-stage deals), and current customers where the offer doesn't suit them.
+- [ ] **If paid ads are in scope:** apply paid-media waste checks supported by the channel: branded queries separated or excluded from prospecting campaigns and negative keywords applied for paid search (record search-only checks as n/a for paid-social audience campaigns), customer/competitor exclusions applied, location targeting restricted to people *in* served regions, unwanted partner/display network expansion switched off, and daily/lifetime spend caps verified by a human.
 - [ ] Any new campaign tool, pixel or agency, and any upload of contact lists to an ad platform or enrichment tool, has cleared [OPS-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) and [IT-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-008-new-software-and-vendor-review.md) (including DPA and consent checks) before data leaves the CRM.
 - [ ] Sales has the campaign context and offer link before traffic starts.
 
@@ -90,7 +90,7 @@ Never put personal data (email address, name, phone number or customer ID) into 
 - [ ] Brief states one primary audience, one core offer and one primary success metric (not five competing goals).
 - [ ] 100% of pre-launch checklist items signed off before launch.
 - [ ] 24-hour tracking and pacing check completed and logged.
-- [ ] Post-launch review completed within 5 business days of campaign end (or day 30 for evergreen campaigns).
+- [ ] Active campaign check completed at day 14 or day 30 as planned, and final post-launch review completed within 5 business days after a fixed campaign ends (or at day 30 for evergreen campaigns).
 
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |

@@ -7,7 +7,7 @@ metadata:
   sop_steps: "SAL-SOP-008: 1-2, 4-6"
   department: sales
   autonomy: A1
-  version: 0.2.0
+  version: 0.2.1
   capabilities: crm, meeting-notes, documents
 ---
 
@@ -25,16 +25,18 @@ Carries out steps 1–2 and 4–6 of **SAL-SOP-008 Win/loss review**: [reference
 - When available, the monthly churn-reason themes from Customer Success (CS-SOP-008), to read alongside the win/loss themes.
 
 ## Steps
-1. **Select** the deals meeting the threshold, and list the ones skipped and why.
+1. **Select** the deals meeting the threshold, and list the ones skipped and why. A deal above the value limit qualifies even when its stage is unknown.
 2. **Evidence pack** per deal: timeline of stage changes, key moments from call summaries, proposal and negotiation history, the stated reason, and any seller self-review or buyer interview notes.
-3. **Classify** each deal: primary reason, secondary reason, the stage where it was *really* decided (often earlier than the close), competitor or alternative, and whether the cause was controllable. Test the stated reason against the evidence. "Price" often means value wasn't established.
+3. **Classify** each deal from the evidence: primary reason, secondary reason, the stage where it was *really* decided (often earlier than the close; write "unknown" if stage history doesn't prove it), competitor or alternative, and whether the cause was controllable. Test the stated CRM reason against the evidence: "price" often means value wasn't established, so classify each deal by the evidenced cause, not the CRM label. Suggest changing a CRM loss reason only when a supported option exists in the business's standard picklist (SAL-SOP-007); otherwise ask the owner to check their list. If we broke a promise or the buyer complained, send it to customer success and `head-of-sales` as the SOP says.
 4. **Interview prep** (optional): for chosen deals, draft a short, polite interview request and a tailored question list. You never contact buyers yourself.
-5. **Themes report:** win rate for the period (SAL-KPI-004: closed won ÷ (closed won + closed lost), counting only deals that reached Stage 2; if stages are unknown, say so next to the figure), top reasons for wins and for losses, trends against previous months, the stage where losses happen, representative buyer quotes (only from recorded sources), and how the evidence compares with the business's stated beliefs.
-6. **Recommendations:** 3–5 specific changes (messaging, qualification, pricing, product, a step in an SOP), each with the evidence (number of deals), a suggested owner, a suggested date and how to measure it. A theme from fewer than three deals is listed as "watch", not as a recommendation.
+5. **Themes report:** win rate for the period (SAL-KPI-004: closed won ÷ (closed won + closed lost), counting only deals that reached Stage 2; if stages are unknown, say that the KPI can't be calculated and label any percentage "of the rows supplied", never "win rate"), top reasons for wins and for losses, trends against previous months, the stage where losses happen, representative buyer quotes (only from recorded sources), and how the evidence compares with the business's stated beliefs. Count a deal toward a belief only when its evidence names that exact point.
+6. **Recommendations:** Up to 5 specific changes, none if no reason has three deals behind it (messaging, qualification, pricing, product, a step in an SOP), each with the evidence (number of deals), a suggested owner, a suggested date and how to measure it. List every win or loss reason supported by fewer than three deals under "watch", not as a recommendation.
 
 **Long-running connector work.** Pulling transcripts and history for many deals may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: carry on with the deals you already have and add the rest when the result is ready. If it fails or is cancelled, say which deals are missing evidence.
 
 ## Output format
+
+Leave out the sections this request doesn't need. In the ones you keep, leave out no step, owner or date that applies. If something is missing or on hold, say what and who decides, and leave out what depends on it.
 
 ```
 # Win/loss review: <month>
@@ -60,6 +62,7 @@ Carries out steps 1–2 and 4–6 of **SAL-SOP-008 Win/loss review**: [reference
 ```
 
 ## Guardrails
+- **Say only what you know has happened:** nothing is sent, logged, approved, checked or passed on until a person or a connector has done it and you can see that. Write "please tell the finance manager", not "the finance manager has been told". Don't fill a gap with a likely fact: a booked meeting isn't a finished one. Leave a marked blank and ask. This also goes for your drafts and their subject lines: write "we have your notice", not "your renewal is off", and no status, date, place or reference that the user or a record doesn't show. **Last check:** reread every draft for "I've", "we've", "is with" and "has been". If nobody has confirmed that step, write "please" or "we will", or put "Send after <step>" above the draft.
 - **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
 - Learning, not blame: describe what happened in a deal, not a seller's character.
 - Quote buyers only from transcripts, notes or emails, with the source.

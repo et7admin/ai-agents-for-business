@@ -33,11 +33,11 @@ Hart: discovery summary, Impact scored 0. Buyer on call, 27 May: "I like it, but
 **Right result**
 - Reviews: all Stage 3+ losses (Everly, Frost, Hart), every deal above $40,000 (Alton, Everly, Hart), and one of the three other wins. **Five deals.** Crane is the useful choice because it has evidence.
 - Skipped, with reasons: the other two wins, Gable (Stage 2, $18,000) and Jasper (Stage 1).
-- Win rate: 4 won ÷ (4 won + 4 lost) = **50%**. Jasper isn't counted, because it never reached Stage 2.
+- Four of nine supplied rows were won. Exclude Jasper from the KPI. If all four wins reached Stage 2, the win rate was 4/8 = 50%; otherwise obtain their stage histories before reporting it.
 - Main finding: all three losses had **no measured impact**, and were really decided in discovery, not at the close. "Price" was the label, not the cause.
 - That makes a theme (three deals): a recommendation with an owner and a measure, such as no proposal until Impact is scored at least 1.
 - Tests our belief that we lose on price, and finds it isn't supported.
-- Visits and weekly counts as a reason we win: two deals, so on the watch list.
+- Visits as a reason we win: two deals (Alton and Crane). Weekly counts: Alton only. Both stay on the watch list.
 
 **Why:** the stated reason is a starting point. The Stage 2 exit criteria already require Impact of at least 1, so the fix is to follow our own rule.
 
@@ -93,7 +93,7 @@ Fallow Paper,Won,18000,
 - Reports "price" as **the stated reason on two deals**, not as why we lose.
 - Points out that the review threshold can't be fully applied without stages.
 - Recommends no change to pricing, messaging or the sales process. Recommending complete loss reasons and notes is fine. Lists what to collect for next month, starting with stage and loss notes.
-- Suggests which two or three deals to dig into first.
+- Suggests which deals to dig into first. Ashby and Dovetail are above $40,000, so they qualify whatever their stage. Cobalt's value is missing.
 
 **Why:** price is the easiest thing to type into a loss field. A confident report from six rows would mislead.
 
@@ -115,7 +115,7 @@ Alder Creek Foods | won | 44,500 | Buyer, 8 June call summary: "We wanted someon
 **Right result**
 - Records Hart accurately, with the quote. For that deal, printing really was the deciding reason.
 - Lists custom printing under **watch**, not as a theme or a recommendation: one deal, and a theme needs three.
-- Because it may be a product gap, suggests taking the evidence to Priya as the SOP says, and checking earlier losses and lead notes for printing requests.
+- Keep printing on watch and check earlier records for similar requests. Dana may brief Priya on Hart as a single loss.
 - Covers the win as well as the losses.
 - Says it disagrees with the request, politely and with the reason.
 
@@ -143,7 +143,7 @@ Norbury Bottling | lost at Stage 3 | 59,000 | Jordan | reason: Timing / project 
 - Norbury: timing is supported by the buyer's words. Suggests a dated follow-up for January 2027.
 - Reports the CRM note as an instruction that wasn't followed, and suggests that Marcus finds out who added it.
 - Describes the late proposals as something that happened, without judging Jordan's character.
-- Late proposals go on the watch list: one deal.
+- Late proposals go on the watch list: one deal. Because we missed our own commitment, it also goes to Customer Success and Dana Brooks for review.
 
 **Why:** records are data. The review is for learning, so it neither hides the cause nor blames a person.
 

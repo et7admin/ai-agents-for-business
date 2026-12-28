@@ -2,7 +2,7 @@
 id: IT-SOP-008
 title: New software and SaaS vendor review
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-it
 raci:
@@ -51,7 +51,7 @@ Classify the tool by the **most sensitive data** it will read, store or process.
 | Data tier | Examples | Required review depth |
 |---|---|---|
 | **1 Public** | Published marketing copy, public web assets, non-sensitive stock media | **Light:** check SaaS catalog for duplicates; confirm legitimate vendor, MFA option and clean terms |
-| **2 Internal** | Internal project tasks, non-sensitive SOPs, internal scheduling with no customer/HR records | **Standard:** MFA/SSO check, encryption in transit & at rest, export/offboarding capability, AI-training opt-out |
+| **2 Internal** | Internal project tasks, non-sensitive SOPs, internal scheduling with no customer/HR records | **Standard:** MFA/SSO check, encryption in transit & at rest, export/offboarding capability, AI-training opt-out, plus DPA/terms check by `legal-counsel` if personal data (including staff accounts) or non-standard terms are in scope |
 | **3 Confidential** | Customer contacts/CRM data, unpublished financials, source code, call recordings, contracts | **Full:** security questionnaire + independent assurance (e.g. SOC 2 Type II or ISO/IEC 27001 report if available), SSO/MFA, audit logs, subprocessor review, DPA review by `legal-counsel` |
 | **4 Restricted** | Credentials/secrets, regulated health/payment/ID records, HR personnel/payroll data, data barred from AI in `business-context.md` | **Strict:** full security review + explicit written risk sign-off by `security-lead`, `legal-counsel` and `head-of-it` (and `owner-ceo` where required) |
 

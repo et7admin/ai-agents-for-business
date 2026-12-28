@@ -1,5 +1,15 @@
 # AI Agents for Business
 
+## Start here: chase your late invoices in ten minutes
+
+See who owes you money, what to do about each one today, and polite reminders ready for you to check. You need an AI chat app, such as Claude, ChatGPT, Gemini or Copilot. There is nothing to install.
+
+**[Open the ten-minute guide →](start-here/late-invoices.md)**
+
+You copy one text, paste it into a new chat and type `SAMPLE` to try it on a made-up list. The AI only writes drafts. You check them and send them yourself.
+
+## What this project is
+
 **A plain-English operations manual for small and mid-sized businesses, paired with AI skills that follow those written procedures step by step.**
 
 If you run a business of 1 to 200 people, this repository gives you two things that work together or on their own:
@@ -10,7 +20,7 @@ If you run a business of 1 to 200 people, this repository gives you two things t
 
 **These rules are written instructions, not locks.** An AI model can misread them or be tricked into ignoring them. What truly blocks an action is the access you give: connect read-only or draft-only accounts where you can, never connect an agent to a login that can release payments, and answer every connector's own confirmation yourself.
 
-> **Status:** v0.4. Seven core departments are live: **60 SOPs, 101 KPIs, 66 skills and 23 role agents**. An eight-panel domain and safety audit with independent file-by-file verification was completed for v0.2 (see [CHANGELOG.md](CHANGELOG.md)). Flagged legal and technical claims were checked against primary sources where that was possible; where it was not, the text uses general wording and says so. Live MCP endpoints are drawn from documented vendor configs and have not been end-to-end integration-tested across every tenant, and nothing here is legal, tax or employment advice—have a qualified professional in your jurisdiction review regulated procedures before adopting them. See the [roadmap](ROADMAP.md).
+> **Status:** v0.5. Seven core departments are live: **60 SOPs, 101 KPIs, 66 skills and 23 role agents**. An eight-panel domain and safety audit with independent file-by-file verification was completed for v0.2 (see [CHANGELOG.md](CHANGELOG.md)). Flagged legal and technical claims were checked against primary sources where that was possible; where it was not, the text uses general wording and says so. Live MCP endpoints are drawn from documented vendor configs and have not been end-to-end integration-tested across every tenant, and nothing here is legal, tax or employment advice—have a qualified professional in your jurisdiction review regulated procedures before adopting them. See the [roadmap](ROADMAP.md).
 
 ---
 
@@ -34,21 +44,25 @@ Every skill names the exact SOP steps it carries out (`metadata.sop_steps`), and
 
 ## Departments
 
-| Department | Manual | Agent plugin | SOPs | Skills | Agents | Status |
-|---|---|---|---|---|---|---|
-| Company foundations | [manual](manual/00-company-foundations/) | — | — | — | — | ✅ v0.2 |
-| Sales | [manual](manual/sales/) | [`business-sales`](departments/sales/) | 8 | 10 | 4 | ✅ v0.2 (reference) |
-| Marketing | [manual](manual/marketing/) | [`business-marketing`](departments/marketing/) | 8 | 9 | 3 | ✅ v0.2 |
-| Customer Support & Success | [manual](manual/customer-success/) | [`business-customer-success`](departments/customer-success/) | 8 | 8 | 3 | ✅ v0.2 |
-| HR / People | [manual](manual/hr/) | [`business-hr`](departments/hr/) | 9 | 10 | 3 | ✅ v0.2 |
-| IT | [manual](manual/it/) | [`business-it`](departments/it/) | 9 | 10 | 3 | ✅ v0.2 |
-| Finance & Accounting | [manual](manual/finance/) | [`business-finance`](departments/finance/) | 9 | 9 | 4 | ✅ v0.2 |
-| Operations | [manual](manual/operations/) | [`business-operations`](departments/operations/) | 9 | 10 | 3 | ✅ v0.2 |
-| Legal & Compliance, Procurement, Product, Executive | — | — | — | — | — | Later |
+| Department | Manual | Agent plugin | SOPs | Skills | Agents | Tried | Status |
+|---|---|---|---|---|---|---|---|
+| Company foundations | [manual](manual/00-company-foundations/) | — | — | — | — | — | ✅ v0.2 |
+| Sales | [manual](manual/sales/) | [`business-sales`](departments/sales/) | 8 | 10 | 4 | 10 of 10 | ✅ v0.2 (reference) |
+| Marketing | [manual](manual/marketing/) | [`business-marketing`](departments/marketing/) | 8 | 9 | 3 | 9 of 9 | ✅ v0.2 |
+| Customer Support & Success | [manual](manual/customer-success/) | [`business-customer-success`](departments/customer-success/) | 8 | 8 | 3 | 8 of 8 | ✅ v0.2 |
+| HR / People | [manual](manual/hr/) | [`business-hr`](departments/hr/) | 9 | 10 | 3 | 10 of 10 | ✅ v0.2 |
+| IT | [manual](manual/it/) | [`business-it`](departments/it/) | 9 | 10 | 3 | 10 of 10 | ✅ v0.2 |
+| Finance & Accounting | [manual](manual/finance/) | [`business-finance`](departments/finance/) | 9 | 9 | 4 | 9 of 9 | ✅ v0.2 |
+| Operations | [manual](manual/operations/) | [`business-operations`](departments/operations/) | 9 | 10 | 3 | 10 of 10 | ✅ v0.2 |
+| Legal & Compliance, Procurement, Product, Executive | — | — | — | — | — | — | Later |
+
+**Tried** counts the skills that were run on made-up [practice cases](templates/test-cases/README.md) with their present wording. "Changed since" means that the skill, its procedure or its cases were edited after its last try. Each department page shows how well every skill did. No real business has tested any of them yet, as far as we know, so check every draft yourself. In the [latest results](templates/test-cases/README.md#results-for-version-05), about 4 in 10 answers were right as they stood, 4 in 10 needed a small edit and 2 in 10 failed.
 
 Departments connect where work crosses teams: Sales' closed-deal handoff feeds Customer Success onboarding, Operations delivery planning and Finance invoicing; Operations purchase requests flow through IT security review (for software or data) to supplier setup and Finance bill matching; and HR joiner, mover and leaver notices drive IT access changes.
 
 ## Three ways to use it today
+
+New here? Try the [ten-minute guide](start-here/late-invoices.md) first. These three are the next step.
 
 **1. As a plain operations manual (no AI or code needed).** Read the procedures right here on GitHub, or click **Code → Download ZIP** and copy the SOPs, RACI charts and KPI tables into your company wiki or handbook. Start with [company foundations](manual/00-company-foundations/), then pick the department that hurts most today.
 
@@ -84,6 +98,7 @@ Copy [`templates/business-context.md`](templates/business-context.md) to a priva
 ## Repository layout
 
 ```
+start-here/                 One-page guide for a first try in a chat app
 manual/                     Business operations manual (plain Markdown)
   00-company-foundations/   Governance, agent incidents, roles directory, company map, operating rhythm
   <dept>/                   Charter, roles & RACI, SOPs, workflows, KPIs, map, tools & MCP

@@ -26,6 +26,10 @@ export const DEPT_BY_CODE = {
   OPS: 'operations',
 };
 
+// Practice cases showed answers that said "Grace has been told" when nobody had told her. Every skill carries this rule.
+export const HONEST_STATUS_BULLET =
+  '**Say only what you know has happened:** nothing is sent, logged, approved, checked or passed on until a person or a connector has done it and you can see that. Write "please tell the finance manager", not "the finance manager has been told". Don\'t fill a gap with a likely fact: a booked meeting isn\'t a finished one. Leave a marked blank and ask. This also goes for your drafts and their subject lines: write "we have your notice", not "your renewal is off", and no status, date, place or reference that the user or a record doesn\'t show. **Last check:** reread every draft for "I\'ve", "we\'ve", "is with" and "has been". If nobody has confirmed that step, write "please" or "we will", or put "Send after <step>" above the draft.';
+
 export const SENSITIVE_DOCS_BULLET =
   '**Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.';
 

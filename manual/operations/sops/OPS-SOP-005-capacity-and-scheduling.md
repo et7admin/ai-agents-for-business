@@ -2,7 +2,7 @@
 id: OPS-SOP-005
 title: Capacity and scheduling
 department: operations
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-operations
 raci:
@@ -46,12 +46,12 @@ Every Monday morning ahead of the weekly operations review, and within one busin
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Calculate available delivery hours per person, role or crew for the next 4–8 weeks: contracted hours minus leave, public holidays, mandatory training and any fixed non-delivery management split recorded in `OPS-3` (matching [OPS-KPI-006](../kpis.md#ops-kpi-006); the 75–85% target band reserves the remaining 15–25% for admin, meetings and contingency) | operations-coordinator | A0 | Available hours table |
+| 1 | Calculate available delivery hours per person, role or crew for the next 4–8 weeks: contracted hours minus leave, public holidays, mandatory training and any fixed non-delivery management split recorded in `OPS-3` (matching [OPS-KPI-006](../kpis.md#ops-kpi-006); if `OPS-3` does not say whether a fixed split stays flat or prorates in holiday or partial-leave weeks, state the assumption and confirm with `head-of-operations`, flooring at 0 on full-week leave; the 75–85% target band reserves the remaining 15–25% for admin, meetings and contingency) | operations-coordinator | A0 | Available hours table |
 | 2 | Layer committed work (Stage 2–4 projects, recurring service jobs, maintenance windows) and tentative demand (late-stage sales pipeline, weighted or flagged separately) | operations-coordinator | A1 | Rolling capacity view |
 | 3 | Flag overloads (anyone booked above the sustainable cap), skill/certification mismatches, missing travel/setup buffers for field jobs, and idle pockets | operations-coordinator | A0 | Conflict & gap list |
 | 4 | Propose trade-offs with project managers: rebalance across qualified staff, re-sequence internal tasks, or adjust non-critical internal milestones | project-manager | A1 | Rebalanced draft schedule |
 | 5 | Where rebalancing cannot close a gap, prepare an overtime request or a subcontractor request (using an approved supplier from [OPS-SOP-002](OPS-SOP-002-supplier-onboarding-and-review.md)) with cost and margin impact | operations-coordinator | A1 | Overtime or subcontractor request |
-| 6 | Approve overtime (checking budget and working-time rules), approve subcontractor use (initiating [OPS-SOP-001](OPS-SOP-001-purchase-requests-and-ordering.md)), or decide which lower-priority work moves | head-of-operations | A0 | Human schedule & spend decision |
+| 6 | Approve overtime (checking budget and working-time rules, with `finance-manager` co-approval if unbudgeted or required by `OPS-3`), approve subcontractor use (initiating [OPS-SOP-001](OPS-SOP-001-purchase-requests-and-ordering.md)), or decide which lower-priority work moves | head-of-operations | A0 | Human schedule & spend decision |
 | 7 | Publish the confirmed weekly schedule to staff/crews and share updated start-date lead times with Sales and Customer Success | operations-coordinator | A2 | Published schedule & lead-time note |
 
 ## Decision rules

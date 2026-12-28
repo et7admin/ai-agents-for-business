@@ -2,7 +2,7 @@
 id: IT-SOP-007
 title: Phishing reports and security awareness
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: security-lead
 raci:
@@ -39,7 +39,7 @@ Make every employee a fast, confident sensor against phishing, business email co
 
 ## Scope
 **In:** user-reported suspicious emails, SMS/messaging lures (smishing), chat links, QR-code lures (quishing) and impersonation calls (vishing); safe indicator analysis; mail-filter blocking and mailbox sweep; onboarding and annual security awareness training; leadership-approved phishing simulations.
-**Out:** active compromises where someone clicked a malicious link, ran an attachment, approved an MFA prompt or entered credentials — escalate those immediately to [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md).
+**Out:** active compromises where someone replied, clicked a malicious link, scanned a QR code, ran an attachment, approved an MFA prompt or entered credentials — escalate those immediately to [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md).
 
 ## Trigger
 - **Per report:** an employee clicks the report-phishing button or forwards/reports a suspicious message or call.
@@ -52,11 +52,11 @@ Make every employee a fast, confident sensor against phishing, business email co
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Check immediately whether the reporter (or anyone else) clicked a link, scanned a QR code, opened an attachment, replied, approved an MFA push or entered credentials; if **yes**, escalate at once to [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md) | it-support-technician | A0 | Exposure check |
+| 1 | Check immediately whether the reporter (or anyone else) clicked a link, scanned a QR code, opened an attachment, replied, called back, approved an MFA push, entered credentials, or bought or sent money or codes; if **yes**, escalate at once to [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md), and if unknown, ask before recommending deletion so evidence stays preserved | it-support-technician | A0 | Exposure check |
 | 2 | Inspect the sample **safely**: read raw headers (`Authentication-Results`: SPF, DKIM, DMARC; `From` vs `Return-Path`/`Reply-To`), lookalike domains, defanged URLs (`hxxps://`) with any query-string tokens or session IDs redacted, and social-engineering cues without clicking links or opening files | it-support-technician | A0 | Safe indicator analysis |
 | 3 | Classify the report as **Confirmed malicious / BEC**, **Spam / unwanted marketing**, **Authorized simulation**, or **Legitimate** (escalate ambiguous samples to `security-lead`) | it-support-technician | A1 | Verdict recorded |
 | 4 | For confirmed malicious messages, search mail logs for other recipients, purge matching copies from inboxes and block the sender/domain/URL in the mail filter | systems-administrator | A0 | Purge & block applied (human hard stop) |
-| 5 | Reply to the reporter thanking them, stating the plain-English verdict and what to do next (delete, ignore, or safe to proceed if legitimate verified) | it-support-technician | A2 | Reporter feedback sent |
+| 5 | Reply to the reporter thanking them, stating the plain-English verdict and what to do next (delete or ignore once no interaction is confirmed, or safe to proceed if legitimate verified) | it-support-technician | A2 | Reporter feedback sent |
 | 6 | If a lure impersonates an executive, supplier or payroll/bank change across multiple staff, post a short warning with a redacted screenshot to the company chat channel | security-lead | A2 | Staff alert posted |
 
 **Security awareness training and simulations**
@@ -90,7 +90,7 @@ Make every employee a fast, confident sensor against phishing, business email co
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Anyone clicked, opened an attachment, scanned a QR code or entered credentials/MFA | Escalate immediately to [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md) | security-lead |
+| Anyone replied, clicked, opened an attachment, scanned a QR code or entered credentials/MFA | Escalate immediately to [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md) | security-lead |
 | BEC message impersonates an actual supplier or customer thread (possible vendor compromise) | Warn Finance / account owner not to pay or click; alert the external contact by phone on a known number | security-lead, finance-manager |
 | Attackers spoof our own company domain to customers | Check our SPF/DKIM/DMARC enforcement and coordinate customer guidance with Customer Success under [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md) | security-lead, head-of-it |
 | Employee repeatedly clicks simulations and skips coaching | Private, constructive 1:1 coaching with `security-lead` and `line-manager` (HR owns any formal people action) | security-lead, hr-generalist |

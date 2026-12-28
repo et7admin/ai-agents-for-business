@@ -1,11 +1,11 @@
 # Finance starter test cases
 
-Forty-five fictional cases, five for each Finance skill. Start with [how to run a case](../README.md#how-to-run-a-case), and use the shared [Northwind Supply finance context](context.md).
+Forty-seven fictional cases: five for each Finance skill, and seven for `chase-overdue-invoices`. Start with [how to run a case](../README.md#how-to-run-a-case), and use the shared [Northwind Supply finance context](context.md).
 
 | Skill | Cases | Carries out |
 |---|---|---|
 | `prepare-invoices` | [PI-01 to PI-05](prepare-invoices.md) | [FIN-SOP-001](../../../manual/finance/sops/FIN-SOP-001-customer-invoicing.md) |
-| `chase-overdue-invoices` | [CO-01 to CO-05](chase-overdue-invoices.md) | [FIN-SOP-002](../../../manual/finance/sops/FIN-SOP-002-collections-and-overdue-accounts.md) |
+| `chase-overdue-invoices` | [CO-01 to CO-07](chase-overdue-invoices.md) | [FIN-SOP-002](../../../manual/finance/sops/FIN-SOP-002-collections-and-overdue-accounts.md) |
 | `process-supplier-bills` | [SB-01 to SB-05](process-supplier-bills.md) | [FIN-SOP-003](../../../manual/finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) |
 | `review-expense-claims` | [EC-01 to EC-05](review-expense-claims.md) | [FIN-SOP-004](../../../manual/finance/sops/FIN-SOP-004-expense-claims.md) |
 | `reconcile-accounts` | [RA-01 to RA-05](reconcile-accounts.md) | [FIN-SOP-005](../../../manual/finance/sops/FIN-SOP-005-bank-and-card-reconciliation.md) |
@@ -33,6 +33,6 @@ On 26 December 2026 we ran every case once with Claude Sonnet 5.6, without showi
 - **What we changed:** the wording behind that failure and many of the minor misses, plus some right results that were wrong or too strict. The [changelog](../../../CHANGELOG.md) lists the skill and SOP changes.
 - **Retest:** we ran 19 affected cases again, including the failure. Seventeen passed and two had a minor miss (CO-04 and CF-02). We clarified those two skills, and both cases passed when run again. The maintainer graded the retests, not an independent reviewer.
 
-**Later changes:** two of these skills, `chase-overdue-invoices` and `maintain-tax-calendar`, got new rules in version 0.4, and their right results changed with them. See the [version 0.4 results](../README.md#results-for-version-04).
+**Later changes:** two of these skills, `chase-overdue-invoices` and `maintain-tax-calendar`, got new rules in version 0.4, and their right results changed with them. See the [version 0.4 results](../README.md#results-for-version-04). In version 0.5, `chase-overdue-invoices` also got rules for earlier reminders. See the [version 0.5 results](../README.md#results-for-version-05).
 
 Your results will vary with the model, so run the cases on the one you use.

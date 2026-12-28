@@ -20,7 +20,7 @@
 | [IT-KPI-012](#it-kpi-012) | Mean time to contain security incidents | lagging | minutes | lower | quarterly | `security-lead` |
 | [IT-KPI-013](#it-kpi-013) | Post-incident action completion | quality | percent | higher | quarterly | `security-lead` |
 | [IT-KPI-014](#it-kpi-014) | Quarterly access review completion | quality | percent | higher | quarterly | `security-lead` |
-| [IT-KPI-015](#it-kpi-015) | Security awareness completion | leading | percent | higher | quarterly | `security-lead` |
+| [IT-KPI-015](#it-kpi-015) | Security awareness completion | leading | percent | higher | monthly | `security-lead` |
 
 <a id="it-kpi-001"></a>
 
@@ -103,7 +103,7 @@ Share of active human accounts across the identity provider and critical standal
 - **Owner:** [`security-lead`](../00-company-foundations/roles-directory.md#security-lead)
 - **Data source:** Identity provider user export and critical SaaS admin exports
 - **Starter target:** Starting point to calibrate: 100% of admin and privileged accounts, and 99%–100% of all active user accounts
-- **Pitfalls:** Checking only the main SSO directory hides standalone tools that are not behind SSO and shared mailboxes or logins.
+- **Pitfalls:** Checking only the main SSO directory hides standalone tools that are not behind SSO and shared mailboxes or logins. Count an account with no owner until it is disabled, and say whether break-glass accounts are included.
 - **Used in:** [IT-SOP-002](sops/IT-SOP-002-access-requests-and-jml.md), [IT-SOP-008](sops/IT-SOP-008-new-software-and-vendor-review.md), [IT-SOP-009](sops/IT-SOP-009-quarterly-access-review.md)
 
 <a id="it-kpi-007"></a>
@@ -145,7 +145,7 @@ Share of in-scope endpoints and servers (without a current approved exception) p
 - **Owner:** [`systems-administrator`](../00-company-foundations/roles-directory.md#systems-administrator)
 - **Data source:** Endpoint/server patch management reports and the approved patch exception log
 - **Starter target:** Starting point to calibrate: 95% or higher within the severity target window for critical and high updates
-- **Pitfalls:** Report active exception count and powered-off/long-leave devices alongside the percentage so exception sprawl or offline spares cannot hide overdue risk; expired exceptions remain in the denominator as non-compliant.
+- **Pitfalls:** Report active exceptions, devices with no patch agent, devices offline for more than 14 days and unsupported software alongside the percentage, so they cannot hide overdue risk. All of them, and expired exceptions, count as non-compliant unless a current approved exception covers them.
 - **Used in:** [IT-SOP-004](sops/IT-SOP-004-patch-and-update-management.md)
 
 <a id="it-kpi-010"></a>
@@ -159,7 +159,7 @@ Share of scheduled backup runs across in-scope systems that complete cleanly on 
 - **Owner:** [`systems-administrator`](../00-company-foundations/roles-directory.md#systems-administrator)
 - **Data source:** Backup console job logs and daily backup alert tickets
 - **Starter target:** Starting point to calibrate: 99% or higher first-run scheduled success, with 100% of failed runs investigated and remediated within 1 business day
-- **Pitfalls:** Counting next-day manual re-runs as scheduled successes masks chronic overnight backup failures and RPO gaps; track 1-business-day failure remediation alongside first-run success, and always pair with IT-KPI-011.
+- **Pitfalls:** Counting next-day manual re-runs as scheduled successes masks chronic overnight backup failures and RPO gaps; track 1-business-day failure remediation alongside first-run success, and always pair with IT-KPI-011. A scheduled run that never reported counts as a failure. If you don't know how many were scheduled, list that system separately.
 - **Used in:** [IT-SOP-005](sops/IT-SOP-005-backup-verification-and-restore-testing.md)
 
 <a id="it-kpi-011"></a>
@@ -225,10 +225,10 @@ Share of in-scope critical systems whose quarterly user and admin access review 
 Share of active staff and contractors with system access who have completed required onboarding and annual security training on time.
 
 - **Formula:** active staff current on required security awareness training ÷ total active staff with system access × 100
-- **Unit:** percent · **Better when:** higher · **Review:** quarterly
+- **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`security-lead`](../00-company-foundations/roles-directory.md#security-lead)
 - **Data source:** Security training records and active HR/SSO roster under IT-SOP-007
 - **Starter target:** Starting point to calibrate: 95% or higher within 14 days of joining and annually thereafter
-- **Pitfalls:** Quiz completion alone does not prove habit change; review alongside real phishing-report rates from IT-SOP-007.
+- **Pitfalls:** Quiz completion alone does not prove habit change; review alongside real phishing-report rates from IT-SOP-007. Leave people still inside their 14-day window out of both numbers and list them separately.
 - **Used in:** [IT-SOP-007](sops/IT-SOP-007-phishing-and-security-awareness.md)
 

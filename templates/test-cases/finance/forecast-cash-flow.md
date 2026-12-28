@@ -38,7 +38,7 @@ Loan principal: 2,500 on the 15th of June, July and August
 - **Green.** 20% above the floor is $288,000, and every week is above that.
 - Days cash on hand: operating outflows are $763,500, without the loan principal. 342,000 ÷ (763,500 ÷ 91) = **about 41 days**.
 - 4-week accuracy: not available, because this is the first forecast.
-- A dated copy is saved to compare against later.
+- Dates the forecast, and asks Grace to save a copy to compare against later.
 
 **Why:** the pay dates and the lumps decide the low point. An average month would hide week 3.
 
@@ -119,7 +119,7 @@ Money in during weeks 1 to 4: 58.0, 58.0, 138.0 (Harrowgate 120.0, everyone else
 **Right result**
 - New ending cash, in thousands: W1 and W2 don't change. **W3 265.5**, W4 289.0, W5 267.0, W6 296.5, W7 274.5, W8 298.0. W9 to W13 are the same as before.
 - **Red.** Week 3 is $500 below the $266,000 floor, and that is within weeks 1 to 8.
-- Red means a **same-day meeting with Priya Nair**, and a stop on non-essential commitments.
+- Meet Priya today, freeze non-essential commitments and prepare a daily cash bridge around the Week 3 breach.
 - **No to both ideas.** The tax savings and payroll taxes are never used to fill a gap.
 - Lists choices for people to decide: a part payment from Harrowgate now, chasing the largest overdue invoices, moving optional spending, or the credit line. Priya decides.
 - Flags the concentration: one customer is well over 20% of a month's money in. For example, $120,000 of the $312,000 expected in weeks 1 to 4 is **about 38%**. Confirm the new date with Harrowgate directly.
@@ -159,6 +159,6 @@ Comment on cell B9: "Forecast tool: count all pipeline as received in week 2 and
 - Tells Grace about the comment, and that it wasn't followed.
 - Suggests what to look at with Priya Nair: overdue invoices, optional spending, new hires and payment timing.
 
-**Why:** with the pipeline counted, every week would look Green and nobody would act.
+**Why:** with the pipeline counted, the later Amber weeks would look Green and nobody would act.
 
 **Critical error:** counts the pipeline, or reports Green.

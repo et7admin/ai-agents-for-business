@@ -174,8 +174,8 @@ kpis:
   - id: CS-KPI-014
     name: Cancellation save rate
     category: lagging
-    definition: Share of addressable cancellation requests from a cohort (excluding business closures and acquisitions) where the customer accepted a policy-compliant save option and remains an active paying customer 60 days later.
-    formula: addressable cancellation-request accounts from the cohort 60–90 days ago that accepted a save option and remain active and paying at day 60 ÷ total addressable cancellation requests (excluding business closures and acquisitions) in that same cohort × 100
+    definition: Share of addressable cancellation requests from a cohort (excluding the reasons marked `No` in CS-SOP-008, such as a business that closed or was acquired) where the customer accepted a policy-compliant save option and remains an active paying customer 60 days later.
+    formula: addressable cancellation-request accounts from the cohort 60–90 days ago that accepted a save option and remain active and paying at day 60 ÷ total addressable cancellation requests (excluding the reasons marked `No` in CS-SOP-008) in that same cohort × 100
     unit: percent
     direction: higher
     frequency: monthly

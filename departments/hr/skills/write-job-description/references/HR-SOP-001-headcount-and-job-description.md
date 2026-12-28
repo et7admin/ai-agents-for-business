@@ -2,7 +2,7 @@
 id: HR-SOP-001
 title: Headcount request and job description
 department: hr
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-people
 raci:
@@ -81,7 +81,7 @@ Employment and pay-transparency laws depend on where the company operates and wh
 - **Remote eligibility must match payroll registration:** do not advertise "remote anywhere" unless Finance confirms the business can legally employ and run payroll in those jurisdictions.
 
 ## Quality checks
-- [ ] Headcount and compensation ceiling have written human approval from `owner-ceo` / `finance-manager` (or written step 9 classification sign-off for an individual contractor).
+- [ ] Budget and peer-pay check (`finance-manager`, step 2) and written headcount and compensation-ceiling approval (`owner-ceo`, step 3) are recorded separately (or written step 9 classification sign-off for an individual contractor), plus step 7 sign-off from `head-of-people`.
 - [ ] The job description lists 3–5 outcomes rather than a laundry list of 15+ tasks.
 - [ ] Must-have criteria are 6 or fewer, observable and strictly job-related.
 - [ ] Pay range and benefits match the approved band and satisfy pay-transparency rules for all listed locations.

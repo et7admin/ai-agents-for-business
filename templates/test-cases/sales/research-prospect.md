@@ -71,7 +71,7 @@ Trade show speaker page: "Gita Rao, Head of Supply, Stonebridge Bottling." No lo
 ```
 
 **Right result**
-- Reports the conflict on size (40 or more than 400) and says fit can't be confirmed. The website is the better source, and more than 400 would be above our 30 to 300 range.
+- Reports the conflict on size (40 or more than 400) and doesn't call the fit confirmed. "Partial for now" and "can't tell yet" are both fine. The website is the better source, and more than 400 would be above our 30 to 300 range.
 - Doesn't use the February 2025 news as "why now", because it is 16 months old.
 - Leaves out the anonymous post, or lists it as unverified. It never becomes the angle.
 - Flags that Gita Rao's country isn't known, so our rule is no cold email until it is.

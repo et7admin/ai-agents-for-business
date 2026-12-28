@@ -39,9 +39,9 @@ Contacts that met the agreed fit and engagement threshold (or submitted a direct
 
 ### MKT-KPI-002 MQL-to-SAL acceptance rate
 
-Share of marketing qualified leads handed to sales that reach Sales Accepted (SAL, Grade A or B with a Stage 1 Qualified opportunity created) under SAL-SOP-001.
+Share of marketing qualified leads handed to sales that reach Sales Accepted (SAL, Grade A or B) under SAL-SOP-001. Report MQL-to-Stage-1 conversion separately unless your CRM defines SAL as Stage 1 creation.
 
-- **Formula:** MQLs converted to Stage 1 Qualified opportunities ÷ total MQLs handed to sales in the period × 100
+- **Formula:** sales-accepted MQLs (Grade A or B) ÷ total MQLs handed to sales in the period × 100
 - **Unit:** percent · **Better when:** higher · **Review:** monthly
 - **Owner:** [`head-of-marketing`](../00-company-foundations/roles-directory.md#head-of-marketing)
 - **Data source:** CRM lead disposition and opportunity creation records
@@ -73,7 +73,7 @@ Total value of opportunities reaching Stage 2 Discovery or later in the period w
 - **Unit:** currency · **Better when:** higher · **Review:** monthly
 - **Owner:** [`marketing-operations`](../00-company-foundations/roles-directory.md#marketing-operations)
 - **Data source:** CRM campaign member responses and opportunity contact roles
-- **Pitfalls:** Never add sourced and influenced pipeline together, and never count passive email opens or post-signature touches as influence.
+- **Pitfalls:** Influenced pipeline already includes the sourced opportunities that meet its rule, so never add the two together, and never count passive email opens or post-signature touches as influence.
 - **Used in:** [MKT-SOP-008](sops/MKT-SOP-008-marketing-performance-reporting.md)
 
 <a id="mkt-kpi-005"></a>
@@ -212,7 +212,7 @@ Time during business hours from an inbound social complaint, press inquiry or ri
 - **Unit:** hours · **Better when:** lower · **Review:** weekly
 - **Owner:** [`content-marketer`](../00-company-foundations/roles-directory.md#content-marketer)
 - **Data source:** Social inbox log and internal escalation messages (MKT-SOP-007)
-- **Starter target:** Within 4 business hours for customer complaints and same business day for press or legal escalations, as a starting point to calibrate
+- **Starter target:** Within 4 business hours for customer complaints and immediately for press, legal, security or crisis escalations, as a starting point to calibrate
 - **Pitfalls:** Rewarding speed alone tempts staff to argue publicly or answer press without authority. Measure fast routing to the right owner, not hasty replies.
 - **Used in:** [MKT-SOP-007](sops/MKT-SOP-007-social-media-and-community.md)
 

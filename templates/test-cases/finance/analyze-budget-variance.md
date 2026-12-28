@@ -41,7 +41,7 @@ Setup and audit revenue: no detail.
 | Repairs and maintenance | +$3,650 | +365.0% | one-off |
 
 - YTD operating profit: **$248,350** against $235,500.
-- Asks Dana Brooks about marketing and setup revenue, and Raj Patel about hiring dates and repairs.
+- Ask Grace about the setup and audit revenue shortfall, Dana about sales timing and marketing, and Raj about warehouse hiring, repairs and any unfinished work.
 - Doesn't suggest who to hire or let go.
 
 **Why:** profit is ahead of plan mostly because two jobs are empty. Reporting that as good cost control would mislead Priya.

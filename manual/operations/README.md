@@ -37,9 +37,9 @@ Use these stages across delivery so everyone means the same thing. Map your proj
 
 | Status | Meaning | Required action |
 |---|---|---|
-| **Green** | On track for agreed scope, milestone dates and baseline hours/budget; no unmitigated blockers | Continue weekly tracking |
-| **Amber** | Milestone slipping within contingency (up to 5 business days), hours or spend trending 10–20% over baseline, or a dependency/risk needing action this week | Named recovery plan in the weekly update |
-| **Red** | Will miss an agreed customer date, exceed baseline hours/budget by more than 20%, fail an acceptance criterion, or has a blocker the project manager cannot clear | Escalate same day to `head-of-operations` (and `customer-success-manager` / `account-executive` on customer work) |
+| **Green** | On track for agreed scope and milestone dates, projected hours/spend less than 10% over baseline, and no unmitigated blockers | Continue weekly tracking |
+| **Amber** | Internal milestone slipping up to 5 business days within contingency (or more than 5 business days only if a dated recovery plan protects all agreed customer dates), hours or spend trending 10–20% over baseline, or a dependency/risk needing action this week | Named recovery plan in the weekly update |
+| **Red** | Will miss any agreed customer date (or an internal milestone slips more than 5 business days with no viable recovery plan), exceed baseline hours/budget by more than 20%, fail an acceptance criterion, or has a blocker the project manager cannot clear | Escalate same day to `head-of-operations` (and `customer-success-manager` / `account-executive` on customer work) |
 
 ## Procedures
 

@@ -40,9 +40,9 @@ Closed in v0.2:
 - [x] Agent-governance hardening (system-log audit rule, tool scoping, A3 rate caps, kill switch and [agent incidents](manual/00-company-foundations/agent-incidents.md)), step-level validator checks, issue templates, `CODEOWNERS` and `CHANGELOG.md`
 
 Next for these departments:
-- [x] [Adopting an agent](manual/00-company-foundations/adopting-agents.md): the path from idea to trusted agent (fit check, agent brief with the bar agreed in advance, test cases from real work, shadow run, go-live with a rollback trigger, named owner), with [agent brief](templates/agent-brief.md) and [test case](templates/agent-test-cases.md) templates *(unreleased)*
-- [x] [Starter test cases](templates/test-cases/README.md) for the 10 Sales skills and 9 Finance skills *(unreleased)*
-- [ ] Starter test cases for the other five departments: fictional but realistic cases with the right result and why, so a business can see the bar before building its own set from real work
+- [x] [Adopting an agent](manual/00-company-foundations/adopting-agents.md): the path from idea to trusted agent (fit check, agent brief with the bar agreed in advance, test cases from real work, shadow run, go-live with a rollback trigger, named owner), with [agent brief](templates/agent-brief.md) and [test case](templates/agent-test-cases.md) templates
+- [x] [Starter test cases](templates/test-cases/README.md) for all 66 skills: fictional but realistic, with the right result and why, so a business can see the bar before building its own set from real work
+- [x] [Chase late invoices in ten minutes](start-here/late-invoices.md): a one-page first try in a chat app for people who are new here
 - [ ] Field testing with real small businesses and iterating from practitioner feedback
 
 ## Phase 4: Remaining departments
@@ -64,7 +64,7 @@ Overlays add or override SOPs, compliance rules, KPIs and tools for an industry 
 
 ## Phase 6: Distribution
 - [x] Changelog (`CHANGELOG.md`)
-- [x] Tagged GitHub releases (`v0.1.0`, `v0.2.0`, `v0.3.0` and `v0.4.0`)
+- [x] Tagged GitHub releases (`v0.1.0`, `v0.2.0`, `v0.3.0`, `v0.4.0` and `v0.5.0`)
 - [ ] Automated release notes
 - [x] Generated relationship maps (department maps, company map at [`manual/00-company-foundations/company-map.md`](manual/00-company-foundations/company-map.md) and `graph.json`) as the starting point for the documentation site *(v0.3.0)*
 - [ ] Documentation site

@@ -2,7 +2,7 @@
 id: OPS-SOP-007
 title: Quality checks and corrective action
 department: operations
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-operations
 raci:
@@ -46,8 +46,8 @@ Every project milestone or service job reaching its pre-delivery gate ([OPS-SOP-
 | Severity | Definition | Containment & CAPA requirement |
 |---|---|---|
 | **Critical** | Safety risk, regulatory breach, suspected data exposure, or complete failure of a live customer deliverable | Contain immediately; escalate to `head-of-operations` (and IT/Legal/CS as applicable) within 1 hour; mandatory 5 Whys + verified CAPA |
-| **Major** | Deliverable fails an agreed acceptance criterion, causes customer-visible rework/delay, or repeats a prior Minor defect 3+ times | Contain within 1 business day; mandatory 5 Whys + verified CAPA |
-| **Minor** | Caught internally at a quality gate before reaching the customer, or minor cosmetic issue fixed straight away | Fix and log for trend tracking; full CAPA only if a pattern emerges |
+| **Major** | Deliverable or incoming supplier lot fails an agreed acceptance criterion or PO specification (beyond isolated pre-delivery rework), causes customer-visible rework/delay, or is a Minor defect reaching its 3rd or further occurrence | Contain within 1 business day; mandatory 5 Whys + verified CAPA |
+| **Minor** | Isolated internal rework caught at a pre-delivery gate before reaching the customer, or minor cosmetic issue fixed straight away | Fix and log for trend tracking; full CAPA only if a pattern emerges |
 
 ## Procedure
 
@@ -55,8 +55,8 @@ Every project milestone or service job reaching its pre-delivery gate ([OPS-SOP-
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 1 | Check the deliverable, job or incoming shipment item-by-item against its acceptance criteria, PO specification or service checklist (`operations-coordinator` runs incoming-goods and routine service checks; reviewed by someone other than the sole author where team size allows) | project-manager | A1 | Completed quality checklist |
-| 2 | Record Pass (clearing Stage 4 Acceptance or receipt) or Fail with specific rework items (`operations-coordinator` signs off incoming-goods checks) | project-manager | A0 | Gate sign-off or rework list |
+| 1 | Check the deliverable, job or incoming shipment item-by-item against its acceptance criteria, PO specification or service checklist (`operations-coordinator`, or the site receiver named in `business-context.md`, runs incoming-goods and routine service checks; reviewed by someone other than the sole author where team size allows) | project-manager | A1 | Completed quality checklist |
+| 2 | Record Pass (clearing Stage 4 Acceptance or receipt) or Fail with specific rework items (`operations-coordinator`, or the site receiver named in `business-context.md`, signs off incoming-goods checks) | project-manager | A0 | Gate sign-off or rework list |
 
 **Non-conformance and CAPA (when a check fails or a defect is reported)**
 
@@ -64,9 +64,9 @@ Every project milestone or service job reaching its pre-delivery gate ([OPS-SOP-
 |---|---|---|---|---|
 | 3 | Log the operational non-conformance (what, where, when, how detected, affected project/customer/supplier, severity)—route any workplace injury to [OPS-SOP-008](OPS-SOP-008-facilities-and-internal-requests.md) and any personal-data or security incident to [IT-SOP-006](../../it/sops/IT-SOP-006-security-incident-response.md) rather than a shared board | operations-coordinator | A3 | Non-conformance log entry |
 | 4 | Contain the problem immediately: quarantine defective stock, halt faulty release, or coordinate customer communication with `customer-success-manager` | project-manager | A1 | Containment recorded |
-| 5 | Run a **5-Whys** root cause analysis (below) for every Major or Critical issue—and for Minor issues that recur 3+ times—focusing on process, training, tool or supplier gaps | project-manager | A1 | Root cause summary |
-| 6 | Define **Corrective action** (fixes this instance and checks similar open items) and **Preventive action** (changes the checklist, template, supplier control or SOP via [OPS-SOP-009](OPS-SOP-009-process-improvement-and-sop-changes.md)), each with one owner and a due date | head-of-operations | A1 | Approved CAPA plan |
-| 7 | If a supplier caused the defect, send evidence to `procurement-specialist` for replacement/credit follow-up and record it against the supplier scorecard ([OPS-SOP-002](OPS-SOP-002-supplier-onboarding-and-review.md)) | operations-coordinator | A2 | Supplier quality notice |
+| 5 | Run a **5-Whys** root cause analysis (below) for every Major or Critical issue (including any Minor defect reaching its 3rd or further occurrence, which escalates to Major), focusing on process, training, tool or supplier gaps | project-manager | A1 | Root cause summary |
+| 6 | Define and approve **Corrective action** (fixes this instance and checks similar open items) and **Preventive action** (changes the checklist, template, supplier control or SOP via [OPS-SOP-009](OPS-SOP-009-process-improvement-and-sop-changes.md)), each with one owner and a due date (agent may draft; human approves) | head-of-operations | A0 | Approved CAPA plan |
+| 7 | If a supplier caused the defect, send evidence to `procurement-specialist` for replacement/credit follow-up, tell accounts payable to hold the supplier bill under [FIN-SOP-003](../../finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) until resolved, and record it against the supplier scorecard ([OPS-SOP-002](OPS-SOP-002-supplier-onboarding-and-review.md)) | operations-coordinator | A2 | Supplier quality notice |
 | 8 | Carry out the actions and, after a defined check window (e.g. 30 days or the next 3 deliveries), verify the defect has not recurred before closing the CAPA | head-of-operations | A0 | Verified CAPA closed |
 
 ## Running a useful 5 Whys
@@ -89,7 +89,7 @@ Ask "why did the process allow this?" up to five times until you reach an action
 ## Exceptions & escalation
 | Situation | What to do | Escalate to |
 |---|---|---|
-| Defect involves physical safety hazard or injury | Trigger [OPS-SOP-008](OPS-SOP-008-facilities-and-internal-requests.md) emergency/safety workflow immediately | head-of-operations, head-of-people |
+| Defect involves physical safety hazard or injury | Trigger [OPS-SOP-008](OPS-SOP-008-facilities-and-internal-requests.md) emergency/safety workflow immediately | head-of-operations, head-of-people (and any HR safety contact in `OPS-5`) |
 | Defect involves personal data or security incident | Stop spreading affected files; escalate immediately under [IT-SOP-006](../../it/sops/IT-SOP-006-security-incident-response.md) | head-of-it, legal-counsel |
 | Customer demands compensation, refund or contract exit | Acknowledge the issue empathetically without admitting legal liability or promising money; escalate | customer-success-manager, head-of-operations, legal-counsel |
 | CAPA is overdue by more than 5 business days | Review in the weekly operations meeting and reassign or unblock | head-of-operations |
@@ -98,4 +98,4 @@ Ask "why did the process allow this?" up to five times until you reach an action
 Completed quality checklists, non-conformance register, 5-Whys analyses, CAPA plans and verification evidence. Retained for at least 3 years (longer if required by customer contracts or sector rules).
 
 ## Agent notes
-[`log-quality-issue`](../../../departments/operations/skills/log-quality-issue/SKILL.md) logs operational non-conformance entries (with no injury or personal-data details) at **A3** (step 3, if `business-context.md` `OPS-A` allows), checks deliverables against checklists, suggests severity, drafts containment steps, guides a blame-free 5-Whys analysis and drafts the CAPA and verification plan (steps 1, 4–6 at **A1**, internal supplier alerts at step 7 at **A2** after approval). Passing a release gate, closing a Major/Critical CAPA, admitting legal liability, promising credits and making any HR/disciplinary judgment are human-only actions.
+[`log-quality-issue`](../../../departments/operations/skills/log-quality-issue/SKILL.md) logs operational non-conformance entries (with no injury or personal-data details) at **A3** (step 3, if `business-context.md` `OPS-A` allows), checks deliverables against checklists, suggests severity, drafts containment steps, guides a blame-free 5-Whys analysis and drafts the CAPA and verification plan (steps 1, 4–5 at **A1**, drafting step 6 for human approval at **A0**, and internal supplier alerts at step 7 at **A2** after approval). Passing a release gate, approving a CAPA plan, closing a Major/Critical CAPA, admitting legal liability, promising credits and making any HR/disciplinary judgment are human-only actions.

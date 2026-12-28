@@ -13,7 +13,7 @@
 ## FIN-2 Billing, collections and customer credits
 - **Standard payment terms and recurring billing day:** starter Net 30 if not set in section 2 (`FIN-SOP-001`)
 - **Tax registrations and invoice tax rules:** jurisdictions where registered for VAT, GST or sales tax, as confirmed with `external-accountant` (`FIN-SOP-001`, `FIN-SOP-009`)
-- **Collections cadence overrides:** if different from the `FIN-SOP-002` starter ladder (pre-due −3d; Stage 1 at 3–5d and 14d; Stage 2 at 30d and 45d; Stage 3 at 60+d)
+- **Collections cadence overrides:** if different from the `FIN-SOP-002` starter ladder (pre-due −3d; Stage 1 at 3–5d and 14d; Stage 2 at 30d and 45d; Stage 3 at 60+d, and at least 7 days between two reminders to the same customer)
 - **Credit-note and small write-off approval limits:** max amount `finance-manager` can approve before `owner-ceo` sign-off (leave blank here and keep in `FIN-R` if private; `FIN-SOP-001`, `FIN-SOP-002`)
 
 ## FIN-3 Payables, matching and expenses

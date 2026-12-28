@@ -2,7 +2,7 @@
 id: SAL-SOP-001
 title: Lead intake and qualification
 department: sales
-version: 0.3.0
+version: 0.3.1
 status: active
 owner: sales-manager
 raci:
@@ -63,7 +63,7 @@ A lead record is created, or a message arrives that could be from a potential bu
 **Fit** (from the ICP in `business-context.md`): compare industry, company size, geography and the contact's role.
 - **Strong:** matches on all four, no disqualifiers.
 - **Partial:** matches on two or three, or the contact isn't a buyer but can reach one.
-- **None:** fails a disqualifier, or matches on one or fewer.
+- **None:** fails a disqualifier, or enough is known to see that it matches on one or fewer. If a missing fact could change the grade, hold it or mark it provisional.
 
 **Need** (from the lead's message, behavior and research):
 - **Clear:** states a problem we solve, a project, or a timeline.

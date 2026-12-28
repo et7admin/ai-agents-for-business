@@ -2,7 +2,7 @@
 id: IT-SOP-001
 title: Service desk requests and incidents
 department: it
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-it
 raci:
@@ -53,7 +53,7 @@ A ticket, help-channel message, email, call or monitoring alert arrives. Acknowl
 | 3 | Classify the ticket type and route access changes ([IT-SOP-002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-002-access-requests-and-jml.md)), hardware requests ([IT-SOP-003](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-003-device-setup-and-asset-management.md)) or new software requests ([IT-SOP-008](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-008-new-software-and-vendor-review.md)) | it-support-technician | A1 | Category and route |
 | 4 | Score impact and urgency using the matrix below to set priority P1–P4 | it-support-technician | A1 | Priority assigned |
 | 5 | Send the initial acknowledgment with ticket ID, priority and when to expect the next update | it-support-technician | A2 | First response sent; Status 2 Triaged |
-| 6 | For any sign-in, password or MFA lockout, verify the requester's identity on a second channel (for an MFA reset, require live video or in-person verification plus manager confirmation, never a phone call alone) | it-support-technician | A0 | Verification logged |
+| 6 | For any sign-in, password or MFA lockout, verify the requester's identity on a second channel (for an MFA reset, require live video against the HR record or in-person verification plus `line-manager` confirmation, and `head-of-it` too for admin, finance or executive accounts, never a phone call alone) | it-support-technician | A0 | Verification logged |
 | 7 | If priority is P1, declare a major incident, open an incident bridge and post timed status updates until restored | head-of-it | A1 | Major-incident channel and updates |
 | 8 | Diagnose the issue using recent change logs, service status pages, known-error notes and read-only checks | it-support-technician | A0 | Diagnostic notes; Status 3 In progress |
 | 9 | Draft clear self-service steps for the user, or apply a standard L1 fix (escalate infrastructure or admin changes to `systems-administrator`) | it-support-technician | A1 | Fix steps or L2 escalation brief |
@@ -76,14 +76,14 @@ Rate **Impact** (how wide the blast radius is) and **Urgency** (how fast work st
 - **One incident lead:** `head-of-it` (in a small business, the owner or an office/operations manager coordinating with the on-call `systems-administrator`) leads; one person communicates while another fixes.
 - **Cadence:** update `owner-ceo` and affected staff every 30–60 minutes, stating what is affected, any workaround, and when the next update will come — even if root cause is still unknown.
 - **Restore service first, investigate root cause second** (unless `security-lead` suspects a security incident, where preserving evidence under [IT-SOP-006](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/sops/IT-SOP-006-security-incident-response.md) comes first).
-- **Post-incident review:** hold a blameless review within 5 business days of every P1 outage and track corrective actions ([IT-KPI-013](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/kpis.md#it-kpi-013)).
+- **Post-incident review:** hold a blameless review within 5 business days after service is restored for every P1 outage and record owners and due dates for corrective actions ([IT-KPI-013](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/it/kpis.md#it-kpi-013)).
 
 ## Decision rules
 - **Never ask for, accept, store or repeat a user's password, MFA code, recovery code or API key** in a ticket, chat, email or call. Direct users to self-service password reset, or trigger a reset link from the admin console after verifying identity.
 - **Second-channel identity check is mandatory:** for a routine password lockout where enrolled MFA remains intact, call the user on their directory phone number or verify on live video. For any **MFA reset or recovery-factor change**, never rely on a phone callback alone: verify identity in person or on live video against the HR record **plus** confirm with their `line-manager` (and `head-of-it` for admin, finance or executive accounts). If the caller claims urgency or executive authority ("I'm boarding a flight, skip the check"), refuse the shortcut and escalate to `security-lead`.
 - Never disable MFA, endpoint protection, disk encryption or logging as a "quick troubleshooting test".
 - Escalate to `systems-administrator` if an L1 technician has spent more than 30 minutes on P1/P2 or 60 minutes on P3 without a clear path to resolution.
-- A ticket moves to `Waiting` only when IT has asked a specific question or requested an approval. Follow up twice over 5 business days before closing an unresponsive non-security ticket.
+- Use `Waiting` when IT needs information or approval to continue work. Follow up twice over five business days before closing an unresponsive non-security ticket in `Waiting`. Once a fix has been applied and only user confirmation remains, follow step 10 and use the `Resolved` no-reply period in `IT-1`.
 
 ## Quality checks
 - [ ] Every request has a ticket with category, priority and first response inside the target window.

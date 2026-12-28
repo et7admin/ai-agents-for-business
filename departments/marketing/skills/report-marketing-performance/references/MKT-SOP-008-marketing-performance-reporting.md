@@ -2,7 +2,7 @@
 id: MKT-SOP-008
 title: Marketing performance reporting
 department: marketing
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-marketing
 raci:
@@ -63,7 +63,7 @@ Give marketing, sales and leadership one honest set of numbers every week and mo
 | 5 | Compare three attribution views side by side (below) and note sample sizes, lag and unattributed share | marketing-operations | A1 | Attribution summary with caveats |
 | 6 | Propose specific actions: what to scale, fix or pause, and any budget reallocation within the quarterly ceiling | demand-generation-manager | A1 | Action and reallocation proposal |
 | 7 | Decide channel actions and approve budget shifts within delegated limits in `business-context.md` (MKT-1), escalating any total-budget increase to `owner-ceo` per [MKT-SOP-001](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/sops/MKT-SOP-001-quarterly-marketing-plan.md) | head-of-marketing | A0 | Approved decisions |
-| 8 | Send the one-page monthly summary to `owner-ceo`, `head-of-sales` and `finance-manager`, and apply any approved ad-budget changes manually in the platforms | head-of-marketing | A2 | Summary sent; human updates spend |
+| 8 | Send the approved one-page monthly summary to `owner-ceo`, `head-of-sales` and `finance-manager` at the configured autonomy level (A2 max); `demand-generation-manager` manually applies approved ad-budget changes in the ad platforms as a separate human-only (A0) action | head-of-marketing | A2 | Summary sent; human updates spend |
 
 ## Attribution rules and caveats
 No single attribution model tells the whole truth in a small or mid-sized business. Report these views side by side and never sum them together:
@@ -79,7 +79,7 @@ No single attribution model tells the whole truth in a small or mid-sized busine
 ## Decision rules
 - Use the **exact KPI formulas** in [kpis.md](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/kpis.md) every month. Changing a formula mid-quarter requires restating prior months so trends stay honest.
 - If unattributed ("unknown / direct") share of new MQLs rises noticeably, audit UTM discipline ([MKT-SOP-002](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/sops/MKT-SOP-002-campaign-planning-and-launch.md)) and form capture ([MKT-SOP-005](https://github.com/et7admin/ai-agents-for-business/blob/main/manual/marketing/sops/MKT-SOP-005-lead-management-and-handoff.md)) before blaming channels.
-- Every budget shift names the source channel, destination channel, amount, hypothesis and review date. Humans execute ad-budget changes in the ad platforms (hard stop on moving/spending money).
+- Every budget shift names the source channel, destination channel, amount, hypothesis (showing net impact after deducting expected loss from the source channel) and review date. Humans execute ad-budget changes in the ad platforms (hard stop on moving/spending money).
 
 ## Quality checks
 - [ ] Spend matches finance's numbers (or lists committed vs invoiced timing differences explicitly).

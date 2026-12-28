@@ -49,7 +49,7 @@ Security incidents ([IT-SOP-006](sops/IT-SOP-006-security-incident-response.md))
 
 | Priority | Definition | Starter first response* | Starter resolution target* |
 |---|---|---|---|
-| **P1 Critical** | Company-wide or customer-facing outage, active security incident, or urgent leaver lockout | 15 minutes | 4 hours (containment within 1 hour for security) |
+| **P1 Critical** | Company-wide or customer-facing outage, active security incident, or urgent leaver lockout | 15 minutes | 4 hours (security incidents use S1-S4 in IT-SOP-006; S1/S2 target 1-hour containment in covered hours) |
 | **P2 High** | Multiple people or a time-critical business function blocked with no workaround | 1 business hour | 8 business hours |
 | **P3 Medium** | One person impaired, or a broader issue with a workable temporary bypass | 4 business hours | 2 business days |
 | **P4 Low** | Routine request, how-to question, scheduled setup or minor annoyance | 1 business day | 5 business days |

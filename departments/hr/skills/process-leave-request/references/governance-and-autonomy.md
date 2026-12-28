@@ -70,7 +70,8 @@ Agents read untrusted content all the time: inbound emails, website forms, CRM n
 ## Tool scoping
 
 - Give each agent the **fewest connectors** and the **narrowest account permissions** its skills need (for example read-only billing access for support, and never a super-admin login for everyday work).
-- Where your platform supports a per-skill tool allow-list (such as the Agent Skills `allowed-tools` frontmatter field, or the platform's own connector settings), use it so read-only and draft-only skills (`A0` and `A1`) cannot call write or send tools even if untrusted content tries to trick them.
+- **The account's own permissions are the lock.** Sign in to each connector with an account that can only read, or only draft, so an agent that is tricked still can't send, pay or delete. Then switch off the write and send tools in your platform's connector settings, where it has them.
+- **Don't use the Agent Skills `allowed-tools` field as a lock.** It does the opposite: it lets a skill use the listed tools *without asking you*. To take tools away, use a field that denies them, such as `disallowed-tools` for a skill or `disallowedTools` for a subagent in Claude Code. Check your own tool's documentation first.
 
 ## Rate limits for A3
 

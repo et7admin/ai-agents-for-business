@@ -18,7 +18,19 @@ import {
 export const DEFAULT_HOST = '127.0.0.1';
 export const DEFAULT_PORT = 3333;
 export const DEFAULT_PATH = '/mcp';
-export const DEFAULT_MAX_BODY_BYTES = 1024 * 1024; // 1 MiB
+export const DEFAULT_MAX_BODY_BYTES = 64 * 1024; // 64 KiB: a real request is a few hundred bytes
+// Together with the body limit, these keep the worst case at about 32 MiB of waiting requests, so many
+// large or slow requests can't use up the memory of a small machine.
+export const DEFAULT_LIMITS = Object.freeze({
+  maxConnections: 512,
+  headersTimeoutMs: 10_000,
+  requestTimeoutMs: 15_000, // the whole request must arrive within this time
+  idleTimeoutMs: 30_000, // a connection that neither sends nor reads is closed
+  keepAliveTimeoutMs: 20_000,
+  checkEveryMs: 2_000, // how often Node looks for requests that are too slow
+});
+// An oversized body is thrown away up to this many times the limit, so the client can still read the 413.
+const DISCARD_FACTOR = 16;
 export const HEALTH_PATH = '/healthz';
 
 // Earlier Streamable HTTP revisions that carry MCP-Protocol-Version without 2026-07-28 headers/_meta.
@@ -138,38 +150,34 @@ function sendJson(res, statusCode, payload, extraHeaders = {}) {
 
 function readRequestBody(req, maxBodyBytes) {
   return new Promise((resolveBody) => {
-    const chunks = [];
+    let body = Buffer.alloc(0); // grows by doubling, so thousands of tiny chunks don't each keep an object
     let totalBytes = 0;
-    let settled = false;
-    let tooLarge = false;
-
-    req.on('data', (chunk) => {
+    const finish = (result) => {
+      req.removeListener('data', onData);
+      body = null;
+      resolveBody(result);
+    };
+    const onData = (chunk) => {
+      const start = totalBytes;
       totalBytes += chunk.length;
       if (totalBytes > maxBodyBytes) {
-        if (!tooLarge) {
-          tooLarge = true;
-          chunks.length = 0;
-        }
+        body = null;
+        if (totalBytes > maxBodyBytes * DISCARD_FACTOR) finish({ ok: false, reason: 'too_large' });
         return;
       }
-      chunks.push(chunk);
-    });
-
-    req.on('end', () => {
-      if (settled) return;
-      settled = true;
-      if (tooLarge) {
-        resolveBody({ ok: false, reason: 'too_large' });
-      } else {
-        resolveBody({ ok: true, body: Buffer.concat(chunks) });
+      if (totalBytes > body.length) {
+        const grown = Buffer.allocUnsafeSlow(Math.min(maxBodyBytes, Math.max(totalBytes, body.length * 2, 1024)));
+        body.copy(grown, 0, 0, start);
+        body = grown;
       }
-    });
-
-    req.on('error', () => {
-      if (settled) return;
-      settled = true;
-      resolveBody({ ok: false, reason: 'error' });
-    });
+      chunk.copy(body, start);
+    };
+    req.on('data', onData);
+    req.once('end', () =>
+      finish(totalBytes > maxBodyBytes ? { ok: false, reason: 'too_large' } : { ok: true, body: body?.subarray(0, totalBytes) }),
+    );
+    req.once('error', () => finish({ ok: false, reason: 'error' }));
+    req.once('close', () => finish({ ok: false, reason: 'error' }));
   });
 }
 
@@ -185,6 +193,7 @@ export function createHttpServer({
   handler = null,
   path = DEFAULT_PATH,
   maxBodyBytes = DEFAULT_MAX_BODY_BYTES,
+  limits = {},
   allowedOrigins = null,
   handlerOptions = {},
 } = {}) {
@@ -198,7 +207,7 @@ export function createHttpServer({
           ? parseAllowedOrigins(allowedOrigins)
           : null;
 
-  const server = createServer(async (req, res) => {
+  const handleRequest = async (req, res) => {
     // 1. Validate Origin header on every incoming request to prevent DNS rebinding.
     if (!isAllowedOrigin(req.headers.origin, originAllowlist)) {
       sendJson(res, 403, makeErrorResponse(undefined, ERROR_CODES.INVALID_REQUEST, 'Forbidden origin'));
@@ -438,7 +447,27 @@ export function createHttpServer({
     // 11. Dispatch to core protocol handler.
     const outcome = activeHandler.handleMessageWithStatus(msg, { legacy: false });
     sendJson(res, outcome.httpStatus, outcome.response);
-  });
+  };
+
+  const active = { ...DEFAULT_LIMITS, ...limits };
+  const server = createServer(
+    {
+      requestTimeout: active.requestTimeoutMs,
+      headersTimeout: Math.min(active.headersTimeoutMs, active.requestTimeoutMs),
+      keepAliveTimeout: active.keepAliveTimeoutMs,
+      connectionsCheckingInterval: active.checkEveryMs,
+    },
+    (req, res) => {
+      handleRequest(req, res).catch((err) => {
+        // One bad request must never stop the service. The details stay in the log.
+        process.stderr.write(`skills-mcp request failed: ${err instanceof Error ? err.message : String(err)}\n`);
+        if (res.headersSent) res.destroy();
+        else sendJson(res, 500, makeErrorResponse(undefined, ERROR_CODES.INTERNAL_ERROR, 'Internal error'), { Connection: 'close' });
+      });
+    },
+  );
+  server.maxConnections = active.maxConnections;
+  server.setTimeout(active.idleTimeoutMs);
 
   return server;
 }

@@ -2,7 +2,7 @@
 id: OPS-SOP-006
 title: Inventory and reordering
 department: operations
-version: 0.2.0
+version: 0.3.0
 status: active
 owner: head-of-operations
 raci:
@@ -27,7 +27,7 @@ skills: [check-reorder-levels]
 related_sops: [OPS-SOP-001, OPS-SOP-002, OPS-SOP-007, FIN-SOP-006]
 max_autonomy: A2
 review_cycle: quarterly
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-28
 ---
 
 # OPS-SOP-006 Inventory and reordering
@@ -53,7 +53,10 @@ Classify active SKUs at least twice a year by annual usage value or operational 
 ## Reorder formulas
 - **Available stock** = `On hand − Reserved for jobs/orders` (excludes unreceived open POs; hits a stock-out when `≤ 0`, tracked in [OPS-KPI-010](../kpis.md#ops-kpi-010))
 - **Inventory position** = `Available stock + On open approved PO` (compared against the reorder point so open POs are not ordered twice)
-- **Reorder point** = `(Average daily usage × Supplier lead time in days) + Safety stock`
+- **Reorder point** = `Average daily usage × (Supplier lead time + Days between checks) + Safety stock`
+  - **Days between checks** is 7 for a weekly check and 1 for a daily one. An item just above its reorder point waits until the next check, so the stock has to last that long too.
+  - Count usage and both numbers of days the same way: all in calendar days, or all in working days.
+  - Example: 12 a day, 7 days' lead time, a weekly check and 30 safety stock give `12 × (7 + 7) + 30 = 198`. Without the days between checks it would be 114, and the shelf could be empty before the delivery comes.
 
 Set **safety stock** higher for Class A items and suppliers with variable lead times. Recalculate reorder points quarterly or when demand shifts noticeably (`OPS-4`).
 
@@ -64,16 +67,16 @@ Set **safety stock** higher for Class A items and suppliers with variable lead t
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
 | 1 | Compare available stock (for stock-outs) and inventory position (for reorders) against reorder points across active SKUs, factoring in upcoming project or seasonal demand | operations-coordinator | A0 | Reorder report |
-| 2 | Draft a purchase request under [OPS-SOP-001](OPS-SOP-001-purchase-requests-and-ordering.md) for every SKU whose inventory position is at or below its reorder point, respecting minimum order quantities and pack sizes | procurement-specialist | A1 | Draft purchase request(s) |
+| 2 | Draft a purchase request under [OPS-SOP-001](OPS-SOP-001-purchase-requests-and-ordering.md) for every SKU whose inventory position is at or below its reorder point, using the confirmed replenishment target, minimum order quantity and pack size (if no target is set, propose a provisional quantity with its basis or ask before ordering) | procurement-specialist | A1 | Draft purchase request(s) |
 | 3 | If an active SKU hits a stock-out (`Available stock ≤ 0`) or threatens a committed job, check substitutes/other locations, ask `procurement-specialist` for expedited supplier options, and alert affected `project-manager` or `customer-success-manager` the same day | operations-coordinator | A2 | Stock-out alert & options |
 
 **Cycle counting and adjustments**
 
 | # | Step | Role | Autonomy | Output |
 |---|---|---|---|---|
-| 4 | Generate a **blind** cycle count sheet (SKU, location and unit of measure—*without* printing system quantity) for the items due this period | operations-coordinator | A1 | Blind count sheet |
+| 4 | Generate a **blind** cycle count sheet (SKU, location and unit of measure, *without* printing system quantity) for the items due this period, using an automated export or someone other than the physical counter so the counter does not see system quantities | operations-coordinator | A1 | Blind count sheet |
 | 5 | Count the physical stock while movements in that bin are paused, and record exact quantities | operations-coordinator | A0 | Completed count sheet |
-| 6 | Compare physical counts with system quantities; trigger an independent recount by a second person (or second pass) for any variance outside tolerance | operations-coordinator | A0 | Variance report |
+| 6 | Compare physical counts with system quantities; for any variance outside tolerance, have a different person recount the bin independently before any adjustment | operations-coordinator | A0 | Variance report |
 | 7 | Investigate confirmed variances (unlogged job usage, receiving error, damage, shrinkage) and log damaged/defective stock under [OPS-SOP-007](OPS-SOP-007-quality-and-corrective-action.md) | operations-coordinator | A1 | Root-cause & write-off request |
 | 8 | Approve stock adjustments and any damaged/obsolete write-off (human decision; co-approved by `finance-manager` above the write-off threshold in `OPS-4`) | head-of-operations | A0 | Signed-off adjustment approval |
 | 9 | Post the approved adjustment entry in the stock ledger (never delete historical records) and send the approved write-off summary to `finance-manager` for the month-end close ([FIN-SOP-006](../../finance/sops/FIN-SOP-006-month-end-close.md)) | operations-coordinator | A0 | Ledger reconciled |
@@ -81,7 +84,7 @@ Set **safety stock** higher for Class A items and suppliers with variable lead t
 ## Decision rules
 - **Never order automatically:** crossing a reorder point creates a draft purchase request for [OPS-SOP-001](OPS-SOP-001-purchase-requests-and-ordering.md); a human approves spend and places the order.
 - **Blind counts are mandatory:** counters must count what is on the shelf, not confirm a number printed on paper.
-- **Separation of count and write-off:** the person who counted a bin may not approve writing off missing stock from it.
+- **Separation of count and write-off:** the person who counted a bin may not approve writing off missing stock from it. If `head-of-operations` counted the bin, route that approval to the alternate approver named in `OPS-4` or ask `finance-manager` to identify an authorized independent replacement for `head-of-operations`. `finance-manager` must still co-approve every write-off above the `OPS-4` threshold.
 - **Dead and expiring stock:** review items with zero movement in 180+ days (or approaching shelf-life expiry) quarterly with `head-of-operations` and `finance-manager` before reordering similar SKUs.
 
 ## Quality checks

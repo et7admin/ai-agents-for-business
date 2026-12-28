@@ -2,7 +2,7 @@
 id: MKT-SOP-001
 title: Quarterly marketing plan and budget
 department: marketing
-version: 0.2.0
+version: 0.2.1
 status: active
 owner: head-of-marketing
 raci:
@@ -63,14 +63,14 @@ Work backward from the revenue marketing must help close, accounting for sales c
 1. **Marketing-sourced closed-won target** = total new-business target × agreed marketing-sourced share.
 2. **Stage 2+ pipeline target** ([MKT-KPI-003](../kpis.md#mkt-kpi-003)) = closed-won target ÷ historical win rate ([SAL-KPI-004](../../sales/kpis.md#sal-kpi-004)).
 3. **Stage 1 Qualified opportunities needed** = Stage 2+ pipeline target ÷ average deal size ([SAL-KPI-005](../../sales/kpis.md#sal-kpi-005)) ÷ Stage-1-to-Stage-2 progression rate (Stage 2+ entries ÷ Stage 1 created).
-4. **MQL target** ([MKT-KPI-001](../kpis.md#mkt-kpi-001)) = Stage 1 opportunities needed ÷ MQL-to-SAL acceptance rate ([MKT-KPI-002](../kpis.md#mkt-kpi-002)).
+4. **MQL target** ([MKT-KPI-001](../kpis.md#mkt-kpi-001)) = Stage 1 opportunities needed ÷ MQL-to-Stage-1 conversion rate (using MQL-to-SAL acceptance rate, [MKT-KPI-002](../kpis.md#mkt-kpi-002), only when SAL and Stage 1 creation are defined as equivalent).
 
 When sales cycles exceed 45 days, separate **pipeline created this quarter** (closes next quarter) from **air-cover and acceleration for open pipeline** closing this quarter.
 
 ## Decision rules
 - If the business has fewer than 30 closed deals of history, mark conversion rates as **assumptions to calibrate** and review them at week 6 of the quarter—never invent industry benchmarks to justify spend.
 - Keep unproven experiments to a bounded share of program budget (for example 10–20%, set in `business-context.md`, MKT-1) until a channel proves it can produce Stage 1 opportunities.
-- No paid media spend begins until `owner-ceo` approves the budget in writing (step 8), and any contract is signed by an authorized person (never by an agent). Any new agency, subcontractor or paid/free software or AI tool follows the single purchasing path: purchase request and spend approval under [OPS-SOP-001](../../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) → security, privacy and AI review under [IT-SOP-008](../../it/sops/IT-SOP-008-new-software-and-vendor-review.md) whenever software or company/customer data is involved → supplier onboarding and pre-renewal review under [OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md) → bill matching and payment under [FIN-SOP-003](../../finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) (with [IT-SOP-008](../../it/sops/IT-SOP-008-new-software-and-vendor-review.md) data tiers governing security review and [OPS-SOP-001](../../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) spend tiers governing commercial approval).
+- No paid media spend begins until `owner-ceo` approves the budget in writing (step 8), and any contract is signed by an authorized person (never by an agent). Any new agency, subcontractor or paid/free software or AI tool must clear security, privacy and AI review under [IT-SOP-008](../../it/sops/IT-SOP-008-new-software-and-vendor-review.md) whenever software or company/customer data is involved and purchase request and spend approval under [OPS-SOP-001](../../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) (when paid) before signup, purchase or data upload (following any order set in `business-context.md`), followed by supplier onboarding and pre-renewal review under [OPS-SOP-002](../../operations/sops/OPS-SOP-002-supplier-onboarding-and-review.md) and bill matching and payment under [FIN-SOP-003](../../finance/sops/FIN-SOP-003-supplier-bills-and-payment-runs.md) (with [IT-SOP-008](../../it/sops/IT-SOP-008-new-software-and-vendor-review.md) data tiers governing security review and [OPS-SOP-001](../../operations/sops/OPS-SOP-001-purchase-requests-and-ordering.md) spend tiers governing commercial approval).
 - Shifting spend *between* approved channels during the quarter is allowed within the delegated limit in `business-context.md` (MKT-1); increasing the total quarterly spend ceiling always goes back to `owner-ceo`.
 
 ## Quality checks

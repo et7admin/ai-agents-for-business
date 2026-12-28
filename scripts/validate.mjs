@@ -6,11 +6,12 @@ import { existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, basename, sep } from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {
-  ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, PACK_SAFETY_RULES, DEPT_BY_CODE, SENSITIVE_DOCS_BULLET,
+  ROOT, AUTONOMY, PACK_INSTRUCTIONS_LIMIT, PACK_SAFETY_RULES, DEPT_BY_CODE, HONEST_STATUS_BULLET, SENSITIVE_DOCS_BULLET,
   rel, read, readJson, walk, isDir, listDirs, departments, loadRoles, loadSops,
   loadKpis, loadSkills, loadAgents, skillSops, parseHardStops, autonomyRank,
   anchorsOf, linksOf, isExternal, procedureSteps,
 } from './lib.mjs';
+import { allSkills, changedParts, hasGraderNote } from './trials.mjs';
 
 // While department jobs run in parallel, checks that depend on their edits emit warnings.
 // Flip to false after merging all department branches so these checks become errors.
@@ -391,11 +392,24 @@ for (const dept of depts) {
     }
     // Skills that can act (A2+) must say who answers a connector's own confirmation (MCP elicitation).
     const guardrails = sk.body.split(/\n## Guardrails\n/)[1]?.split(/\n## /)[0] ?? '';
+    if (autonomyRank(sk.data.metadata?.autonomy) >= 2 && !sk.body.split('\n').some((l) => /\bA[23]\b/.test(l) && /-A`|business-context/.test(l))) {
+      err(f, 'skills at A2 or above must say that the business has to allow it first, e.g. "**A2**, only if `business-context.md` (`HR-A`) allows it"');
+    }
     if (autonomyRank(sk.data.metadata?.autonomy) >= 2 && !guardrails.includes('**Approvals:**')) {
       err(f, 'skills at A2 or above need an "**Approvals:**" bullet in Guardrails (see docs/authoring-guide.md)');
     }
     // Skills with "documents" capability must include the exact Sensitive documents bullet (Contract C-4).
     const caps = String(sk.data.metadata?.capabilities ?? '').split(',').map((c) => c.trim()).filter(Boolean);
+    // A yes in the chat never raises the level by itself: the business raises it in its settings first (governance-and-autonomy.md).
+    const RAISED_LEVEL = /\b(?:is|are) \*\*A[23]\*\*/;
+    for (const sentence of sk.body.split(/(?<=[.;])\s|\n/)) {
+      if (RAISED_LEVEL.test(sentence) && !/-A`|business-context/.test(sentence)) {
+        err(f, `says an action "is **A2**" or "**A3**" without saying that business-context.md must allow it: "${sentence.trim().slice(0, 90)}…"`);
+      }
+    }
+    if (!guardrails.includes(HONEST_STATUS_BULLET)) {
+      err(f, 'the "## Guardrails" section must include the shared rule HONEST_STATUS_BULLET (scripts/lib.mjs), word for word');
+    }
     if (caps.includes('documents') && !guardrails.includes(SENSITIVE_DOCS_BULLET)) {
       gated('sensitive-docs', f, 'skills with "documents" capability need the exact "**Sensitive documents:**" bullet in Guardrails');
     }
@@ -546,7 +560,15 @@ for (const f of mdFiles) {
   }
 }
 
+for (const d of depts) {
+  const f = join(ROOT, 'templates', 'test-cases', d, 'context.md');
+  if (existsSync(f) && hasGraderNote(read(f))) err(f, 'holds a note about grading, which the agent would read; move it to the README of the same folder');
+}
+
 // ---------- Report ----------
+for (const s of allSkills()) {
+  if (s.status === 'changed') warn(join(ROOT, 'departments', s.dept, 'skills', s.name, 'SKILL.md'), `its ${changedParts(s.trial, s).join(' and ')} changed since it was last tried; run its practice cases again (templates/test-cases/README.md)`);
+}
 for (const w of warnings) console.warn(`warning  ${w}`);
 for (const e of errors) console.error(`error    ${e}`);
 const counts = depts.map((d) => `${d}: ${perDept[d].sops.length} SOPs, ${perDept[d].skills.length} skills, ${perDept[d].agents.length} agents, ${perDept[d].kpis?.data?.kpis?.length ?? 0} KPIs`);

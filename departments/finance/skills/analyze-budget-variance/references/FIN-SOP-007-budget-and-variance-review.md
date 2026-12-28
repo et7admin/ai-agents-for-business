@@ -2,7 +2,7 @@
 id: FIN-SOP-007
 title: Budget and monthly variance review
 department: finance
-version: 0.2.1
+version: 0.2.2
 status: active
 owner: finance-manager
 raci:
@@ -60,7 +60,7 @@ Give the business a clear financial plan for the year and check every month wher
 |---|---|---|---|---|
 | 3 | Load locked monthly and year-to-date actuals against the approved budget (and latest reforecast) by GL line and department | finance-manager | A0 | BvA table |
 | 4 | Flag every line breaching the materiality threshold below, and pull the underlying ledger transactions that drove it | finance-manager | A0 | Material variance list |
-| 5 | Classify each variance by root cause (**timing**, **volume**, **price/rate**, **unbudgeted one-off** or **coding error**) and send targeted questions to budget owners (`line-manager`, `head-of-operations`, `account-executive`) | finance-manager | A1 | Owner variance queries |
+| 5 | Classify each variance by root cause (**timing**, **volume**, **price/rate**, **unbudgeted one-off** or **coding error**) and send targeted questions to each affected line's budget owner in `business-context.md` (`line-manager`, `head-of-operations`, `account-executive` or `finance-manager`) | finance-manager | A1 | Owner variance queries |
 | 6 | Explain operational drivers for each flagged line and propose a corrective action when a variance is permanent and adverse | line-manager | A0 | Owner explanations and actions |
 | 7 | Compile the variance pack: executive summary, bridge from budgeted to actual profit, material variances with owner notes, and full-year outlook | finance-manager | A1 | Monthly variance report |
 | 8 | Review the report in the monthly business review, agree spend or revenue trade-offs, and approve any quarterly reforecast | owner-ceo | A0 | Agreed actions; approved reforecast |

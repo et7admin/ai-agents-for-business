@@ -7,7 +7,7 @@ metadata:
   sop_steps: "FIN-SOP-008: 1-7"
   department: finance
   autonomy: A1
-  version: 0.2.0
+  version: 0.2.1
   capabilities: accounting, payments, payroll, crm, documents, chat
 ---
 
@@ -28,14 +28,16 @@ Carries out **FIN-SOP-008 Cash flow forecast**: [references/FIN-SOP-008-cash-flo
 ## Steps
 1. **Check prior-week & 4-week accuracy.** Compare last week's projected inflows/outflows against actual bank movements, and compute 4-week ending-cash accuracy (`FIN-KPI-012`: (1 − |actual ending cash − ending cash forecast 4 weeks earlier| ÷ |actual ending cash|) × 100, starter target 90% or higher; when ending cash is zero, negative or swept near zero, report accuracy separately on 4-week gross receipts and gross disbursements) when a 4-week-old snapshot exists. If customers are slipping, name them and propose a longer collection lag for each.
 2. **Verify opening cash.** Start Week 1 with unrestricted reconciled cash only. List restricted deposits, separate ring-fenced tax-trust accounts and undrawn credit lines separately below the table (keep collected indirect tax held inside operating accounts in opening cash when its remittance is scheduled in `- Tax filings (SOP-009)` outflows so it isn't deducted twice).
-3. **Schedule 13 weeks of cash inflows.** Place open AR into realistic payment weeks based on each customer's actual payment habits (excluding **Disputed** invoices). Keep unclosed pipeline out of Weeks 1–8; show collection-lagged **Commit** sales on a separate visible line.
-4. **Schedule 13 weeks of cash outflows.** Anchor non-negotiable dates first (payroll, payroll taxes, sales tax/VAT/corporate tax from `FIN-SOP-009`, rent, debt), then scheduled AP runs and recurring vendor spend. Separate operating outflows from debt principal and one-off capital spend so `FIN-KPI-013` is clean. Flag any single customer receipt >20% of a month's inflows as concentration risk.
+3. **Schedule 13 weeks of cash inflows.** Place open AR into realistic payment weeks based on each customer's actual payment habits (excluding **Disputed** invoices), and total each week's receipts. Keep unclosed pipeline out of Weeks 1–8; show collection-lagged **Commit** sales on a separate visible line, marked as expected rather than signed or invoiced.
+4. **Schedule 13 weeks of cash outflows.** Anchor non-negotiable dates first (payroll, payroll taxes, sales tax/VAT/corporate tax from `FIN-SOP-009`, rent, debt), then scheduled AP runs and recurring vendor spend. Separate operating outflows (payroll, tax filings, AP, rent and cards) from debt principal and one-off capital spend so `FIN-KPI-013` is clean. Flag any single customer receipt >20% of a month's inflows as concentration risk.
 5. **Compute weekly balances, trough & KPIs.** Calculate weekly net flow, ending cash, lowest trough week, **Days cash on hand** (`FIN-KPI-013`: opening unrestricted cash ÷ (13-week operating outflows ÷ 91)), and assign the alert tier from `FIN-SOP-008`: **Green** (`>20% above` reserve floor in all 13 weeks), **Amber** (`0–20% above` floor in Weeks 1–13, or below floor in Weeks 9–13), or **Red** (below floor in Weeks 1–8, or any risk of missing payroll or statutory tax in any week).
-6. **Draft leadership summary & scenario options.** Summarize the 13-week outlook in 5–6 plain sentences, return a date-stamped snapshot table to archive, and (if Amber/Red or evaluating a spend decision) list concrete human levers for `owner-ceo` to review.
+6. **Draft leadership summary & scenario options.** Summarize the 13-week outlook in 5–6 plain sentences, return a date-stamped snapshot table to archive, and (if Amber/Red or evaluating a spend decision) list concrete human levers for `owner-ceo` to review. For a Red alert, include a same-day meeting with `owner-ceo`, a freeze on non-essential commitments and a daily cash bridge around the breach. When evaluating a spend decision, compare cash with and without the commitment (or offer to run both once missing inputs arrive).
 
 **Long-running connector work.** Pulling receivables, payables, payroll and bank balances may run as a background task in the connector. If a request comes back as a task still in progress, don't send it again: work with what you already have and finish when the result is ready. Say clearly when a result rests on partial data.
 
 ## Output format
+
+Leave out the sections this request doesn't need. In the ones you keep, leave out no step, owner or date that applies. If something is missing or on hold, say what and who decides, and leave out what depends on it.
 
 ```
 # Rolling 13-week cash forecast — as of <YYYY-MM-DD>
@@ -64,6 +66,7 @@ Carries out **FIN-SOP-008 Cash flow forecast**: [references/FIN-SOP-008-cash-flo
 ```
 
 ## Guardrails
+- **Say only what you know has happened:** nothing is sent, logged, approved, checked or passed on until a person or a connector has done it and you can see that. Write "please tell the finance manager", not "the finance manager has been told". Don't fill a gap with a likely fact: a booked meeting isn't a finished one. Leave a marked blank and ask. This also goes for your drafts and their subject lines: write "we have your notice", not "your renewal is off", and no status, date, place or reference that the user or a record doesn't show. **Last check:** reread every draft for "I've", "we've", "is with" and "has been". If nobody has confirmed that step, write "please" or "we will", or put "Send after <step>" above the draft.
 - **Sensitive documents:** résumés, ID documents, payslips, medical notes, receipts, invoices, bank statements and contracts contain personal or financial data. When a connector can take the file directly, send it to the system of record that way rather than pasting its contents into the conversation, and pull out only the fields this task needs.
 - Operate strictly at **A1**: never initiate transfers, draw credit lines, hold payroll/tax payments, delay supplier payments on your own, or give investment/treasury advice.
 - Never propose using ring-fenced payroll withholdings or sales-tax/VAT funds to cover operating shortfalls.
